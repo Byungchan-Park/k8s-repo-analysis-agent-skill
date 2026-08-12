@@ -153,6 +153,22 @@ class OutputContractScreenTests(unittest.TestCase):
         )
         self.assertIn("object", error)
 
+    def test_structured_preflight_prompt_requests_the_transport_schema_object(self):
+        prompt = runner.preflight_prompt("structured_intermediate")
+        self.assertIn("Do not inspect the repository or use tools.", prompt)
+        self.assertIn("JSON object", prompt)
+        self.assertIn("deployment_model", prompt)
+        self.assertIn(
+            "application, process_candidates, workload_units, relationships, external_dependencies, and model_status",
+            prompt,
+        )
+        self.assertNotIn("acknowledgement", prompt.lower())
+
+    def test_freeform_preflight_prompt_remains_an_acknowledgement(self):
+        prompt = runner.preflight_prompt("freeform_normalized")
+        self.assertIn("Do not inspect the repository or use tools.", prompt)
+        self.assertIn("acknowledgement", prompt.lower())
+
     def test_freeform_preflight_requires_successful_terminal_text(self):
         cases = [
             ({"info": {"finish": "stop", "error": "provider failed"}, "parts": [{"type": "text", "text": "ignored"}]}, "error"),

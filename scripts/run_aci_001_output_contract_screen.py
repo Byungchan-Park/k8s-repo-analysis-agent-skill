@@ -46,6 +46,21 @@ PROMPT = (
 )
 
 
+def preflight_prompt(condition: Literal["structured_intermediate", "freeform_normalized"]) -> str:
+    """Return the condition-specific, non-semantic harness preflight prompt."""
+    if condition == "structured_intermediate":
+        return (
+            "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. "
+            "Return only one JSON object with a deployment_model object containing exactly these fields: "
+            "application, process_candidates, workload_units, relationships, external_dependencies, and model_status. "
+            "Use this transport-only shape with empty placeholder values: "
+            '{"deployment_model":{"application":{},"process_candidates":[],"workload_units":[],'
+            '"relationships":[],"external_dependencies":[],"model_status":{}}}. '
+            "Do not analyze or validate any deployment semantics."
+        )
+    return "This is a harness preflight. Do not inspect the repository or use tools. Return one short acknowledgement and stop."
+
+
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -379,7 +394,7 @@ def preflight(
             request, response = _session_prompt(
                 base_url,
                 condition,
-                "This is a harness preflight. Return one short acknowledgement and stop.",
+                preflight_prompt(condition),
                 float(args.timeout),
                 on_prompt_attempt=lambda: result.update(prompt_requests=int(result["prompt_requests"]) + 1),
             )
