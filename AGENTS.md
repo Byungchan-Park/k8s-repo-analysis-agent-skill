@@ -23,6 +23,21 @@ Use short disposable runtime paths on Windows (for example `artifacts/d11rt`)
 when copying Skills. Keep per-run trace directories for evidence only. Do not
 modify the production Skill unless the user explicitly requests that change.
 
+### OpenCode host execution on Windows
+
+Launch live OpenCode preflights and scored runs in host execution, outside the
+managed command sandbox. In the sandbox, Bun/OpenCode can fail before input
+readiness because its startup project-status probe cannot spawn `git`
+(`EPERM: operation not permitted, uv_spawn 'git'`). Record that condition as a
+`HARNESS_FAILURE`; do not treat it as a model result or try to repair it by
+increasing a timeout.
+
+Starting `tmux` from inside the managed sandbox does not bypass this limit: its
+children inherit the same restriction. A separately host-allocated tmux session
+is acceptable for log retention or recovery, but only when OpenCode itself runs
+outside the managed sandbox. Preserve the existing isolated runtime, terminal
+dimensions, prompts, and evaluation semantics.
+
 After an experiment is complete, verify the relevant results and commit the
 experiment runner, frozen reports, and other task-related changes before
 handing off. Do not commit unrelated workspace changes.
