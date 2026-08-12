@@ -1,4 +1,5 @@
 # Reproducible local dependencies and OpenCode runtime state.
+.worktrees/
 .opencode/node_modules/
 artifacts/.tmp/
 artifacts/d04rt/
