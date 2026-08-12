@@ -127,6 +127,82 @@ def _relative_if_local(target: Path, path: Path) -> str | None:
         return None
 
 
+_ENDPOINT = re.compile(r"(?P<scheme>[A-Za-z][A-Za-z0-9+.-]*)://(?P<authority>[^\s/'\"`]+)(?P<path>/[^\s'\"`]*)?")
+_SECRET_NAME = re.compile(r"(?:password|passwd|secret|token|credential|database_url|dsn|private|api[_-]?key)", re.I)
+
+
+def _value_classification(name: str) -> str:
+    return "secret_candidate" if _SECRET_NAME.search(name) else "configuration_candidate"
+
+
+def _endpoint_facts(text: str, origin: str, source: str) -> list[dict[str, Any]]:
+    """Return literal URL-like endpoint references with credentials removed."""
+    found: list[dict[str, Any]] = []
+    for match in _ENDPOINT.finditer(text):
+        authority = match.group("authority").rsplit("@", 1)[-1]
+        endpoint = f"{match.group('scheme').lower()}://{authority}{match.group('path') or ''}"
+        found.append(fact("endpoint_reference", {
+            "endpoint": endpoint,
+            "scheme": match.group("scheme").lower(),
+            "origin": origin,
+        }, source))
+    return list({json.dumps(item["value"], sort_keys=True): item for item in found}.values())
+
+
+def _compose_port_binding(service: str, value: Any) -> dict[str, str] | None:
+    raw = str(value)
+    if isinstance(value, dict):
+        published, target = value.get("published"), value.get("target")
+        protocol = str(value.get("protocol", "tcp"))
+        if published is None or target is None:
+            return None
+        return {"service": service, "host_port": str(published), "container_port": str(target), "protocol": protocol}
+    raw, protocol = (raw.rsplit("/", 1) + ["tcp"])[:2] if "/" in raw else (raw, "tcp")
+    parts = raw.split(":")
+    if len(parts) < 2:
+        return None
+    return {"service": service, "host_port": parts[-2], "container_port": parts[-1], "protocol": protocol}
+
+
+def _compose_environment_entries(service: str, value: Any) -> list[dict[str, Any]]:
+    entries: list[tuple[str, str | None]] = []
+    if isinstance(value, dict):
+        entries = [(str(name), str(item) if item is not None else None) for name, item in value.items()]
+    elif isinstance(value, list):
+        for item in value:
+            if not isinstance(item, str):
+                continue
+            name, raw = item.split("=", 1) if "=" in item else (item, None)
+            entries.append((name, raw))
+    result: list[dict[str, Any]] = []
+    for name, raw in entries:
+        item: dict[str, Any] = {"service": service, "name": name, "value_classification": _value_classification(name)}
+        if raw:
+            endpoints = _endpoint_facts(raw, "compose_environment", "")
+            if endpoints:
+                item["endpoint"] = endpoints[0]["value"]["endpoint"]
+        result.append(item)
+    return result
+
+
+def _compose_volume_binding(service: str, value: Any) -> dict[str, str] | None:
+    if isinstance(value, dict):
+        source, target = value.get("source"), value.get("target")
+        if source is None or target is None:
+            return None
+        item = {"service": service, "source": str(source), "target": str(target)}
+        if value.get("read_only") is True:
+            item["mode"] = "ro"
+        return item
+    parts = str(value).split(":")
+    if len(parts) < 2:
+        return None
+    item = {"service": service, "source": parts[0], "target": parts[1]}
+    if len(parts) > 2 and parts[2]:
+        item["mode"] = parts[2]
+    return item
+
+
 def _compose_service_facts(target: Path) -> tuple[list[dict[str, Any]], set[str]]:
     """Return observable Compose fields and repository-local Dockerfile links."""
     facts: list[dict[str, Any]] = []
@@ -162,6 +238,25 @@ def _compose_service_facts(target: Path) -> tuple[list[dict[str, Any]], set[str]
                 if field in definition:
                     descriptor[field] = definition[field]
             facts.append(fact("compose_service_descriptor", descriptor, relative))
+            for binding in definition.get("ports", []) if isinstance(definition.get("ports"), list) else []:
+                parsed = _compose_port_binding(service, binding)
+                if parsed:
+                    facts.append(fact("compose_network_binding", parsed, relative))
+            for environment in _compose_environment_entries(service, definition.get("environment")):
+                facts.append(fact("compose_environment", environment, relative))
+                if "endpoint" in environment:
+                    facts.extend(_endpoint_facts(environment["endpoint"], "compose_environment", relative))
+            for target_service in definition.get("depends_on", []) if isinstance(definition.get("depends_on"), list) else []:
+                if isinstance(target_service, str):
+                    facts.append(fact("compose_dependency", {"source": service, "target": target_service, "relationship_type": "startup_order"}, relative))
+            for volume in definition.get("volumes", []) if isinstance(definition.get("volumes"), list) else []:
+                parsed = _compose_volume_binding(service, volume)
+                if parsed:
+                    facts.append(fact("compose_volume_mount", parsed, relative))
+            for command_field in ("command", "entrypoint"):
+                command = definition.get(command_field)
+                if command is not None:
+                    facts.extend(_endpoint_facts(_command_text(command), "compose_command", relative))
             provenance: dict[str, Any] = {
                 "service": service,
                 "repository_local_build_context_present": False,
@@ -225,6 +320,30 @@ def _dockerfile_instructions(text: str) -> list[tuple[str, str]]:
         if match:
             values.append((match.group(1).upper(), match.group(2).strip()))
     return values
+
+
+def _dockerfile_context_facts(text: str, dockerfile: str) -> list[dict[str, Any]]:
+    """Extract non-command Dockerfile observations without interpreting them."""
+    facts: list[dict[str, Any]] = []
+    for line in text.splitlines():
+        match = re.match(r"(?i)^\s*(EXPOSE|ENV|HEALTHCHECK)\s+(.+)$", line)
+        if not match:
+            continue
+        instruction, payload = match.group(1).upper(), match.group(2).strip()
+        if instruction == "EXPOSE":
+            for token in payload.split():
+                port, protocol = (token.split("/", 1) + ["tcp"])[:2] if "/" in token else (token, "tcp")
+                if port.isdigit():
+                    facts.append(fact("dockerfile_exposed_port", {"dockerfile": dockerfile, "port": port, "protocol": protocol}, dockerfile))
+        elif instruction == "ENV":
+            parts = payload.split(None, 1)
+            name, raw = (parts[0].split("=", 1) + [""])[:2] if "=" in parts[0] else (parts[0], parts[1] if len(parts) > 1 else "")
+            if name:
+                facts.append(fact("dockerfile_environment", {"dockerfile": dockerfile, "name": name, "value_classification": _value_classification(name)}, dockerfile))
+                facts.extend(_endpoint_facts(raw, "dockerfile_environment", dockerfile))
+        else:
+            facts.append(fact("dockerfile_healthcheck", {"dockerfile": dockerfile, "command": payload}, dockerfile))
+    return facts
 
 
 def _command_value(payload: str) -> tuple[str, Any]:
@@ -425,6 +544,7 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
                 images = re.findall(r"(?im)^\s*image:\s*([^\s#]+)", text)
             facts.append(fact("container_process_descriptor", f"declared_services={','.join(services) or 'none'}; images={','.join(images) or 'none'}", relative))
         elif relative in dockerfile_paths:
+            facts.extend(_dockerfile_context_facts(text, relative))
             for instruction, payload in _dockerfile_instructions(text):
                 form, command = _command_value(payload)
                 facts.append(fact("dockerfile_runtime_command", {
@@ -434,6 +554,7 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
                     "dockerfile": relative,
                 }, relative))
                 facts.extend(_command_evidence_facts(command, "dockerfile_runtime_command", relative))
+                facts.extend(_endpoint_facts(_command_text(command), "dockerfile_runtime_command", relative))
         elif name.endswith((".java", ".kt")):
             package = re.search(r"\bpackage\s+([\w.]+)\s*;", text)
             klass = re.search(r"\bclass\s+([A-Za-z_][A-Za-z0-9_]*)", text)
@@ -461,6 +582,26 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
             if values:
                 facts.append(fact("runtime_configuration", " | ".join(values[:8]), relative))
     facts.extend(_python_launch_guard_facts(target))
+    for path in allowed_files(target):
+        if path.suffix.lower() != ".py":
+            continue
+        text = _text(path)
+        relative = path.relative_to(target).as_posix()
+        for match in re.finditer(r"\b(?:os\.getenv|os\.environ\.get)\(\s*['\"]([A-Za-z_][A-Za-z0-9_]*)['\"]", text):
+            name = match.group(1)
+            facts.append(fact("environment_read", {"name": name, "value_classification": _value_classification(name)}, relative))
+        for match in re.finditer(r"\bos\.environ\[\s*['\"]([A-Za-z_][A-Za-z0-9_]*)['\"]\s*\]", text):
+            name = match.group(1)
+            facts.append(fact("environment_read", {"name": name, "value_classification": _value_classification(name)}, relative))
+        for match in re.finditer(r"\b(?:open|Path)\(\s*['\"]([^'\"]+)['\"](?:\s*,\s*['\"]([wa+]+)['\"])?", text):
+            if match.group(2) and any(mode in match.group(2) for mode in ("w", "a", "+")):
+                facts.append(fact("filesystem_write", {"path": match.group(1), "operation": "open"}, relative))
+        for match in re.finditer(r"\b(?:os\.makedirs|Path\([^)]*\)\.mkdir)\(\s*['\"]([^'\"]+)['\"]", text):
+            facts.append(fact("filesystem_write", {"path": match.group(1), "operation": "mkdir"}, relative))
+        for match in re.finditer(r"@[A-Za-z_][\w.]*\.(?:get|route|post)\(\s*['\"]([^'\"]*(?:health|ready|live)[^'\"]*)['\"]", text, re.I):
+            facts.append(fact("health_route", {"path": match.group(1)}, relative))
+        facts.extend(_endpoint_facts(text, "source_literal", relative))
+    facts = list({json.dumps(item, sort_keys=True): item for item in facts}.values())
     all_sources = [item["path"] for item in inventory_for(target)]
     facts.append(fact("scheduled_or_finite_execution_signal", "none observed in deterministic evidence", *all_sources))
     return facts

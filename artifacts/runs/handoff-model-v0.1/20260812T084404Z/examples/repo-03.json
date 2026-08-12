@@ -1,0 +1,542 @@
+{
+  "engineer_input_required": [
+    "replica count",
+    "CPU and memory requests/limits",
+    "production hostname or ingress policy",
+    "production secret values"
+  ],
+  "external_dependencies": [
+    {
+      "classification": "external_dependency",
+      "evidence": [
+        {
+          "kind": "endpoint_reference",
+          "sources": [
+            "scripts/download_models.py"
+          ]
+        }
+      ],
+      "id": "huggingface.co",
+      "layer": "derived",
+      "protocol": "https",
+      "rationale": "A literal endpoint hostname does not match a repository-owned workload service."
+    }
+  ],
+  "relationships": [],
+  "repository": {
+    "id": "repo-03"
+  },
+  "schema_version": "kubernetes_deployment_handoff/v0.1",
+  "workloads": [
+    {
+      "configuration": {
+        "config_candidates": [],
+        "environment": [],
+        "secret_candidates": []
+      },
+      "controller": {
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml",
+              "recommender-service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "rationale": "A long-running repository-owned process has no finite, scheduled, stable-identity, ordered-lifecycle, or per-node signal.",
+        "recommendation": "Deployment"
+      },
+      "health": {
+        "evidence": [],
+        "liveness_candidates": [],
+        "readiness_candidates": [],
+        "status": "unknown"
+      },
+      "id": "recommender",
+      "identity": {
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml",
+              "recommender-service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "value": {
+          "compose_service": "recommender"
+        }
+      },
+      "lifecycle": {
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "chatbot_service/Dockerfile",
+              "docker-compose.yml",
+              "fraud_detection_service/Dockerfile",
+              "recommender-service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "mode": "long_running"
+      },
+      "network": {
+        "inbound": [
+          {
+            "evidence": [
+              {
+                "kind": "compose_network_binding",
+                "sources": [
+                  "docker-compose.yml"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "container_port": "8001",
+              "host_port": "8001",
+              "protocol": "tcp",
+              "service": "recommender"
+            }
+          }
+        ],
+        "service_decision": {
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "runtime": {
+        "args": {
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "build_context": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "recommender-service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "./recommender-service"
+        },
+        "command": {
+          "evidence": [
+            {
+              "kind": "dockerfile_runtime_command",
+              "sources": [
+                "recommender-service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": [
+            "uvicorn",
+            "main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8001"
+          ]
+        },
+        "dockerfile": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "recommender-service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "recommender-service/Dockerfile"
+        },
+        "image": {
+          "engineer_input_required": "provide the production image reference",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "working_directory": {
+          "engineer_input_required": "determine the runtime working directory",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "engineer_input_required": "determine which observed paths must survive pod replacement",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    },
+    {
+      "configuration": {
+        "config_candidates": [],
+        "environment": [],
+        "secret_candidates": []
+      },
+      "controller": {
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml",
+              "fraud_detection_service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "rationale": "A long-running repository-owned process has no finite, scheduled, stable-identity, ordered-lifecycle, or per-node signal.",
+        "recommendation": "Deployment"
+      },
+      "health": {
+        "evidence": [],
+        "liveness_candidates": [],
+        "readiness_candidates": [],
+        "status": "unknown"
+      },
+      "id": "fraud-detection",
+      "identity": {
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml",
+              "fraud_detection_service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "value": {
+          "compose_service": "fraud_detection"
+        }
+      },
+      "lifecycle": {
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "chatbot_service/Dockerfile",
+              "docker-compose.yml",
+              "fraud_detection_service/Dockerfile",
+              "recommender-service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "mode": "long_running"
+      },
+      "network": {
+        "inbound": [
+          {
+            "evidence": [
+              {
+                "kind": "compose_network_binding",
+                "sources": [
+                  "docker-compose.yml"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "container_port": "8002",
+              "host_port": "8002",
+              "protocol": "tcp",
+              "service": "fraud_detection"
+            }
+          }
+        ],
+        "service_decision": {
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "runtime": {
+        "args": {
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "build_context": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "fraud_detection_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "./fraud_detection_service"
+        },
+        "command": {
+          "evidence": [
+            {
+              "kind": "dockerfile_runtime_command",
+              "sources": [
+                "fraud_detection_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": [
+            "uvicorn",
+            "main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8002"
+          ]
+        },
+        "dockerfile": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "fraud_detection_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "fraud_detection_service/Dockerfile"
+        },
+        "image": {
+          "engineer_input_required": "provide the production image reference",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "working_directory": {
+          "engineer_input_required": "determine the runtime working directory",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "engineer_input_required": "determine which observed paths must survive pod replacement",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    },
+    {
+      "configuration": {
+        "config_candidates": [],
+        "environment": [],
+        "secret_candidates": []
+      },
+      "controller": {
+        "confidence": "high",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml",
+              "chatbot_service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "rationale": "A long-running repository-owned process has no finite, scheduled, stable-identity, ordered-lifecycle, or per-node signal.",
+        "recommendation": "Deployment"
+      },
+      "health": {
+        "evidence": [],
+        "liveness_candidates": [],
+        "readiness_candidates": [],
+        "status": "unknown"
+      },
+      "id": "chatbot",
+      "identity": {
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml",
+              "chatbot_service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "value": {
+          "compose_service": "chatbot"
+        }
+      },
+      "lifecycle": {
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "chatbot_service/Dockerfile",
+              "docker-compose.yml",
+              "fraud_detection_service/Dockerfile",
+              "recommender-service/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "mode": "long_running"
+      },
+      "network": {
+        "inbound": [
+          {
+            "evidence": [
+              {
+                "kind": "compose_network_binding",
+                "sources": [
+                  "docker-compose.yml"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "container_port": "8003",
+              "host_port": "8003",
+              "protocol": "tcp",
+              "service": "chatbot"
+            }
+          }
+        ],
+        "service_decision": {
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "runtime": {
+        "args": {
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "build_context": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "chatbot_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "./chatbot_service"
+        },
+        "command": {
+          "evidence": [
+            {
+              "kind": "dockerfile_runtime_command",
+              "sources": [
+                "chatbot_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": [
+            "uvicorn",
+            "main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8003"
+          ]
+        },
+        "dockerfile": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "chatbot_service/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "chatbot_service/Dockerfile"
+        },
+        "image": {
+          "engineer_input_required": "provide the production image reference",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "working_directory": {
+          "engineer_input_required": "determine the runtime working directory",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "engineer_input_required": "determine which observed paths must survive pod replacement",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    }
+  ]
+}

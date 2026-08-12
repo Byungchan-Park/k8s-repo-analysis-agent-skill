@@ -1,0 +1,586 @@
+{
+  "engineer_input_required": [
+    "replica count",
+    "CPU and memory requests/limits",
+    "production hostname or ingress policy",
+    "production secret values"
+  ],
+  "external_dependencies": [
+    {
+      "classification": "external_dependency",
+      "evidence": [
+        {
+          "kind": "compose_build_provenance",
+          "sources": [
+            "docker-compose.yml"
+          ]
+        }
+      ],
+      "id": "redis",
+      "image": "redis:6.0",
+      "layer": "derived",
+      "rationale": "Compose declares an image without a repository-local build context.",
+      "state_observations": []
+    },
+    {
+      "classification": "external_dependency",
+      "evidence": [
+        {
+          "kind": "compose_build_provenance",
+          "sources": [
+            "docker-compose.yml"
+          ]
+        }
+      ],
+      "id": "flower",
+      "image": "mher/flower:0.9.7",
+      "layer": "derived",
+      "rationale": "Compose declares an image without a repository-local build context.",
+      "state_observations": []
+    }
+  ],
+  "relationships": [
+    {
+      "endpoint_source": "compose depends_on",
+      "evidence": [
+        {
+          "kind": "compose_dependency",
+          "sources": [
+            "docker-compose.yml"
+          ]
+        }
+      ],
+      "layer": "observed",
+      "protocol": "unknown",
+      "relationship_type": "startup_order",
+      "source": "worker",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      }
+    },
+    {
+      "endpoint_source": "redis://redis:6379/0",
+      "evidence": [
+        {
+          "kind": "endpoint_reference",
+          "sources": [
+            "celery_app/__init__.py"
+          ]
+        }
+      ],
+      "layer": "observed",
+      "protocol": "redis",
+      "relationship_type": "cache",
+      "source": "api",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      }
+    },
+    {
+      "endpoint_source": "redis://redis:6379/1",
+      "evidence": [
+        {
+          "kind": "endpoint_reference",
+          "sources": [
+            "celery_app/__init__.py"
+          ]
+        }
+      ],
+      "layer": "observed",
+      "protocol": "redis",
+      "relationship_type": "cache",
+      "source": "api",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      }
+    },
+    {
+      "endpoint_source": "redis://redis:6379/0",
+      "evidence": [
+        {
+          "kind": "endpoint_reference",
+          "sources": [
+            "celery_app/__init__.py"
+          ]
+        }
+      ],
+      "layer": "observed",
+      "protocol": "redis",
+      "relationship_type": "cache",
+      "source": "worker",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      }
+    },
+    {
+      "endpoint_source": "redis://redis:6379/1",
+      "evidence": [
+        {
+          "kind": "endpoint_reference",
+          "sources": [
+            "celery_app/__init__.py"
+          ]
+        }
+      ],
+      "layer": "observed",
+      "protocol": "redis",
+      "relationship_type": "cache",
+      "source": "worker",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      }
+    }
+  ],
+  "repository": {
+    "id": "repo-04"
+  },
+  "schema_version": "kubernetes_deployment_handoff/v0.1",
+  "workloads": [
+    {
+      "configuration": {
+        "config_candidates": [
+          {
+            "dockerfile": "Dockerfile",
+            "name": "PORT",
+            "value_classification": "configuration_candidate"
+          },
+          {
+            "dockerfile": "Dockerfile",
+            "name": "DOCKER",
+            "value_classification": "configuration_candidate"
+          },
+          {
+            "dockerfile": "celery_app/Dockerfile",
+            "name": "DOCKER",
+            "value_classification": "configuration_candidate"
+          },
+          {
+            "name": "DOCKER",
+            "value_classification": "configuration_candidate"
+          }
+        ],
+        "environment": [
+          {
+            "evidence": [
+              {
+                "kind": "dockerfile_environment",
+                "sources": [
+                  "Dockerfile"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "dockerfile": "Dockerfile",
+              "name": "PORT",
+              "value_classification": "configuration_candidate"
+            }
+          },
+          {
+            "evidence": [
+              {
+                "kind": "dockerfile_environment",
+                "sources": [
+                  "Dockerfile"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "dockerfile": "Dockerfile",
+              "name": "DOCKER",
+              "value_classification": "configuration_candidate"
+            }
+          },
+          {
+            "evidence": [
+              {
+                "kind": "dockerfile_environment",
+                "sources": [
+                  "celery_app/Dockerfile"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "dockerfile": "celery_app/Dockerfile",
+              "name": "DOCKER",
+              "value_classification": "configuration_candidate"
+            }
+          },
+          {
+            "evidence": [
+              {
+                "kind": "environment_read",
+                "sources": [
+                  "celery_app/__init__.py"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "name": "DOCKER",
+              "value_classification": "configuration_candidate"
+            }
+          }
+        ],
+        "secret_candidates": []
+      },
+      "controller": {
+        "confidence": "medium",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml",
+              "main.py"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "rationale": "A long-running repository-owned process has no finite, scheduled, stable-identity, ordered-lifecycle, or per-node signal.",
+        "recommendation": "Deployment"
+      },
+      "health": {
+        "evidence": [],
+        "liveness_candidates": [],
+        "readiness_candidates": [],
+        "status": "unknown"
+      },
+      "id": "api",
+      "identity": {
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml",
+              "Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "value": {
+          "compose_service": "fastapi"
+        }
+      },
+      "lifecycle": {
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "Dockerfile",
+              "README.md",
+              "celery_app/Dockerfile",
+              "docker-compose.yml",
+              "pyproject.toml"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "mode": "long_running"
+      },
+      "network": {
+        "inbound": [
+          {
+            "evidence": [
+              {
+                "kind": "compose_network_binding",
+                "sources": [
+                  "docker-compose.yml"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "container_port": "8000",
+              "host_port": "8000",
+              "protocol": "tcp",
+              "service": "fastapi"
+            }
+          }
+        ],
+        "service_decision": {
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "runtime": {
+        "args": {
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "build_context": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "."
+        },
+        "command": {
+          "evidence": [
+            {
+              "kind": "python_launch_guard",
+              "sources": [
+                "main.py"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)"
+        },
+        "dockerfile": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "Dockerfile"
+        },
+        "image": {
+          "engineer_input_required": "provide the production image reference",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "working_directory": {
+          "engineer_input_required": "determine the runtime working directory",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "engineer_input_required": "determine which observed paths must survive pod replacement",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    },
+    {
+      "configuration": {
+        "config_candidates": [
+          {
+            "dockerfile": "celery_app/Dockerfile",
+            "name": "DOCKER",
+            "value_classification": "configuration_candidate"
+          },
+          {
+            "name": "DOCKER",
+            "value_classification": "configuration_candidate"
+          }
+        ],
+        "environment": [
+          {
+            "evidence": [
+              {
+                "kind": "dockerfile_environment",
+                "sources": [
+                  "celery_app/Dockerfile"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "dockerfile": "celery_app/Dockerfile",
+              "name": "DOCKER",
+              "value_classification": "configuration_candidate"
+            }
+          },
+          {
+            "evidence": [
+              {
+                "kind": "environment_read",
+                "sources": [
+                  "celery_app/__init__.py"
+                ]
+              }
+            ],
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "name": "DOCKER",
+              "value_classification": "configuration_candidate"
+            }
+          }
+        ],
+        "secret_candidates": []
+      },
+      "controller": {
+        "confidence": "medium",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml",
+              "celery_app/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "rationale": "A long-running repository-owned process has no finite, scheduled, stable-identity, ordered-lifecycle, or per-node signal.",
+        "recommendation": "Deployment"
+      },
+      "health": {
+        "evidence": [],
+        "liveness_candidates": [],
+        "readiness_candidates": [],
+        "status": "unknown"
+      },
+      "id": "worker",
+      "identity": {
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml",
+              "celery_app/Dockerfile"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "value": {
+          "compose_service": "worker"
+        }
+      },
+      "lifecycle": {
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "Dockerfile",
+              "README.md",
+              "celery_app/Dockerfile",
+              "docker-compose.yml",
+              "pyproject.toml"
+            ]
+          }
+        ],
+        "layer": "derived",
+        "mode": "long_running"
+      },
+      "network": {
+        "inbound": [],
+        "service_decision": {
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "runtime": {
+        "args": {
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "build_context": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "celery_app/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "./celery_app/"
+        },
+        "command": {
+          "evidence": [
+            {
+              "kind": "dockerfile_runtime_command",
+              "sources": [
+                "celery_app/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "celery\n-A celery_app\nworker\n--loglevel INFO"
+        },
+        "dockerfile": {
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml",
+                "celery_app/Dockerfile"
+              ]
+            }
+          ],
+          "layer": "observed",
+          "status": "observed",
+          "value": "celery_app/Dockerfile"
+        },
+        "image": {
+          "engineer_input_required": "provide the production image reference",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        },
+        "working_directory": {
+          "engineer_input_required": "determine the runtime working directory",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "engineer_input_required": "determine which observed paths must survive pod replacement",
+          "evidence": [],
+          "layer": "unresolved",
+          "status": "unknown"
+        }
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    }
+  ]
+}

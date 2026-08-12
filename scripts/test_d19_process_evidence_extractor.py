@@ -163,6 +163,36 @@ class D19ProcessEvidenceTests(unittest.TestCase):
                 self.assertFalse(forbidden & set(fact))
                 self.assertFalse(forbidden & set(fact["value"]) if isinstance(fact["value"], dict) else False)
 
+    def test_compose_runtime_context_preserves_network_config_state_and_endpoint_provenance(self) -> None:
+        repo02 = evidence("repo-02")
+        self.assertIn(
+            {"service": "app", "host_port": "8000", "container_port": "8000", "protocol": "tcp"},
+            values(repo02, "compose_network_binding"),
+        )
+        self.assertIn(
+            {
+                "service": "app",
+                "name": "DATABASE_URL",
+                "value_classification": "secret_candidate",
+                "endpoint": "postgresql://db/postgres",
+            },
+            values(repo02, "compose_environment"),
+        )
+        self.assertIn(
+            {"source": "app", "target": "db", "relationship_type": "startup_order"},
+            values(repo02, "compose_dependency"),
+        )
+        self.assertIn(
+            {"service": "db", "source": "./postgres-data", "target": "/var/lib/postgresql/data", "mode": "cached"},
+            values(repo02, "compose_volume_mount"),
+        )
+        self.assertIn({"dockerfile": "Dockerfile", "port": "8000", "protocol": "tcp"}, values(repo02, "dockerfile_exposed_port"))
+        repo04 = evidence("repo-04")
+        self.assertIn(
+            {"endpoint": "redis://redis:6379/0", "scheme": "redis", "origin": "compose_command"},
+            values(repo04, "endpoint_reference"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

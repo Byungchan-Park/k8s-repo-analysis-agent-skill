@@ -1,0 +1,66 @@
+{
+  "classification": "HANDOFF_MODEL_V0_1_READY",
+  "ground_truth_modified": false,
+  "live_model_runs_started": 0,
+  "rows": [
+    {
+      "categories": {
+        "config_secrets": "unavailable_from_repository",
+        "controller_context": "available",
+        "engineer_followup": "available",
+        "health": "unavailable_from_repository",
+        "network": "unavailable_from_repository",
+        "relationships": "unavailable_from_repository",
+        "runtime": "partially_available",
+        "state": "unavailable_from_repository"
+      },
+      "repository": "repo-01"
+    },
+    {
+      "categories": {
+        "config_secrets": "available",
+        "controller_context": "available",
+        "engineer_followup": "available",
+        "health": "unavailable_from_repository",
+        "network": "available",
+        "relationships": "available",
+        "runtime": "available",
+        "state": "available"
+      },
+      "repository": "repo-02"
+    },
+    {
+      "categories": {
+        "config_secrets": "unavailable_from_repository",
+        "controller_context": "available",
+        "engineer_followup": "available",
+        "health": "unavailable_from_repository",
+        "network": "available",
+        "relationships": "unavailable_from_repository",
+        "runtime": "available",
+        "state": "unavailable_from_repository"
+      },
+      "repository": "repo-03"
+    },
+    {
+      "categories": {
+        "config_secrets": "available",
+        "controller_context": "available",
+        "engineer_followup": "available",
+        "health": "unavailable_from_repository",
+        "network": "available",
+        "relationships": "available",
+        "runtime": "available",
+        "state": "unavailable_from_repository"
+      },
+      "repository": "repo-04"
+    }
+  ],
+  "snapshots_modified": false,
+  "structural_validation": {
+    "repo-01": [],
+    "repo-02": [],
+    "repo-03": [],
+    "repo-04": []
+  }
+}
