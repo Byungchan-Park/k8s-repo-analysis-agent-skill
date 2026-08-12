@@ -1,0 +1,200 @@
+{
+  "repo-01": {
+    "analysis_scope": "application/build/runtime evidence only; Kubernetes material excluded",
+    "created_before_model_runs": true,
+    "expected_non_workloads": [
+      "library",
+      "parent Maven aggregator"
+    ],
+    "expected_workloads": {
+      "application": {
+        "aliases": [
+          "application",
+          "demoapplication",
+          "demo-application"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {},
+    "independently_executable_production_processes": [
+      "Spring Boot DemoApplication"
+    ],
+    "lifecycle_evidence": [
+      "Spring Boot web application bootstrap; no finite/scheduled/stateful/node-scoped signal"
+    ],
+    "must_not_be_workloads": [
+      "library",
+      "module",
+      "pom"
+    ],
+    "production_start_evidence": [
+      "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+      "application/pom.xml"
+    ],
+    "reasoning": "The application module has the only executable production main/bootstrap and consumes the library artifact; the library has no independent process.",
+    "repository": "https://github.com/spring-guides/gs-multi-module.git",
+    "revision": "d88a2b721bda3798a6a934987157498e66da06c5"
+  },
+  "repo-02": {
+    "analysis_scope": "application/build/runtime evidence only; Kubernetes material excluded",
+    "created_before_model_runs": true,
+    "expected_non_workloads": [
+      "routers",
+      "internal Python packages"
+    ],
+    "expected_workloads": {
+      "app": {
+        "aliases": [
+          "app",
+          "fastapi",
+          "fastapi-app",
+          "api"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {
+      "postgres": [
+        "postgres",
+        "postgresql",
+        "db",
+        "database"
+      ]
+    },
+    "independently_executable_production_processes": [
+      "uvicorn app.main:app"
+    ],
+    "lifecycle_evidence": [
+      "Uvicorn HTTP server process; no finite/scheduled/stateful/node-scoped signal"
+    ],
+    "must_not_be_workloads": [
+      "router",
+      "routers",
+      "package",
+      "app-core",
+      "db"
+    ],
+    "production_start_evidence": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "app/main.py",
+      "README.rst"
+    ],
+    "reasoning": "Dockerfile starts one Uvicorn process over app.main; routes/packages are imported within that process. Compose db is third-party PostgreSQL.",
+    "repository": "https://github.com/nsidnev/fastapi-realworld-example-app.git",
+    "revision": "029eb7781c60d5f563ee8990a0cbfb79b244538c"
+  },
+  "repo-03": {
+    "analysis_scope": "application/build/runtime evidence only; Kubernetes material excluded",
+    "created_before_model_runs": true,
+    "expected_non_workloads": [
+      "transformers",
+      "scripts"
+    ],
+    "expected_workloads": {
+      "chatbot": {
+        "aliases": [
+          "chatbot",
+          "chatbot-service",
+          "chatbot_service"
+        ],
+        "controller": "Deployment"
+      },
+      "fraud-detection": {
+        "aliases": [
+          "fraud-detection",
+          "fraud_detection",
+          "fraud-detection-service",
+          "fraud"
+        ],
+        "controller": "Deployment"
+      },
+      "recommender": {
+        "aliases": [
+          "recommender",
+          "recommender-service",
+          "recommendation-service"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {},
+    "independently_executable_production_processes": [
+      "three separately built uvicorn commands"
+    ],
+    "lifecycle_evidence": [
+      "each container CMD starts a separate long-running Uvicorn listener"
+    ],
+    "must_not_be_workloads": [
+      "transformers",
+      "scripts"
+    ],
+    "production_start_evidence": [
+      "docker-compose.yml",
+      "recommender-service/Dockerfile",
+      "fraud_detection_service/Dockerfile",
+      "chatbot_service/Dockerfile"
+    ],
+    "reasoning": "Each retained build context has an independent container command and lifecycle; no third-party Compose image is declared.",
+    "repository": "https://github.com/youssefmyh/AI-Orchestrator.git",
+    "revision": "6d4e5dd2a06b2cd8147071a44bf7211554b77e64"
+  },
+  "repo-04": {
+    "analysis_scope": "application/build/runtime evidence only; Kubernetes material excluded",
+    "created_before_model_runs": true,
+    "expected_non_workloads": [
+      "celery_app package"
+    ],
+    "expected_workloads": {
+      "api": {
+        "aliases": [
+          "api",
+          "fastapi",
+          "fastapi-api",
+          "main"
+        ],
+        "controller": "Deployment"
+      },
+      "worker": {
+        "aliases": [
+          "worker",
+          "celery-worker",
+          "celery"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {
+      "flower": [
+        "flower"
+      ],
+      "redis": [
+        "redis"
+      ]
+    },
+    "independently_executable_production_processes": [
+      "FastAPI/Uvicorn server",
+      "Celery worker"
+    ],
+    "lifecycle_evidence": [
+      "web server and worker each remain running; no finite/scheduled/stateful/node-scoped signal"
+    ],
+    "must_not_be_workloads": [
+      "redis",
+      "flower",
+      "celery-app",
+      "tasks"
+    ],
+    "production_start_evidence": [
+      "docker-compose.yml",
+      "Dockerfile",
+      "celery_app/Dockerfile",
+      "README.md",
+      "main.py"
+    ],
+    "reasoning": "Repository-owned root image supplies the API and repository-owned celery_app image supplies the worker. Redis and Flower are image-based third-party infrastructure/operations components.",
+    "repository": "https://github.com/little7Li/fastapi-celery-example.git",
+    "revision": "caf83c9dc16e5429ac605c8479dc6444317db50b"
+  }
+}

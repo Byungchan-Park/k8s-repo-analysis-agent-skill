@@ -1,0 +1,78 @@
+{
+  "normalization": {
+    "fence_removed": true,
+    "normalization_applied": true,
+    "normalization_rule": "RULE_2_SINGLE_OUTER_MARKDOWN_YAML_FENCE",
+    "normalized_payload": "artifacts/runs/d21-r-final-real-repository-topology-regression/20260812T075154Z/normalized-payloads/repo-03/repeat-01.yaml",
+    "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+    "recovered_payload_sha256": "f3735f1072ec7de2a2520db1acf6423c20ca45d97f6fd3b0fd0dda9456d94507",
+    "semantic_recoverability": "RECOVERED",
+    "trailing_prose_removed": false
+  },
+  "raw_contract": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "chatbot": "Deployment",
+      "fraud-detection": "Deployment",
+      "recommender": "Deployment"
+    },
+    "exact_output_contract_adherence": false,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": true,
+    "missed_workloads": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+    "raw_yaml_parseable": false,
+    "semantic_parse_error": null,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": true,
+    "workload_ids": [
+      "chatbot",
+      "fraud-detection",
+      "recommender"
+    ],
+    "workload_set_correct": true
+  },
+  "semantic": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "chatbot": "Deployment",
+      "fraud-detection": "Deployment",
+      "recommender": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "exact_workload_set_match": true,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "module_as_workload_false_positives": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "over_split_count": 0,
+    "package_router_as_workload_false_positives": 0,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_correctness": true,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "shared_library_false_positives": 0,
+    "third_party_infrastructure_as_workload_false_positives": 0,
+    "under_split_count": 0,
+    "workload_ids": [
+      "chatbot",
+      "fraud-detection",
+      "recommender"
+    ],
+    "workload_precision": 1.0,
+    "workload_recall": 1.0,
+    "workload_set_correct": true
+  }
+}

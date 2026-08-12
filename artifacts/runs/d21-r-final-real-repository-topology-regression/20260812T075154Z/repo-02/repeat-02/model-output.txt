@@ -1,0 +1,7 @@
+workloads:
+  - id: app
+    controller: Deployment
+non_workloads: []
+external_dependencies:
+  - id: db
+    image: postgres:11.5-alpine

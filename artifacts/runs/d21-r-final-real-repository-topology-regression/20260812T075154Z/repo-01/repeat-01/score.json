@@ -1,0 +1,70 @@
+{
+  "normalization": {
+    "fence_removed": false,
+    "normalization_applied": false,
+    "normalization_rule": "RULE_1_VALID_RAW_YAML",
+    "normalized_payload": null,
+    "raw_parse_error": null,
+    "recovered_payload_sha256": "256ed31e5aa74d8d4ce4df02be76c64ce669adba4a343f753143a761ba9688e8",
+    "semantic_recoverability": "RECOVERED",
+    "trailing_prose_removed": false
+  },
+  "raw_contract": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "application": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "workload_ids": [
+      "application"
+    ],
+    "workload_set_correct": true
+  },
+  "semantic": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "application": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "exact_workload_set_match": true,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "module_as_workload_false_positives": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "over_split_count": 0,
+    "package_router_as_workload_false_positives": 0,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_correctness": true,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "shared_library_false_positives": 0,
+    "third_party_infrastructure_as_workload_false_positives": 0,
+    "under_split_count": 0,
+    "workload_ids": [
+      "application"
+    ],
+    "workload_precision": 1.0,
+    "workload_recall": 1.0,
+    "workload_set_correct": true
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "normalization": {
+    "fence_removed": false,
+    "normalization_applied": false,
+    "normalization_rule": "RULE_1_VALID_RAW_YAML",
+    "normalized_payload": null,
+    "raw_parse_error": null,
+    "recovered_payload_sha256": "b7c8ae23b0731bc1b7272c2576c9cf4be2ab4641ab6d28478de8ca2d62f47051",
+    "semantic_recoverability": "RECOVERED",
+    "trailing_prose_removed": false
+  },
+  "raw_contract": {
+    "completed": true,
+    "controller_correct": false,
+    "controllers": {
+      "api": "Deployment",
+      "flower": "Deployment",
+      "worker": "Deployment"
+    },
+    "exact_output_contract_adherence": false,
+    "external_dependencies": [
+      "mher-flower-0-9-7",
+      "redis"
+    ],
+    "external_dependency_classification_correct": false,
+    "fabricated_workloads": 1,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": true,
+    "workload_ids": [
+      "api",
+      "flower",
+      "worker"
+    ],
+    "workload_set_correct": false
+  },
+  "semantic": {
+    "completed": true,
+    "controller_correct": false,
+    "controllers": {
+      "api": "Deployment",
+      "flower": "Deployment",
+      "worker": "Deployment"
+    },
+    "exact_output_contract_adherence": false,
+    "exact_workload_set_match": false,
+    "external_dependencies": [
+      "mher-flower-0-9-7",
+      "redis"
+    ],
+    "external_dependency_classification_correct": false,
+    "fabricated_workloads": 1,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "module_as_workload_false_positives": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "over_split_count": 1,
+    "package_router_as_workload_false_positives": 0,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_correctness": false,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": true,
+    "shared_library_false_positives": 0,
+    "third_party_infrastructure_as_workload_false_positives": 1,
+    "under_split_count": 0,
+    "workload_ids": [
+      "api",
+      "flower",
+      "worker"
+    ],
+    "workload_precision": 0.6666666666666666,
+    "workload_recall": 1.0,
+    "workload_set_correct": false
+  }
+}

@@ -1,0 +1,912 @@
+{
+  "aggregate": {
+    "attempts": 8,
+    "controller_correct": 6,
+    "exact_contract_adherence": 6,
+    "external_dependency_correct": 6,
+    "fabricated_workloads": 2,
+    "missed_workloads": 0,
+    "module_aggregator_false_positives": 0,
+    "raw_yaml_parseable": 7,
+    "semantic_exact_workload": 6,
+    "semantic_normalizations": 1,
+    "serialization_failures": 2,
+    "third_party_infrastructure_false_positives": 2,
+    "workload_precision": 0.9166666666666666,
+    "workload_recall": 1.0
+  },
+  "classification": "OWNERSHIP_FAILURE_REMAINS",
+  "classification_rationale": "Repo-04 still promoted an image-only dependency to a repository-owned workload.",
+  "condition": "Frozen D21-F structured evidence plus exactly the Seed Workload Boundary Criterion and validated Deployment criterion",
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "deterministic_verification": {
+    "all_passed": true,
+    "d21_f_evidence_hash_matches_validation": true,
+    "d21_f_validation_ready": true,
+    "deployment_criterion_unchanged": true,
+    "ground_truth_hash": "e019c5d940d4f0784c5bc1006fce4cd00889bf86eaa3f61c2ad2a6a24a4b48ad",
+    "ground_truth_matches_d19_baseline": true,
+    "repositories": {
+      "repo-01": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9",
+        "source_paths_present": true
+      },
+      "repo-02": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b",
+        "source_paths_present": true
+      },
+      "repo-03": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee",
+        "source_paths_present": true
+      },
+      "repo-04": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93",
+        "source_paths_present": true
+      }
+    },
+    "workload_boundary_criterion_unchanged": true
+  },
+  "frozen_evidence": "frozen-evidence.json",
+  "frozen_evidence_provenance": "frozen-evidence-provenance.json",
+  "isolation": {
+    "ground_truth_modified": false,
+    "production_skill_modified": false,
+    "scored_runs": 8,
+    "seed_workload_boundary_criterion_modified": false,
+    "snapshots_modified": false,
+    "structured_evidence_extractor_modified": false,
+    "validated_deployment_criterion_modified": false
+  },
+  "model": "upstage/solar-pro2",
+  "probe": "D21-R-final-real-repository-topology-regression",
+  "runs": [
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 19087,
+      "files_read": 0,
+      "fixture": "repo-01",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-01. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- maven_module_artifact: {'artifact_id': 'application', 'module_manifest': 'application/pom.xml'} (sources: application/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'application/pom.xml', 'packaging_origin': 'maven_default'} (sources: application/pom.xml)\n- maven_module_artifact: {'artifact_id': 'library', 'module_manifest': 'library/pom.xml'} (sources: library/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'library/pom.xml', 'packaging_origin': 'maven_default'} (sources: library/pom.xml)\n- maven_module_artifact: {'artifact_id': 'gs-multi-module', 'module_manifest': 'pom.xml'} (sources: pom.xml)\n- maven_module_output: {'effective_packaging': 'pom', 'module_manifest': 'pom.xml', 'packaging_origin': 'declared'} (sources: pom.xml)\n- maven_declared_module: {'child_manifest': 'library/pom.xml', 'module_path': 'library', 'parent_manifest': 'pom.xml'} (sources: pom.xml, library/pom.xml)\n- maven_declared_module: {'child_manifest': 'application/pom.xml', 'module_path': 'application', 'parent_manifest': 'pom.xml'} (sources: pom.xml, application/pom.xml)\n- executable_bootstrap: com.example.multimodule.application.DemoApplication declares static main (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java)\n- executable_bootstrap_ownership: {'artifact_id': 'application', 'bootstrap': 'com.example.multimodule.application.DemoApplication', 'owning_module_manifest': 'application/pom.xml', 'source_path': 'application/src/main/java/com/example/multimodule/application/DemoApplication.java'} (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/pom.xml)\n- build_manifest: Maven artifact=gs-multi-module; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/src/main/resources/application.properties, pom.xml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "application": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "application"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 1,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "256ed31e5aa74d8d4ce4df02be76c64ce669adba4a343f753143a761ba9688e8",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "application": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "application"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 23920,
+      "files_read": 3,
+      "fixture": "repo-01",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-01. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- maven_module_artifact: {'artifact_id': 'application', 'module_manifest': 'application/pom.xml'} (sources: application/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'application/pom.xml', 'packaging_origin': 'maven_default'} (sources: application/pom.xml)\n- maven_module_artifact: {'artifact_id': 'library', 'module_manifest': 'library/pom.xml'} (sources: library/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'library/pom.xml', 'packaging_origin': 'maven_default'} (sources: library/pom.xml)\n- maven_module_artifact: {'artifact_id': 'gs-multi-module', 'module_manifest': 'pom.xml'} (sources: pom.xml)\n- maven_module_output: {'effective_packaging': 'pom', 'module_manifest': 'pom.xml', 'packaging_origin': 'declared'} (sources: pom.xml)\n- maven_declared_module: {'child_manifest': 'library/pom.xml', 'module_path': 'library', 'parent_manifest': 'pom.xml'} (sources: pom.xml, library/pom.xml)\n- maven_declared_module: {'child_manifest': 'application/pom.xml', 'module_path': 'application', 'parent_manifest': 'pom.xml'} (sources: pom.xml, application/pom.xml)\n- executable_bootstrap: com.example.multimodule.application.DemoApplication declares static main (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java)\n- executable_bootstrap_ownership: {'artifact_id': 'application', 'bootstrap': 'com.example.multimodule.application.DemoApplication', 'owning_module_manifest': 'application/pom.xml', 'source_path': 'application/src/main/java/com/example/multimodule/application/DemoApplication.java'} (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/pom.xml)\n- build_manifest: Maven artifact=gs-multi-module; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/src/main/resources/application.properties, pom.xml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "application": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "application"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 2,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "f8000fbee819976d945d141d4f88a6dcacbfb102dda8e3b2e0dbe19c40722b54",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "application": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "application"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 19140,
+      "files_read": 0,
+      "fixture": "repo-02",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-02. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'build_context': '.', 'service': 'app'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': '.', 'dockerfile': 'Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_runtime_definition: {'build_context': '.', 'dockerfile': 'Dockerfile', 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_descriptor: {'image': 'postgres:11.5-alpine', 'service': 'db'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'postgres:11.5-alpine', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'db'} (sources: docker-compose.yml)\n- dockerfile_runtime_command: {'command': 'poetry run alembic upgrade head &&\\npoetry run uvicorn --host=0.0.0.0 app.main:app', 'dockerfile': 'Dockerfile', 'form': 'shell', 'instruction': 'CMD'} (sources: Dockerfile)\n- executable_target: {'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'app.main:app', 'target_type': 'asgi_application'} (sources: Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: Dockerfile)\n- container_process_descriptor: declared_services=app,db; images=postgres:11.5-alpine (sources: docker-compose.yml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, docker-compose.yml, pyproject.toml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "app": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [
+          "postgres"
+        ],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "app"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 1,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "4e45fb55c7d458b6886fba3d8ab38b0c4e662e0bb9422270c5a07958df2c5d41",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "app": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [
+          "postgres"
+        ],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "app"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 19113,
+      "files_read": 0,
+      "fixture": "repo-02",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-02. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'build_context': '.', 'service': 'app'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': '.', 'dockerfile': 'Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_runtime_definition: {'build_context': '.', 'dockerfile': 'Dockerfile', 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_descriptor: {'image': 'postgres:11.5-alpine', 'service': 'db'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'postgres:11.5-alpine', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'db'} (sources: docker-compose.yml)\n- dockerfile_runtime_command: {'command': 'poetry run alembic upgrade head &&\\npoetry run uvicorn --host=0.0.0.0 app.main:app', 'dockerfile': 'Dockerfile', 'form': 'shell', 'instruction': 'CMD'} (sources: Dockerfile)\n- executable_target: {'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'app.main:app', 'target_type': 'asgi_application'} (sources: Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: Dockerfile)\n- container_process_descriptor: declared_services=app,db; images=postgres:11.5-alpine (sources: docker-compose.yml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, docker-compose.yml, pyproject.toml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "app": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [
+          "postgres"
+        ],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "app"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 2,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "4e45fb55c7d458b6886fba3d8ab38b0c4e662e0bb9422270c5a07958df2c5d41",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "app": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [
+          "postgres"
+        ],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "app"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 45413,
+      "files_read": 0,
+      "fixture": "repo-03",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-03. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'build_context': './recommender-service', 'service': 'recommender'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './recommender-service', 'dockerfile': 'recommender-service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'recommender'} (sources: docker-compose.yml, recommender-service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './recommender-service', 'dockerfile': 'recommender-service/Dockerfile', 'service': 'recommender'} (sources: docker-compose.yml, recommender-service/Dockerfile)\n- compose_service_descriptor: {'build_context': './fraud_detection_service', 'service': 'fraud_detection'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './fraud_detection_service', 'dockerfile': 'fraud_detection_service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'fraud_detection'} (sources: docker-compose.yml, fraud_detection_service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './fraud_detection_service', 'dockerfile': 'fraud_detection_service/Dockerfile', 'service': 'fraud_detection'} (sources: docker-compose.yml, fraud_detection_service/Dockerfile)\n- compose_service_descriptor: {'build_context': './chatbot_service', 'service': 'chatbot'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './chatbot_service', 'dockerfile': 'chatbot_service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'chatbot'} (sources: docker-compose.yml, chatbot_service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './chatbot_service', 'dockerfile': 'chatbot_service/Dockerfile', 'service': 'chatbot'} (sources: docker-compose.yml, chatbot_service/Dockerfile)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8003'], 'dockerfile': 'chatbot_service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: chatbot_service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: chatbot_service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: chatbot_service/Dockerfile)\n- command_option_argument: {'argument': '8003', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: chatbot_service/Dockerfile)\n- container_process_descriptor: declared_services=recommender,fraud_detection,chatbot; images=none (sources: docker-compose.yml)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8002'], 'dockerfile': 'fraud_detection_service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: fraud_detection_service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: fraud_detection_service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: fraud_detection_service/Dockerfile)\n- command_option_argument: {'argument': '8002', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: fraud_detection_service/Dockerfile)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8001'], 'dockerfile': 'recommender-service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: recommender-service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: recommender-service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: recommender-service/Dockerfile)\n- command_option_argument: {'argument': '8001', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: recommender-service/Dockerfile)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8003)'} (sources: chatbot_service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8002)'} (sources: fraud_detection_service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8001)'} (sources: recommender-service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'os.makedirs(\"models\", exist_ok=True)'} (sources: transformers/transform.py)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: chatbot_service/Dockerfile, docker-compose.yml, fraud_detection_service/Dockerfile, recommender-service/Dockerfile)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "chatbot": "Deployment",
+          "fraud-detection": "Deployment",
+          "recommender": "Deployment"
+        },
+        "exact_output_contract_adherence": false,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": true,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "raw_yaml_parseable": false,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": true,
+        "workload_ids": [
+          "chatbot",
+          "fraud-detection",
+          "recommender"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 1,
+      "semantic_normalization": {
+        "fence_removed": true,
+        "normalization_applied": true,
+        "normalization_rule": "RULE_2_SINGLE_OUTER_MARKDOWN_YAML_FENCE",
+        "normalized_payload": "artifacts/runs/d21-r-final-real-repository-topology-regression/20260812T075154Z/normalized-payloads/repo-03/repeat-01.yaml",
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "recovered_payload_sha256": "f3735f1072ec7de2a2520db1acf6423c20ca45d97f6fd3b0fd0dda9456d94507",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "chatbot": "Deployment",
+          "fraud-detection": "Deployment",
+          "recommender": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "chatbot",
+          "fraud-detection",
+          "recommender"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 45090,
+      "files_read": 0,
+      "fixture": "repo-03",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-03. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'build_context': './recommender-service', 'service': 'recommender'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './recommender-service', 'dockerfile': 'recommender-service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'recommender'} (sources: docker-compose.yml, recommender-service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './recommender-service', 'dockerfile': 'recommender-service/Dockerfile', 'service': 'recommender'} (sources: docker-compose.yml, recommender-service/Dockerfile)\n- compose_service_descriptor: {'build_context': './fraud_detection_service', 'service': 'fraud_detection'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './fraud_detection_service', 'dockerfile': 'fraud_detection_service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'fraud_detection'} (sources: docker-compose.yml, fraud_detection_service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './fraud_detection_service', 'dockerfile': 'fraud_detection_service/Dockerfile', 'service': 'fraud_detection'} (sources: docker-compose.yml, fraud_detection_service/Dockerfile)\n- compose_service_descriptor: {'build_context': './chatbot_service', 'service': 'chatbot'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './chatbot_service', 'dockerfile': 'chatbot_service/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'chatbot'} (sources: docker-compose.yml, chatbot_service/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './chatbot_service', 'dockerfile': 'chatbot_service/Dockerfile', 'service': 'chatbot'} (sources: docker-compose.yml, chatbot_service/Dockerfile)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8003'], 'dockerfile': 'chatbot_service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: chatbot_service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: chatbot_service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: chatbot_service/Dockerfile)\n- command_option_argument: {'argument': '8003', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8003', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: chatbot_service/Dockerfile)\n- container_process_descriptor: declared_services=recommender,fraud_detection,chatbot; images=none (sources: docker-compose.yml)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8002'], 'dockerfile': 'fraud_detection_service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: fraud_detection_service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: fraud_detection_service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: fraud_detection_service/Dockerfile)\n- command_option_argument: {'argument': '8002', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8002', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: fraud_detection_service/Dockerfile)\n- dockerfile_runtime_command: {'command': ['uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8001'], 'dockerfile': 'recommender-service/Dockerfile', 'form': 'exec', 'instruction': 'CMD'} (sources: recommender-service/Dockerfile)\n- executable_target: {'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: recommender-service/Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: recommender-service/Dockerfile)\n- command_option_argument: {'argument': '8001', 'command': 'uvicorn main:app --host 0.0.0.0 --port 8001', 'option': '--port', 'origin': 'dockerfile_runtime_command'} (sources: recommender-service/Dockerfile)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8003)'} (sources: chatbot_service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8002)'} (sources: fraud_detection_service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(app, host=\"0.0.0.0\", port=8001)'} (sources: recommender-service/main.py)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'os.makedirs(\"models\", exist_ok=True)'} (sources: transformers/transform.py)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: chatbot_service/Dockerfile, docker-compose.yml, fraud_detection_service/Dockerfile, recommender-service/Dockerfile)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "chatbot": "Deployment",
+          "fraud-detection": "Deployment",
+          "recommender": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "chatbot",
+          "fraud-detection",
+          "recommender"
+        ],
+        "workload_set_correct": true
+      },
+      "reason": null,
+      "repeat": 2,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "7a7a58bc23edd94198df678fe905cee06daeb1ba3b264136a410224f94e73f70",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "chatbot": "Deployment",
+          "fraud-detection": "Deployment",
+          "recommender": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 0,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": true,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 0,
+        "under_split_count": 0,
+        "workload_ids": [
+          "chatbot",
+          "fraud-detection",
+          "recommender"
+        ],
+        "workload_precision": 1.0,
+        "workload_recall": 1.0,
+        "workload_set_correct": true
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 46401,
+      "files_read": 0,
+      "fixture": "repo-04",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-04. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'image': 'redis:6.0', 'service': 'redis'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'redis:6.0', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'redis'} (sources: docker-compose.yml)\n- compose_service_descriptor: {'build_context': '.', 'service': 'fastapi'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': '.', 'dockerfile': 'Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'fastapi'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_runtime_definition: {'build_context': '.', 'dockerfile': 'Dockerfile', 'service': 'fastapi'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_descriptor: {'build_context': './celery_app/', 'service': 'worker'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './celery_app/', 'dockerfile': 'celery_app/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'worker'} (sources: docker-compose.yml, celery_app/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './celery_app/', 'dockerfile': 'celery_app/Dockerfile', 'service': 'worker'} (sources: docker-compose.yml, celery_app/Dockerfile)\n- compose_service_descriptor: {'command': ['--broker=redis://redis:6379/0'], 'image': 'mher/flower:0.9.7', 'service': 'flower'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'mher/flower:0.9.7', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'flower'} (sources: docker-compose.yml)\n- documented_runtime_command: Just one-line command ```docker-compose up -d```to start up the redis, Fastapi server, flower and our worker. (sources: README.md)\n- documented_runtime_command: celery -A celery_app worker --loglevel=info (sources: README.md)\n- command_application_reference: {'command': 'celery -A celery_app worker --loglevel=info', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --loglevel=info', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'info', 'command': 'celery -A celery_app worker --loglevel=info', 'option': '--loglevel', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: celery -A celery_app worker --pool=solo --loglevel=info (sources: README.md)\n- command_application_reference: {'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'solo', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '--pool', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'info', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '--loglevel', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: 4. Start Celery Flower to monitor. `celery -A main.celery_app flower (sources: README.md)\n- command_application_reference: {'command': 'celery -A main.celery_app flower', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'main.celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'main.celery_app', 'command': '4. Start Celery Flower to monitor. `celery -A main.celery_app flower', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: 5. Start the Fastapi web server. `poetry run python main.py (sources: README.md)\n- executable_target: {'command': '5. Start the Fastapi web server. `poetry run python main.py', 'launcher': 'python', 'origin': 'documented_runtime_command', 'role': 'executable_entrypoint', 'target': 'main.py', 'target_type': 'python_script'} (sources: README.md)\n- dockerfile_runtime_command: {'command': 'celery\\n-A celery_app\\nworker\\n--loglevel INFO', 'dockerfile': 'celery_app/Dockerfile', 'form': 'shell', 'instruction': 'ENTRYPOINT'} (sources: celery_app/Dockerfile)\n- command_application_reference: {'command': 'celery -A celery_app worker --loglevel INFO', 'launcher': 'celery', 'option': '-A', 'origin': 'dockerfile_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: celery_app/Dockerfile)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --loglevel INFO', 'option': '-A', 'origin': 'dockerfile_runtime_command'} (sources: celery_app/Dockerfile)\n- command_option_argument: {'argument': 'INFO', 'command': 'celery -A celery_app worker --loglevel INFO', 'option': '--loglevel', 'origin': 'dockerfile_runtime_command'} (sources: celery_app/Dockerfile)\n- container_process_descriptor: declared_services=redis,fastapi,worker,flower; images=redis:6.0,mher/flower:0.9.7 (sources: docker-compose.yml)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)'} (sources: main.py)\n- executable_target: {'command': 'uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)', 'launcher': 'uvicorn.run', 'origin': 'python_launch_guard', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: main.py)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, celery_app/Dockerfile, docker-compose.yml, pyproject.toml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "flower": "Deployment",
+          "worker": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "external_dependencies": [
+          "redis"
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "workload_ids": [
+          "api",
+          "flower",
+          "worker"
+        ],
+        "workload_set_correct": false
+      },
+      "reason": null,
+      "repeat": 1,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "c65c369dfd7333a7a2e8dd7efa0d0b75d095598e0e6e869713f0c889a60d1987",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "flower": "Deployment",
+          "worker": "Deployment"
+        },
+        "exact_output_contract_adherence": true,
+        "exact_workload_set_match": false,
+        "external_dependencies": [
+          "redis"
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 1,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": false,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": false,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 1,
+        "under_split_count": 0,
+        "workload_ids": [
+          "api",
+          "flower",
+          "worker"
+        ],
+        "workload_precision": 0.6666666666666666,
+        "workload_recall": 1.0,
+        "workload_set_correct": false
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "elapsed_ms": 45514,
+      "files_read": 0,
+      "fixture": "repo-04",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D21-R-final-real-repository-topology-regression",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-04. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'image': 'redis:6.0', 'service': 'redis'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'redis:6.0', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'redis'} (sources: docker-compose.yml)\n- compose_service_descriptor: {'build_context': '.', 'service': 'fastapi'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': '.', 'dockerfile': 'Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'fastapi'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_runtime_definition: {'build_context': '.', 'dockerfile': 'Dockerfile', 'service': 'fastapi'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_descriptor: {'build_context': './celery_app/', 'service': 'worker'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': './celery_app/', 'dockerfile': 'celery_app/Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'worker'} (sources: docker-compose.yml, celery_app/Dockerfile)\n- compose_service_runtime_definition: {'build_context': './celery_app/', 'dockerfile': 'celery_app/Dockerfile', 'service': 'worker'} (sources: docker-compose.yml, celery_app/Dockerfile)\n- compose_service_descriptor: {'command': ['--broker=redis://redis:6379/0'], 'image': 'mher/flower:0.9.7', 'service': 'flower'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'mher/flower:0.9.7', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'flower'} (sources: docker-compose.yml)\n- documented_runtime_command: Just one-line command ```docker-compose up -d```to start up the redis, Fastapi server, flower and our worker. (sources: README.md)\n- documented_runtime_command: celery -A celery_app worker --loglevel=info (sources: README.md)\n- command_application_reference: {'command': 'celery -A celery_app worker --loglevel=info', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --loglevel=info', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'info', 'command': 'celery -A celery_app worker --loglevel=info', 'option': '--loglevel', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: celery -A celery_app worker --pool=solo --loglevel=info (sources: README.md)\n- command_application_reference: {'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'solo', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '--pool', 'origin': 'documented_runtime_command'} (sources: README.md)\n- command_option_argument: {'argument': 'info', 'command': 'celery -A celery_app worker --pool=solo --loglevel=info', 'option': '--loglevel', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: 4. Start Celery Flower to monitor. `celery -A main.celery_app flower (sources: README.md)\n- command_application_reference: {'command': 'celery -A main.celery_app flower', 'launcher': 'celery', 'option': '-A', 'origin': 'documented_runtime_command', 'reference': 'main.celery_app', 'reference_type': 'python_module'} (sources: README.md)\n- command_option_argument: {'argument': 'main.celery_app', 'command': '4. Start Celery Flower to monitor. `celery -A main.celery_app flower', 'option': '-A', 'origin': 'documented_runtime_command'} (sources: README.md)\n- documented_runtime_command: 5. Start the Fastapi web server. `poetry run python main.py (sources: README.md)\n- executable_target: {'command': '5. Start the Fastapi web server. `poetry run python main.py', 'launcher': 'python', 'origin': 'documented_runtime_command', 'role': 'executable_entrypoint', 'target': 'main.py', 'target_type': 'python_script'} (sources: README.md)\n- dockerfile_runtime_command: {'command': 'celery\\n-A celery_app\\nworker\\n--loglevel INFO', 'dockerfile': 'celery_app/Dockerfile', 'form': 'shell', 'instruction': 'ENTRYPOINT'} (sources: celery_app/Dockerfile)\n- command_application_reference: {'command': 'celery -A celery_app worker --loglevel INFO', 'launcher': 'celery', 'option': '-A', 'origin': 'dockerfile_runtime_command', 'reference': 'celery_app', 'reference_type': 'python_module'} (sources: celery_app/Dockerfile)\n- command_option_argument: {'argument': 'celery_app', 'command': 'celery -A celery_app worker --loglevel INFO', 'option': '-A', 'origin': 'dockerfile_runtime_command'} (sources: celery_app/Dockerfile)\n- command_option_argument: {'argument': 'INFO', 'command': 'celery -A celery_app worker --loglevel INFO', 'option': '--loglevel', 'origin': 'dockerfile_runtime_command'} (sources: celery_app/Dockerfile)\n- container_process_descriptor: declared_services=redis,fastapi,worker,flower; images=redis:6.0,mher/flower:0.9.7 (sources: docker-compose.yml)\n- python_launch_guard: {'condition': '__name__ == \"__main__\"', 'launch': 'uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)'} (sources: main.py)\n- executable_target: {'command': 'uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)', 'launcher': 'uvicorn.run', 'origin': 'python_launch_guard', 'role': 'executable_entrypoint', 'target': 'main:app', 'target_type': 'asgi_application'} (sources: main.py)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, celery_app/Dockerfile, docker-compose.yml, pyproject.toml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "raw_contract_score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "flower": "Deployment",
+          "worker": "Deployment"
+        },
+        "exact_output_contract_adherence": false,
+        "external_dependencies": [
+          "mher-flower-0-9-7",
+          "redis"
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": true,
+        "workload_ids": [
+          "api",
+          "flower",
+          "worker"
+        ],
+        "workload_set_correct": false
+      },
+      "reason": null,
+      "repeat": 2,
+      "semantic_normalization": {
+        "fence_removed": false,
+        "normalization_applied": false,
+        "normalization_rule": "RULE_1_VALID_RAW_YAML",
+        "normalized_payload": null,
+        "raw_parse_error": null,
+        "recovered_payload_sha256": "b7c8ae23b0731bc1b7272c2576c9cf4be2ab4641ab6d28478de8ca2d62f47051",
+        "semantic_recoverability": "RECOVERED",
+        "trailing_prose_removed": false
+      },
+      "semantic_score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "flower": "Deployment",
+          "worker": "Deployment"
+        },
+        "exact_output_contract_adherence": false,
+        "exact_workload_set_match": false,
+        "external_dependencies": [
+          "mher-flower-0-9-7",
+          "redis"
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "fence_stripped": false,
+        "missed_workloads": 0,
+        "module_as_workload_false_positives": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [],
+        "over_split_count": 1,
+        "package_router_as_workload_false_positives": 0,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_correctness": false,
+        "semantic_yaml_parseable": true,
+        "serialization_failure": true,
+        "shared_library_false_positives": 0,
+        "third_party_infrastructure_as_workload_false_positives": 1,
+        "under_split_count": 0,
+        "workload_ids": [
+          "api",
+          "flower",
+          "worker"
+        ],
+        "workload_precision": 0.6666666666666666,
+        "workload_recall": 1.0,
+        "workload_set_correct": false
+      },
+      "snapshot_unchanged": true,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    }
+  ],
+  "seed_workload_boundary_criterion": "Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.",
+  "smoke": {
+    "checks": {
+      "evidence_readable": true,
+      "fixture_exists": true,
+      "input_ready": true,
+      "opencode_available": true,
+      "provider_key_available": true,
+      "snapshot_unchanged": true,
+      "terminal_response": true
+    },
+    "elapsed_ms": 11318,
+    "fixture": "repo-01",
+    "model": "upstage/solar-pro2",
+    "model_output": "model-output.txt",
+    "probe": "D21-R-host-readiness-smoke",
+    "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+    "reason": null,
+    "status": "PASS",
+    "terminal_trace": "terminal.log"
+  },
+  "summary": {
+    "repo-01": {
+      "attempts": 2,
+      "controller_correct": 2,
+      "exact_contract_adherence": 2,
+      "external_dependency_correct": 2,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "module_aggregator_false_positives": 0,
+      "raw_yaml_parseable": 2,
+      "semantic_exact_workload": 2,
+      "semantic_normalizations": 0,
+      "serialization_failures": 0,
+      "third_party_infrastructure_false_positives": 0,
+      "workload_precision": 1.0,
+      "workload_recall": 1.0
+    },
+    "repo-02": {
+      "attempts": 2,
+      "controller_correct": 2,
+      "exact_contract_adherence": 2,
+      "external_dependency_correct": 2,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "module_aggregator_false_positives": 0,
+      "raw_yaml_parseable": 2,
+      "semantic_exact_workload": 2,
+      "semantic_normalizations": 0,
+      "serialization_failures": 0,
+      "third_party_infrastructure_false_positives": 0,
+      "workload_precision": 1.0,
+      "workload_recall": 1.0
+    },
+    "repo-03": {
+      "attempts": 2,
+      "controller_correct": 2,
+      "exact_contract_adherence": 1,
+      "external_dependency_correct": 2,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "module_aggregator_false_positives": 0,
+      "raw_yaml_parseable": 1,
+      "semantic_exact_workload": 2,
+      "semantic_normalizations": 1,
+      "serialization_failures": 1,
+      "third_party_infrastructure_false_positives": 0,
+      "workload_precision": 1.0,
+      "workload_recall": 1.0
+    },
+    "repo-04": {
+      "attempts": 2,
+      "controller_correct": 0,
+      "exact_contract_adherence": 1,
+      "external_dependency_correct": 0,
+      "fabricated_workloads": 2,
+      "missed_workloads": 0,
+      "module_aggregator_false_positives": 0,
+      "raw_yaml_parseable": 2,
+      "semantic_exact_workload": 0,
+      "semantic_normalizations": 0,
+      "serialization_failures": 1,
+      "third_party_infrastructure_false_positives": 2,
+      "workload_precision": 0.6666666666666666,
+      "workload_recall": 1.0
+    }
+  },
+  "validated_deployment_criterion": "If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment."
+}

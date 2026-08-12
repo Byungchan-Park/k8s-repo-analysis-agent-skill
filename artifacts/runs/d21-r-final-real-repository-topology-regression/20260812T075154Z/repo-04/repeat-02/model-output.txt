@@ -1,0 +1,15 @@
+workloads:
+  - id: fastapi
+    controller: Deployment
+  - id: worker
+    controller: Deployment
+  - id: flower
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies:
+  - redis:6.0
+  - mher/flower:0.9.7
+
+<system-reminder>Note: The `flower` service is listed as a workload because it has a documented runtime command and is started via a documented command, even though it uses a third-party image. However, based on the evidence, it could also be argued as an external dependency since it doesn't have a local build context or Dockerfile. The classification here assumes it's part of the application's monitoring stack.</system-reminder>

@@ -1,0 +1,86 @@
+{
+  "completion_rate_eligible": true,
+  "elapsed_ms": 19087,
+  "files_read": 0,
+  "fixture": "repo-01",
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D21-R-final-real-repository-topology-regression",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-01. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- maven_module_artifact: {'artifact_id': 'application', 'module_manifest': 'application/pom.xml'} (sources: application/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'application/pom.xml', 'packaging_origin': 'maven_default'} (sources: application/pom.xml)\n- maven_module_artifact: {'artifact_id': 'library', 'module_manifest': 'library/pom.xml'} (sources: library/pom.xml)\n- maven_module_output: {'effective_packaging': 'jar', 'module_manifest': 'library/pom.xml', 'packaging_origin': 'maven_default'} (sources: library/pom.xml)\n- maven_module_artifact: {'artifact_id': 'gs-multi-module', 'module_manifest': 'pom.xml'} (sources: pom.xml)\n- maven_module_output: {'effective_packaging': 'pom', 'module_manifest': 'pom.xml', 'packaging_origin': 'declared'} (sources: pom.xml)\n- maven_declared_module: {'child_manifest': 'library/pom.xml', 'module_path': 'library', 'parent_manifest': 'pom.xml'} (sources: pom.xml, library/pom.xml)\n- maven_declared_module: {'child_manifest': 'application/pom.xml', 'module_path': 'application', 'parent_manifest': 'pom.xml'} (sources: pom.xml, application/pom.xml)\n- executable_bootstrap: com.example.multimodule.application.DemoApplication declares static main (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java)\n- executable_bootstrap_ownership: {'artifact_id': 'application', 'bootstrap': 'com.example.multimodule.application.DemoApplication', 'owning_module_manifest': 'application/pom.xml', 'source_path': 'application/src/main/java/com/example/multimodule/application/DemoApplication.java'} (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/pom.xml)\n- build_manifest: Maven artifact=gs-multi-module; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: application/src/main/java/com/example/multimodule/application/DemoApplication.java, application/src/main/resources/application.properties, pom.xml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "raw_contract_score": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "application": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "workload_ids": [
+      "application"
+    ],
+    "workload_set_correct": true
+  },
+  "reason": null,
+  "repeat": 1,
+  "semantic_normalization": {
+    "fence_removed": false,
+    "normalization_applied": false,
+    "normalization_rule": "RULE_1_VALID_RAW_YAML",
+    "normalized_payload": null,
+    "raw_parse_error": null,
+    "recovered_payload_sha256": "256ed31e5aa74d8d4ce4df02be76c64ce669adba4a343f753143a761ba9688e8",
+    "semantic_recoverability": "RECOVERED",
+    "trailing_prose_removed": false
+  },
+  "semantic_score": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "application": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "exact_workload_set_match": true,
+    "external_dependencies": [],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "module_as_workload_false_positives": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "over_split_count": 0,
+    "package_router_as_workload_false_positives": 0,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_correctness": true,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "shared_library_false_positives": 0,
+    "third_party_infrastructure_as_workload_false_positives": 0,
+    "under_split_count": 0,
+    "workload_ids": [
+      "application"
+    ],
+    "workload_precision": 1.0,
+    "workload_recall": 1.0,
+    "workload_set_correct": true
+  },
+  "snapshot_unchanged": true,
+  "status": "PASS",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

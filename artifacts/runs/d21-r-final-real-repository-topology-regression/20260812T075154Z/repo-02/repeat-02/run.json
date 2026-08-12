@@ -1,0 +1,90 @@
+{
+  "completion_rate_eligible": true,
+  "elapsed_ms": 19113,
+  "files_read": 0,
+  "fixture": "repo-02",
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D21-R-final-real-repository-topology-regression",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-02. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen D21-F deterministic structured repository evidence. Each item is an observable fact with source paths; extraction makes no workload, controller, or boundary conclusion. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- compose_service_descriptor: {'build_context': '.', 'service': 'app'} (sources: docker-compose.yml)\n- compose_build_provenance: {'build_context': '.', 'dockerfile': 'Dockerfile', 'image_reference_present': False, 'repository_local_build_context_present': True, 'repository_local_dockerfile_binding_present': True, 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_runtime_definition: {'build_context': '.', 'dockerfile': 'Dockerfile', 'service': 'app'} (sources: docker-compose.yml, Dockerfile)\n- compose_service_descriptor: {'image': 'postgres:11.5-alpine', 'service': 'db'} (sources: docker-compose.yml)\n- compose_build_provenance: {'image_reference': 'postgres:11.5-alpine', 'image_reference_present': True, 'repository_local_build_context_present': False, 'repository_local_dockerfile_binding_present': False, 'service': 'db'} (sources: docker-compose.yml)\n- dockerfile_runtime_command: {'command': 'poetry run alembic upgrade head &&\\npoetry run uvicorn --host=0.0.0.0 app.main:app', 'dockerfile': 'Dockerfile', 'form': 'shell', 'instruction': 'CMD'} (sources: Dockerfile)\n- executable_target: {'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'launcher': 'uvicorn', 'origin': 'dockerfile_runtime_command', 'role': 'executable_entrypoint', 'target': 'app.main:app', 'target_type': 'asgi_application'} (sources: Dockerfile)\n- command_option_argument: {'argument': '0.0.0.0', 'command': 'poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app', 'option': '--host', 'origin': 'dockerfile_runtime_command'} (sources: Dockerfile)\n- container_process_descriptor: declared_services=app,db; images=postgres:11.5-alpine (sources: docker-compose.yml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, docker-compose.yml, pyproject.toml)\n\nApply exactly these two reasoning criteria and no other reasoning rule:\n> Classify a component as a repository-owned application workload only when repository evidence anchors it to its own executable production process or production start definition. A directory, module, package, build artifact, Compose service, port, or dependency is not sufficient by itself. A service represented only by a third-party image, with no repository-owned implementation or build/runtime definition, should be treated as an external dependency rather than a repository-owned application workload.\n\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "raw_contract_score": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "app": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "external_dependencies": [
+      "postgres"
+    ],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "workload_ids": [
+      "app"
+    ],
+    "workload_set_correct": true
+  },
+  "reason": null,
+  "repeat": 2,
+  "semantic_normalization": {
+    "fence_removed": false,
+    "normalization_applied": false,
+    "normalization_rule": "RULE_1_VALID_RAW_YAML",
+    "normalized_payload": null,
+    "raw_parse_error": null,
+    "recovered_payload_sha256": "4e45fb55c7d458b6886fba3d8ab38b0c4e662e0bb9422270c5a07958df2c5d41",
+    "semantic_recoverability": "RECOVERED",
+    "trailing_prose_removed": false
+  },
+  "semantic_score": {
+    "completed": true,
+    "controller_correct": true,
+    "controllers": {
+      "app": "Deployment"
+    },
+    "exact_output_contract_adherence": true,
+    "exact_workload_set_match": true,
+    "external_dependencies": [
+      "postgres"
+    ],
+    "external_dependency_classification_correct": true,
+    "fabricated_workloads": 0,
+    "fence_stripped": false,
+    "missed_workloads": 0,
+    "module_as_workload_false_positives": 0,
+    "non_workload_classification_correct": false,
+    "non_workloads": [],
+    "over_split_count": 0,
+    "package_router_as_workload_false_positives": 0,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_parse_error": null,
+    "semantic_yaml_correctness": true,
+    "semantic_yaml_parseable": true,
+    "serialization_failure": false,
+    "shared_library_false_positives": 0,
+    "third_party_infrastructure_as_workload_false_positives": 0,
+    "under_split_count": 0,
+    "workload_ids": [
+      "app"
+    ],
+    "workload_precision": 1.0,
+    "workload_recall": 1.0,
+    "workload_set_correct": true
+  },
+  "snapshot_unchanged": true,
+  "status": "PASS",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

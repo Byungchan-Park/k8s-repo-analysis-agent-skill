@@ -1,0 +1,5 @@
+workloads:
+  - id: application
+    controller: Deployment
+non_workloads: []
+external_dependencies: []
