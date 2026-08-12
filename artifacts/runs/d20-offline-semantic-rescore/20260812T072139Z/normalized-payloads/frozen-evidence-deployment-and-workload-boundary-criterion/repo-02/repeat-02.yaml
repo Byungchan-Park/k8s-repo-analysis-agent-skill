@@ -1,0 +1,9 @@
+workloads:
+  - id: app
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies:
+  - id: db
+
