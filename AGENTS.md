@@ -22,3 +22,7 @@ If a preflight fails:
 Use short disposable runtime paths on Windows (for example `artifacts/d11rt`)
 when copying Skills. Keep per-run trace directories for evidence only. Do not
 modify the production Skill unless the user explicitly requests that change.
+
+After an experiment is complete, verify the relevant results and commit the
+experiment runner, frozen reports, and other task-related changes before
+handing off. Do not commit unrelated workspace changes.

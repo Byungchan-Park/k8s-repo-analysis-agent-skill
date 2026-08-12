@@ -7,6 +7,8 @@ artifacts/d11rt/
 artifacts/d13rt/
 artifacts/d15rt/
 artifacts/d15target/
+artifacts/d16rt/
+artifacts/d16target/
 artifacts/d11-install-check/
 artifacts/runtime-test/
 artifacts/runs/**/_opencode_runtime/

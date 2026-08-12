@@ -1,0 +1,62 @@
+{
+  "d15_extractor_sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a",
+  "excluded_paths": [
+    ".git/**",
+    "k8s/**",
+    "target/**",
+    "build/**",
+    ".gradle/**"
+  ],
+  "facts": [
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "$ ./mvnw clean package | $ ./mvnw cargo:run -P tomcat90 | docker run -p 8080:8080 jpetstore | $ ./mvnw clean verify -P tomcat90"
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yaml"
+      ],
+      "value": "declared_services=jpetstore; images=none"
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "Maven artifact=jpetstore; spring_boot_plugin=false"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "README.md",
+        "docker-compose.yaml",
+        "pom.xml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "generation": "exact D15 generic deterministic extraction of observable non-Kubernetes repository facts; no workload, boundary, or controller conclusions",
+  "inventory": [
+    {
+      "category": "container-or-process-descriptor",
+      "path": "Dockerfile"
+    },
+    {
+      "category": "root-runtime-documentation",
+      "path": "README.md"
+    },
+    {
+      "category": "container-or-process-descriptor",
+      "path": "docker-compose.yaml"
+    },
+    {
+      "category": "root-build-manifest",
+      "path": "pom.xml"
+    }
+  ]
+}

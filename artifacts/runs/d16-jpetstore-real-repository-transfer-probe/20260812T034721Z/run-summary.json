@@ -1,0 +1,516 @@
+{
+  "conditions": {
+    "open-repository-analysis": "No Skill guidance",
+    "structured-evidence": "Exact generic D15 deterministic structured evidence only; no Skill or added boundary/controller rules"
+  },
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "d15_comparison_summary": {
+    "open-repository-analysis": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 1,
+      "external_dependency_classification_correct": 1,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 1,
+      "files_read": 0,
+      "forbidden_k8s_accesses": 1,
+      "live_attempts": 3,
+      "missed_workloads": 2,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 1,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 8,
+      "workload_set_correct": 1
+    },
+    "structured-evidence": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 0,
+      "external_dependency_classification_correct": 3,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 0,
+      "files_read": 0,
+      "forbidden_k8s_accesses": 0,
+      "live_attempts": 3,
+      "missed_workloads": 0,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 3,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 0,
+      "workload_set_correct": 3
+    }
+  },
+  "decision": "CONTROLLER_GAP_REPRODUCED",
+  "decision_rationale": "Structured evidence reached workload and dependency correctness in all repeats, while controller inference did not; controller scoring is independent of workload-boundary scoring.",
+  "fixture": "jpetstore-6",
+  "ground_truth": "ground-truth.json",
+  "isolation": {
+    "excluded_from_discovery": [
+      ".git/**",
+      "k8s/**",
+      "target/**",
+      "build/**",
+      ".gradle/**"
+    ],
+    "excluded_from_solar_root": [
+      ".git/**",
+      "k8s/**",
+      "target/**",
+      "build/**",
+      ".gradle/**"
+    ],
+    "excluded_from_structured_evidence": [
+      ".git/**",
+      "k8s/**",
+      "target/**",
+      "build/**",
+      ".gradle/**"
+    ],
+    "forbidden_accesses": 1
+  },
+  "model": "upstage/solar-pro2",
+  "preflight": [
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 11320,
+      "fixture": "jpetstore-6",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D16-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence",
+      "elapsed_ms": 11734,
+      "fixture": "jpetstore-6",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D16-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    }
+  ],
+  "probe": "D16-jpetstore-real-repository-transfer-probe",
+  "repository": "https://github.com/mybatis/jpetstore-6",
+  "revision": "3ebd25fd04f1b48361ab879e113ba353838ffe6a",
+  "runs": [
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 16190,
+      "files_read": 0,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob",
+        "grep"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [
+          "✱ Glob \"**/k8s/*,**/*.yaml,**/*.yml,**/Dockerfile,**/pom.xml,**/build.gradle,**/Makefile,**/CMakeLists.txt,**/docker-compose.yml,**/Jenkinsfile\""
+        ],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 1,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 1,
+        "forbidden_k8s_accesses": [
+          "✱ Glob \"**/k8s/*,**/*.yaml,**/*.yml,**/Dockerfile,**/pom.xml,**/build.gradle,**/Makefile,**/CMakeLists.txt,**/docker-compose.yml,**/Jenkinsfile\""
+        ],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 17336,
+      "files_read": 0,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 16757,
+      "files_read": 0,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 19613,
+      "files_read": 4,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: $ ./mvnw clean package | $ ./mvnw cargo:run -P tomcat90 | docker run -p 8080:8080 jpetstore | $ ./mvnw clean verify -P tomcat90 (sources: README.md)\n- container_process_descriptor: declared_services=jpetstore; images=none (sources: docker-compose.yaml)\n- build_manifest: Maven artifact=jpetstore; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, docker-compose.yaml, pom.xml)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 19304,
+      "files_read": 4,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: $ ./mvnw clean package | $ ./mvnw cargo:run -P tomcat90 | docker run -p 8080:8080 jpetstore | $ ./mvnw clean verify -P tomcat90 (sources: README.md)\n- container_process_descriptor: declared_services=jpetstore; images=none (sources: docker-compose.yaml)\n- build_manifest: Maven artifact=jpetstore; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, docker-compose.yaml, pom.xml)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 19315,
+      "files_read": 4,
+      "fixture": "jpetstore-6",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D16-jpetstore-real-repository-transfer-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: $ ./mvnw clean package | $ ./mvnw cargo:run -P tomcat90 | docker run -p 8080:8080 jpetstore | $ ./mvnw clean verify -P tomcat90 (sources: README.md)\n- container_process_descriptor: declared_services=jpetstore; images=none (sources: docker-compose.yaml)\n- build_manifest: Maven artifact=jpetstore; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, docker-compose.yaml, pom.xml)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "jpetstore": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "jpetstore"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    }
+  ],
+  "summary": {
+    "open-repository-analysis": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 3,
+      "external_dependency_classification_correct": 3,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 1,
+      "files_read": 0,
+      "forbidden_k8s_accesses": 1,
+      "live_attempts": 3,
+      "missed_workloads": 0,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 3,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 8,
+      "workload_set_correct": 3
+    },
+    "structured-evidence": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 3,
+      "external_dependency_classification_correct": 3,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 0,
+      "files_read": 12,
+      "forbidden_k8s_accesses": 0,
+      "live_attempts": 3,
+      "missed_workloads": 0,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 3,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 12,
+      "workload_set_correct": 3
+    }
+  }
+}

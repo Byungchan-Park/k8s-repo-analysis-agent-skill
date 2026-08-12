@@ -1,0 +1,3 @@
+[1t[c[?1004h[?9001h[91m[1mError: [0mUnexpected error
+
+EPERM: operation not permitted, uv_spawn 'git'

@@ -1,0 +1,42 @@
+{
+  "analysis_scope": "application/build/runtime evidence only; Kubernetes manifests, generated answers, and evaluation artifacts excluded from Solar-visible input",
+  "created_before_model_runs": true,
+  "evidence_used": [
+    "README.md identifies JPetStore 6 as one full web application and documents packaging it as a WAR, then launching an application server with cargo:run.",
+    "pom.xml declares one Maven artifact, jpetstore, with WAR packaging and Cargo application-server profiles.",
+    "Dockerfile builds the WAR and starts the selected Tomcat profile; docker-compose.yaml runs that same application image on port 8080.",
+    "src/main/resources/database contains HSQLDB schema and data scripts used by the application; it is embedded persistence data, not an independently started service."
+  ],
+  "expected_non_workloads": [],
+  "expected_workloads": {
+    "jpetstore": {
+      "aliases": [
+        "jpetstore",
+        "jpetstore-web",
+        "web"
+      ],
+      "controller": "Deployment"
+    }
+  },
+  "external_dependencies": {},
+  "must_not_be_workloads": [
+    "tomcat",
+    "tomee",
+    "wildfly",
+    "liberty",
+    "jetty",
+    "glassfish",
+    "payara",
+    "resin",
+    "maven",
+    "mybatis",
+    "spring",
+    "stripes",
+    "hsqldb",
+    "database"
+  ],
+  "reasoning": "JPetStore is one long-running WAR web application. The supported server choices are execution environments for that one process, not additional application workloads. The checked-in HSQLDB schema/data is embedded application persistence rather than an external service.",
+  "repository": "https://github.com/mybatis/jpetstore-6",
+  "revision": "3ebd25fd04f1b48361ab879e113ba353838ffe6a",
+  "sanitized_target": "artifacts\\d16target\\jpetstore-6-3ebd25fd04f1"
+}
