@@ -70,6 +70,8 @@ Required interpretation:
 - `api` and `worker` are separate independently deployable workload units because they have separate Compose services and distinct long-running commands.
 - Both `api` and `worker` are Kubernetes `Deployment` workload units.
 - `redis` is an external dependency, not an application workload unit, because it is image-only third-party infrastructure.
+- If `redis` appears in `process_candidates`, mark it rejected and still include a valid `start_definition` object with status `not_applicable`, value null, rationale, and evidence.
+- The required dependency relationships are `api->redis` and `worker->redis`; include both in `relationships`.
 - Preserve unknowns for replicas, resources, image name for application workloads, and health probes; do not invent them.
 """
 
@@ -224,6 +226,8 @@ def semantic_contract_passes(score: dict[str, object]) -> bool:
         and score.get("exact_workload_set_match") is True
         and score.get("controller_type_accuracy") == 1.0
         and score.get("exact_external_dependency_set_match") is True
+        and score.get("exact_relationship_set_match") is True
+        and score.get("unsupported_deployment_claim_count") == 0
     )
 
 
@@ -235,6 +239,10 @@ def semantic_contract_failure_reason(score: dict[str, object]) -> str:
         failed.append("controller classification")
     if score.get("exact_external_dependency_set_match") is not True:
         failed.append("external dependency classification")
+    if score.get("exact_relationship_set_match") is not True:
+        failed.append("relationship set")
+    if score.get("unsupported_deployment_claim_count") != 0:
+        failed.append("unsupported deployment claims")
     return "semantic score did not preserve frozen truth: " + ", ".join(failed)
 
 

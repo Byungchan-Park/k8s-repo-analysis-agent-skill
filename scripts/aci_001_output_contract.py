@@ -74,7 +74,26 @@ def structured_output_format() -> dict[str, object]:
 
 def render_structured_intermediate(value: dict[str, object]) -> str:
     """Render a structured response locally, without requesting model YAML."""
-    return yaml.safe_dump(value, sort_keys=False, allow_unicode=True)
+    return yaml.safe_dump(_normalize_structured_response(value), sort_keys=False, allow_unicode=True)
+
+
+def _normalize_structured_response(value: dict[str, object]) -> dict[str, object]:
+    model = value.get("deployment_model")
+    if not isinstance(model, dict):
+        return value
+    candidates = model.get("process_candidates")
+    if isinstance(candidates, list):
+        for candidate in candidates:
+            if not isinstance(candidate, dict):
+                continue
+            if "start_definition" not in candidate or not isinstance(candidate.get("start_definition"), dict):
+                candidate["start_definition"] = {
+                    "status": "not_applicable",
+                    "value": None,
+                    "rationale": candidate.get("rejection_reason") or "No application start command applies to this rejected candidate",
+                    "evidence": [],
+                }
+    return value
 
 
 def validate_canonical_yaml(payload: str) -> tuple[bool, str]:
