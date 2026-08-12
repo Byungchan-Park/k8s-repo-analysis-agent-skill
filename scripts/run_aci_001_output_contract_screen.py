@@ -412,6 +412,8 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
     process: subprocess.Popen[str] | None = None
     before_ok, before_hash = _fixture_integrity(frozen)
     row: dict[str, object] = {"condition": condition, "repeat": repeat, "fixture": FIXTURE, "status": "HARNESS_FAILURE", "fixture_hash_before": before_hash, "prompt_requests": 0}
+    validation: dict[str, object] = {"valid": False, "harness_error": "trajectory did not complete"}
+    score: dict[str, object] = {"status": "HARNESS_FAILURE", "eligible_for_accuracy_scoring": False, "harness_error": "trajectory did not complete"}
     try:
         if not before_ok:
             raise RuntimeError("source or frozen fixture changed before trajectory")
@@ -443,19 +445,20 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
             validation = {"valid": False, "output": finalization.get("normalization_error")}
             score = {"status": "MODEL_FAILURE", "eligible_for_accuracy_scoring": False, "reason": "no final payload"}
             row["status"] = "MODEL_FAILURE"
-        write_json(directory / "validation.json", validation)
-        write_json(directory / "semantic-score.json", score)
         row["finalization"] = finalization
     except Exception as error:
         row["reason"] = str(error)
-        write_json(directory / "validation.json", {"valid": False, "harness_error": str(error)})
-        write_json(directory / "semantic-score.json", {"status": row["status"], "eligible_for_accuracy_scoring": False, "harness_error": str(error)})
+        validation = {"valid": False, "harness_error": str(error)}
+        score = {"status": row["status"], "eligible_for_accuracy_scoring": False, "harness_error": str(error)}
     finally:
         _stop_server(process)
     after_ok, after_hash = _fixture_integrity(frozen)
     row["fixture_hash_after"] = after_hash
     if not after_ok:
         row.update(status="HARNESS_FAILURE", reason="source or frozen fixture changed during trajectory")
+        score.update(status="HARNESS_FAILURE", eligible_for_accuracy_scoring=False, harness_error=row["reason"])
+    write_json(directory / "validation.json", validation)
+    write_json(directory / "semantic-score.json", score)
     write_json(directory / "run.json", row)
     return row
 

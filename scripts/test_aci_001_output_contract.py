@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import unittest
 from pathlib import Path
@@ -250,6 +251,47 @@ class OutputContractScreenTests(unittest.TestCase):
                 result = runner.preflight("freeform_normalized", frozen, args)
         self.assertEqual(result["status"], "HARNESS_FAILURE")
         self.assertFalse(result["checks"]["fixture_integrity_after_response"])
+
+    def test_primary_integrity_failure_updates_run_and_score_statuses(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            args = argparse.Namespace(run_root=root, opencode="opencode", timeout=1)
+            with (
+                patch.object(runner, "RUNTIME_ROOT", root / "runtime"),
+                patch.object(
+                    runner,
+                    "_fixture_integrity",
+                    side_effect=[(True, {"phase": "before"}), (False, {"phase": "after"})],
+                ),
+                patch.object(runner, "_start_server", return_value=(None, "http://unused")),
+                patch.object(
+                    runner,
+                    "_session_prompt",
+                    return_value=(
+                        {"parts": [{"type": "text", "text": "prompt"}]},
+                        {
+                            "info": {"finish": "stop"},
+                            "parts": [{"type": "text", "text": "deployment_model: {}\n"}],
+                        },
+                    ),
+                ),
+                patch.object(runner, "validate_canonical_yaml", return_value=(True, "VALID")),
+                patch.object(
+                    runner,
+                    "score_final_payload",
+                    return_value={"status": "PASS", "eligible_for_accuracy_scoring": True},
+                ),
+            ):
+                result = runner.run_primary("freeform_normalized", 1, root / "frozen", args)
+            run_record = json.loads(
+                (root / "freeform_normalized" / "repeat-01" / "run.json").read_text(encoding="utf-8")
+            )
+            score_record = json.loads(
+                (root / "freeform_normalized" / "repeat-01" / "semantic-score.json").read_text(encoding="utf-8")
+            )
+        self.assertEqual(result["status"], "HARNESS_FAILURE")
+        self.assertEqual(run_record["status"], "HARNESS_FAILURE")
+        self.assertEqual(score_record["status"], "HARNESS_FAILURE")
 
 
 if __name__ == "__main__":
