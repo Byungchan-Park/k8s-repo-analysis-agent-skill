@@ -1,6 +1,9 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from scripts import aci_001_output_contract as contract
+from scripts import run_aci_001_output_contract_screen as runner
 
 
 class NormalizeFreeformYamlTests(unittest.TestCase):
@@ -76,6 +79,39 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
         )
         self.assertTrue(score["eligible_for_accuracy_scoring"])
         self.assertTrue(score["exact_workload_set_match"])
+
+
+class OutputContractScreenTests(unittest.TestCase):
+    def test_preflight_failure_blocks_the_scored_matrix(self):
+        report = runner.summarize(
+            [],
+            [{"condition": "structured_intermediate", "status": "HARNESS_FAILURE"}],
+        )
+        self.assertEqual(report["classification"], "HARNESS_FAILURE")
+        self.assertEqual(report["scored_primary_trajectories"], 0)
+
+    def test_four_primary_trajectories_are_not_reported_as_four_provider_calls(self):
+        report = runner.summarize(
+            [{"condition": "structured_intermediate", "status": "PASS"}] * 2
+            + [{"condition": "freeform_normalized", "status": "PASS"}] * 2,
+            [
+                {"condition": "structured_intermediate", "status": "PASS"},
+                {"condition": "freeform_normalized", "status": "PASS"},
+            ],
+        )
+        self.assertEqual(report["scored_primary_trajectories"], 4)
+        self.assertIsNone(report["provider_call_cap"])
+
+    def test_freeform_result_keeps_raw_and_normalized_payloads_separate(self):
+        with TemporaryDirectory() as temporary_directory:
+            output = Path(temporary_directory)
+            result = runner.finalize_freeform(
+                "```yaml\ndeployment_model: {}\n```\n",
+                output,
+            )
+            self.assertTrue((output / "raw-output.txt").is_file())
+            self.assertTrue((output / "final-output.yaml").is_file())
+            self.assertEqual(result["normalization_rule"], "SINGLE_OUTER_YAML_FENCE")
 
 
 if __name__ == "__main__":

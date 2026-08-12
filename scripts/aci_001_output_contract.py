@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 
-_TEMPORARY_ROOT = Path(__file__).resolve().parents[1] / "artifacts"
+_TEMPORARY_ROOT: Path | None = None
 
 
 _OUTER_YAML_FENCE = re.compile(
