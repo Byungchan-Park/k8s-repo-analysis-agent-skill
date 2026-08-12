@@ -162,12 +162,24 @@ def _compose_service_facts(target: Path) -> tuple[list[dict[str, Any]], set[str]
                 if field in definition:
                     descriptor[field] = definition[field]
             facts.append(fact("compose_service_descriptor", descriptor, relative))
+            provenance: dict[str, Any] = {
+                "service": service,
+                "repository_local_build_context_present": False,
+                "repository_local_dockerfile_binding_present": False,
+                "image_reference_present": isinstance(definition.get("image"), str),
+            }
+            if isinstance(definition.get("image"), str):
+                provenance["image_reference"] = definition["image"]
             if context is None:
+                facts.append(fact("compose_build_provenance", provenance, relative))
                 continue
             context_path = compose_path.parent / context
             context_relative = _relative_if_local(target, context_path)
             if context_relative is None or not context_path.is_dir():
+                facts.append(fact("compose_build_provenance", provenance, relative))
                 continue
+            provenance["repository_local_build_context_present"] = True
+            provenance["build_context"] = context
             for candidate in context_path.rglob("*"):
                 if candidate.is_file() and candidate.name.lower() in {"dockerfile", "containerfile"}:
                     candidate_relative = _relative_if_local(target, candidate)
@@ -176,8 +188,12 @@ def _compose_service_facts(target: Path) -> tuple[list[dict[str, Any]], set[str]
             dockerfile_path = context_path / (dockerfile_value or "Dockerfile")
             dockerfile_relative = _relative_if_local(target, dockerfile_path)
             if dockerfile_relative is None or not dockerfile_path.is_file():
+                facts.append(fact("compose_build_provenance", provenance, relative))
                 continue
             dockerfiles.add(dockerfile_relative)
+            provenance["repository_local_dockerfile_binding_present"] = True
+            provenance["dockerfile"] = dockerfile_relative
+            facts.append(fact("compose_build_provenance", provenance, relative, dockerfile_relative))
             facts.append(fact("compose_service_runtime_definition", {
                 "service": service,
                 "build_context": context,
@@ -226,24 +242,79 @@ def _command_text(command: Any) -> str:
 
 
 def _executable_targets(command: Any) -> list[dict[str, str]]:
-    """Mechanically identify command arguments; this does not classify applications."""
+    """Mechanically identify executable or entrypoint targets only."""
     text = re.sub(r"\s+", " ", _command_text(command)).strip()
     found: list[dict[str, str]] = []
     for match in re.finditer(r"\buvicorn\b(?P<body>[^;&\n]*)", text):
         target = re.search(r"(?<!\S)([A-Za-z_][\w.]*:[A-Za-z_][\w]*)\b", match.group("body"))
         if target:
-            found.append({"launcher": "uvicorn", "target_type": "asgi_application", "target": target.group(1), "command": text})
+            found.append({"role": "executable_entrypoint", "launcher": "uvicorn", "target_type": "asgi_application", "target": target.group(1), "command": text})
     for match in re.finditer(r"\buvicorn\.run\s*\(\s*['\"]([A-Za-z_][\w.]*:[A-Za-z_][\w]*)", text):
-        found.append({"launcher": "uvicorn.run", "target_type": "asgi_application", "target": match.group(1), "command": text})
+        found.append({"role": "executable_entrypoint", "launcher": "uvicorn.run", "target_type": "asgi_application", "target": match.group(1), "command": text})
+    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+-m\s+([A-Za-z_][\w.]*)\b", text):
+        found.append({"role": "executable_entrypoint", "launcher": "python", "target_type": "python_module", "target": match.group(1), "command": text})
+    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+([\w./-]+\.py)\b", text):
+        found.append({"role": "executable_entrypoint", "launcher": "python", "target_type": "python_script", "target": match.group(1), "command": text})
+    return list({json.dumps(value, sort_keys=True): value for value in found}.values())
+
+
+def _command_application_references(command: Any) -> list[dict[str, str]]:
+    """Extract launcher configuration references without treating them as executables."""
+    text = re.sub(r"\s+", " ", _command_text(command)).strip()
+    found: list[dict[str, str]] = []
     for match in re.finditer(r"\bcelery\b(?P<body>[^;&\n]*)", text):
         target = re.search(r"(?:^|\s)-A\s+([A-Za-z_][\w.]*)\b", match.group("body"))
         if target:
-            found.append({"launcher": "celery", "target_type": "python_module", "target": target.group(1), "command": text})
-    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+-m\s+([A-Za-z_][\w.]*)\b", text):
-        found.append({"launcher": "python", "target_type": "python_module", "target": match.group(1), "command": text})
-    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+([\w./-]+\.py)\b", text):
-        found.append({"launcher": "python", "target_type": "python_script", "target": match.group(1), "command": text})
+            celery_command = match.group(0).strip().strip("`")
+            found.append({
+                "launcher": "celery",
+                "option": "-A",
+                "reference_type": "python_module",
+                "reference": target.group(1),
+                "command": celery_command,
+            })
     return list({json.dumps(value, sort_keys=True): value for value in found}.values())
+
+
+def _command_option_arguments(command: Any) -> list[dict[str, str]]:
+    """Extract generic option/argument pairs independently of executable targets."""
+    text = re.sub(r"\s+", " ", _command_text(command)).strip()
+    found: list[dict[str, str]] = []
+    for match in re.finditer(r"(?<!\S)(--[A-Za-z][\w-]*|-\w)(?:=|\s+)([^\s;&]+)", text):
+        found.append({"option": match.group(1), "argument": match.group(2), "command": text})
+    return list({json.dumps(value, sort_keys=True): value for value in found}.values())
+
+
+def _command_evidence_facts(command: Any, origin: str, source: str) -> list[dict[str, Any]]:
+    """Represent command targets by role while retaining their observed invocation."""
+    facts = [fact("executable_target", {**value, "origin": origin}, source) for value in _executable_targets(command)]
+    facts.extend(fact("command_application_reference", {**value, "origin": origin}, source) for value in _command_application_references(command))
+    facts.extend(fact("command_option_argument", {**value, "origin": origin}, source) for value in _command_option_arguments(command))
+    return facts
+
+
+def _maven_manifest_details(target: Path) -> dict[str, dict[str, Any]]:
+    """Parse Maven manifest identity and declared module relationships."""
+    details: dict[str, dict[str, Any]] = {}
+    namespace = "{http://maven.apache.org/POM/4.0.0}"
+    for path in allowed_files(target):
+        if path.name.lower() != "pom.xml":
+            continue
+        relative = path.relative_to(target).as_posix()
+        try:
+            root = ET.fromstring(_text(path))
+        except ET.ParseError:
+            continue
+        artifact = (root.findtext(f"{namespace}artifactId") or root.findtext("artifactId") or "").strip()
+        declared_packaging = (root.findtext(f"{namespace}packaging") or root.findtext("packaging") or "").strip()
+        modules = [node.text.strip() for node in root.findall(f"{namespace}modules/{namespace}module") + root.findall("modules/module") if node.text and node.text.strip()]
+        details[relative] = {
+            "artifact_id": artifact or "unspecified",
+            "effective_packaging": declared_packaging or "jar",
+            "packaging_origin": "declared" if declared_packaging else "maven_default",
+            "modules": modules,
+        }
+    return details
 
 
 def _documented_commands(text: str) -> list[str]:
@@ -282,8 +353,7 @@ def _python_launch_guard_facts(target: Path) -> list[dict[str, Any]]:
                 value["launch"] = launch
             facts.append(fact("python_launch_guard", value, relative))
             if launch:
-                for target_value in _executable_targets(launch):
-                    facts.append(fact("executable_target", {**target_value, "origin": "python_launch_guard"}, relative))
+                facts.extend(_command_evidence_facts(launch, "python_launch_guard", relative))
     return facts
 
 
@@ -291,6 +361,26 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
     """Extract generic observable facts without boundary/controller judgments."""
     files = {item["path"]: target / item["path"] for item in inventory_for(target)}
     facts: list[dict[str, Any]] = []
+    maven_manifests = _maven_manifest_details(target)
+    for manifest, details in sorted(maven_manifests.items()):
+        facts.append(fact("maven_module_artifact", {
+            "module_manifest": manifest,
+            "artifact_id": details["artifact_id"],
+        }, manifest))
+        facts.append(fact("maven_module_output", {
+            "module_manifest": manifest,
+            "effective_packaging": details["effective_packaging"],
+            "packaging_origin": details["packaging_origin"],
+        }, manifest))
+        manifest_path = target / manifest
+        for module_path in details["modules"]:
+            child_manifest = _relative_if_local(target, manifest_path.parent / module_path / "pom.xml")
+            relation = {"parent_manifest": manifest, "module_path": module_path}
+            relation_sources = [manifest]
+            if child_manifest is not None and child_manifest in maven_manifests:
+                relation["child_manifest"] = child_manifest
+                relation_sources.append(child_manifest)
+            facts.append(fact("maven_declared_module", relation, *relation_sources))
     compose_facts, linked_dockerfiles = _compose_service_facts(target)
     facts.extend(compose_facts)
     # Dockerfiles are limited to repository-local Compose build contexts. This
@@ -305,8 +395,7 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
             if commands:
                 for command in commands:
                     facts.append(fact("documented_runtime_command", command, relative))
-                    for target_value in _executable_targets(command):
-                        facts.append(fact("executable_target", {**target_value, "origin": "documented_runtime_command"}, relative))
+                    facts.extend(_command_evidence_facts(command, "documented_runtime_command", relative))
         elif name == "pom.xml":
             try:
                 root = ET.fromstring(text)
@@ -344,13 +433,26 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
                     "command": command,
                     "dockerfile": relative,
                 }, relative))
-                for target_value in _executable_targets(command):
-                    facts.append(fact("executable_target", {**target_value, "origin": "dockerfile_runtime_command"}, relative))
+                facts.extend(_command_evidence_facts(command, "dockerfile_runtime_command", relative))
         elif name.endswith((".java", ".kt")):
             package = re.search(r"\bpackage\s+([\w.]+)\s*;", text)
             klass = re.search(r"\bclass\s+([A-Za-z_][A-Za-z0-9_]*)", text)
             if package and klass and re.search(r"\bstatic\s+void\s+main\s*\(", text):
-                facts.append(fact("executable_bootstrap", f"{package.group(1)}.{klass.group(1)} declares static main", relative))
+                bootstrap = f"{package.group(1)}.{klass.group(1)}"
+                facts.append(fact("executable_bootstrap", f"{bootstrap} declares static main", relative))
+                owner = path.parent
+                while owner != target.parent:
+                    manifest = _relative_if_local(target, owner / "pom.xml")
+                    if manifest is not None and manifest in maven_manifests:
+                        details = maven_manifests[manifest]
+                        facts.append(fact("executable_bootstrap_ownership", {
+                            "bootstrap": bootstrap,
+                            "source_path": relative,
+                            "owning_module_manifest": manifest,
+                            "artifact_id": details["artifact_id"],
+                        }, relative, manifest))
+                        break
+                    owner = owner.parent
         elif name.startswith(RUNTIME_CONFIG_PREFIXES):
             values = []
             for line in text.splitlines():

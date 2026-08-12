@@ -1,0 +1,35 @@
+{
+  "classification": "IDENTITY_AND_OWNERSHIP_EVIDENCE_READY",
+  "new_evidence_sha256": "fa7076995abff3662a26f889a2bc91f345f36e0c389e5e7511b6b99e57a7ccb1",
+  "new_fact_kinds": [
+    "command_application_reference",
+    "command_option_argument",
+    "compose_build_provenance",
+    "executable_bootstrap_ownership",
+    "maven_declared_module",
+    "maven_module_artifact",
+    "maven_module_output"
+  ],
+  "old_evidence_sha256": "4b5134a8e49a5c8f4a7844c648312c08af719002060693014e741d61a57945df",
+  "required_gates": {
+    "no-conclusion-leakage": true,
+    "repo-01-module-artifact-bootstrap-chain": true,
+    "repo-02-compose-dockerfile-executable-chain": true,
+    "repo-03-three-independent-chains": true,
+    "repo-04-celery-configuration-not-executable": true,
+    "repo-04-local-and-image-provenance": true
+  },
+  "snapshot_hashes_match_d19_f_audit": {
+    "repo-01": true,
+    "repo-02": true,
+    "repo-03": true,
+    "repo-04": true
+  },
+  "snapshot_sha256": {
+    "repo-01": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9",
+    "repo-02": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b",
+    "repo-03": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee",
+    "repo-04": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93"
+  },
+  "solar_or_opencode_started": false
+}

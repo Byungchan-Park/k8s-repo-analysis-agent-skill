@@ -21,9 +21,46 @@ def values(facts: list[dict], kind: str) -> list[dict]:
 
 
 class D19ProcessEvidenceTests(unittest.TestCase):
-    def test_repo_01_is_semantically_identical_to_frozen_d15_evidence(self) -> None:
-        frozen = json.loads((ROOT / "artifacts" / "runs" / "d19-evidence-based-real-repository-topology-generalization-probe" / "20260812T052657Z" / "frozen-evidence.json").read_text(encoding="utf-8"))
-        self.assertEqual(evidence("repo-01"), frozen["repo-01"])
+    def test_repo_01_links_parent_module_artifact_and_bootstrap_ownership(self) -> None:
+        facts = evidence("repo-01")
+        self.assertIn(
+            {
+                "parent_manifest": "pom.xml",
+                "module_path": "application",
+                "child_manifest": "application/pom.xml",
+            },
+            values(facts, "maven_declared_module"),
+        )
+        self.assertIn(
+            {
+                "module_manifest": "application/pom.xml",
+                "artifact_id": "application",
+            },
+            values(facts, "maven_module_artifact"),
+        )
+        self.assertIn(
+            {
+                "module_manifest": "application/pom.xml",
+                "effective_packaging": "jar",
+                "packaging_origin": "maven_default",
+            },
+            values(facts, "maven_module_output"),
+        )
+        self.assertIn(
+            {
+                "bootstrap": "com.example.multimodule.application.DemoApplication",
+                "source_path": "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+                "owning_module_manifest": "application/pom.xml",
+                "artifact_id": "application",
+            },
+            values(facts, "executable_bootstrap_ownership"),
+        )
+        artifacts = values(facts, "maven_module_artifact")
+        self.assertIn({"module_manifest": "pom.xml", "artifact_id": "gs-multi-module"}, artifacts)
+        self.assertNotEqual(
+            next(item["artifact_id"] for item in artifacts if item["module_manifest"] == "pom.xml"),
+            next(item["artifact_id"] for item in artifacts if item["module_manifest"] == "application/pom.xml"),
+        )
 
     def test_repo_02_compose_dockerfile_and_uvicorn_chain(self) -> None:
         facts = evidence("repo-02")
@@ -47,19 +84,80 @@ class D19ProcessEvidenceTests(unittest.TestCase):
             self.assertTrue(any(value["dockerfile"] == dockerfile and value["instruction"] == "CMD" for value in commands))
             self.assertTrue(any(fact["sources"] == [dockerfile] and fact["value"]["target"] == "main:app" for fact in facts if fact["kind"] == "executable_target"))
 
-    def test_repo_04_exposes_api_worker_and_image_command_facts(self) -> None:
+    def test_repo_04_exposes_api_worker_image_and_documented_command_facts(self) -> None:
         facts = evidence("repo-04")
         links = values(facts, "compose_service_runtime_definition")
         self.assertIn({"service": "fastapi", "build_context": ".", "dockerfile": "Dockerfile"}, links)
         self.assertIn({"service": "worker", "build_context": "./celery_app/", "dockerfile": "celery_app/Dockerfile"}, links)
         self.assertTrue(any(value.get("target") == "main:app" for value in values(facts, "executable_target")))
-        self.assertTrue(any(value.get("target") == "celery_app" for value in values(facts, "executable_target")))
+        self.assertFalse(any(value.get("target") in {"celery_app", "main.celery_app"} for value in values(facts, "executable_target")))
+        references = values(facts, "command_application_reference")
+        self.assertIn(
+            {
+                "launcher": "celery",
+                "option": "-A",
+                "reference_type": "python_module",
+                "reference": "celery_app",
+                "command": "celery -A celery_app worker --loglevel=info",
+                "origin": "documented_runtime_command",
+            },
+            references,
+        )
+        self.assertIn(
+            {
+                "launcher": "celery",
+                "option": "-A",
+                "reference_type": "python_module",
+                "reference": "main.celery_app",
+                "command": "celery -A main.celery_app flower",
+                "origin": "documented_runtime_command",
+            },
+            references,
+        )
         descriptors = values(facts, "compose_service_descriptor")
         self.assertIn({"service": "redis", "image": "redis:6.0"}, descriptors)
         self.assertIn({"service": "flower", "image": "mher/flower:0.9.7", "command": ["--broker=redis://redis:6379/0"]}, descriptors)
+        provenance = values(facts, "compose_build_provenance")
+        self.assertIn(
+            {
+                "service": "fastapi",
+                "repository_local_build_context_present": True,
+                "build_context": ".",
+                "repository_local_dockerfile_binding_present": True,
+                "dockerfile": "Dockerfile",
+                "image_reference_present": False,
+            },
+            provenance,
+        )
+        self.assertIn(
+            {
+                "service": "worker",
+                "repository_local_build_context_present": True,
+                "build_context": "./celery_app/",
+                "repository_local_dockerfile_binding_present": True,
+                "dockerfile": "celery_app/Dockerfile",
+                "image_reference_present": False,
+            },
+            provenance,
+        )
+        for service, image in (("redis", "redis:6.0"), ("flower", "mher/flower:0.9.7")):
+            self.assertIn(
+                {
+                    "service": service,
+                    "repository_local_build_context_present": False,
+                    "repository_local_dockerfile_binding_present": False,
+                    "image_reference_present": True,
+                    "image_reference": image,
+                },
+                provenance,
+            )
 
     def test_facts_do_not_add_answer_bearing_fields(self) -> None:
-        forbidden = {"is_workload", "independent_lifecycle", "deployable", "controller", "microservice", "monolith"}
+        forbidden = {
+            "is_workload", "not_workload", "repository_owned_workload",
+            "independently_deployable", "independent_lifecycle", "deployable",
+            "controller", "microservice", "monolith",
+        }
         for repository in ("repo-01", "repo-02", "repo-03", "repo-04"):
             for fact in evidence(repository):
                 self.assertFalse(forbidden & set(fact))

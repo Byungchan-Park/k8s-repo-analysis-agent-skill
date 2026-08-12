@@ -1,0 +1,964 @@
+{
+  "repo-01": [
+    {
+      "kind": "maven_module_artifact",
+      "sources": [
+        "application/pom.xml"
+      ],
+      "value": {
+        "artifact_id": "application",
+        "module_manifest": "application/pom.xml"
+      }
+    },
+    {
+      "kind": "maven_module_output",
+      "sources": [
+        "application/pom.xml"
+      ],
+      "value": {
+        "effective_packaging": "jar",
+        "module_manifest": "application/pom.xml",
+        "packaging_origin": "maven_default"
+      }
+    },
+    {
+      "kind": "maven_module_artifact",
+      "sources": [
+        "library/pom.xml"
+      ],
+      "value": {
+        "artifact_id": "library",
+        "module_manifest": "library/pom.xml"
+      }
+    },
+    {
+      "kind": "maven_module_output",
+      "sources": [
+        "library/pom.xml"
+      ],
+      "value": {
+        "effective_packaging": "jar",
+        "module_manifest": "library/pom.xml",
+        "packaging_origin": "maven_default"
+      }
+    },
+    {
+      "kind": "maven_module_artifact",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": {
+        "artifact_id": "gs-multi-module",
+        "module_manifest": "pom.xml"
+      }
+    },
+    {
+      "kind": "maven_module_output",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": {
+        "effective_packaging": "pom",
+        "module_manifest": "pom.xml",
+        "packaging_origin": "declared"
+      }
+    },
+    {
+      "kind": "maven_declared_module",
+      "sources": [
+        "pom.xml",
+        "library/pom.xml"
+      ],
+      "value": {
+        "child_manifest": "library/pom.xml",
+        "module_path": "library",
+        "parent_manifest": "pom.xml"
+      }
+    },
+    {
+      "kind": "maven_declared_module",
+      "sources": [
+        "pom.xml",
+        "application/pom.xml"
+      ],
+      "value": {
+        "child_manifest": "application/pom.xml",
+        "module_path": "application",
+        "parent_manifest": "pom.xml"
+      }
+    },
+    {
+      "kind": "executable_bootstrap",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java"
+      ],
+      "value": "com.example.multimodule.application.DemoApplication declares static main"
+    },
+    {
+      "kind": "executable_bootstrap_ownership",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+        "application/pom.xml"
+      ],
+      "value": {
+        "artifact_id": "application",
+        "bootstrap": "com.example.multimodule.application.DemoApplication",
+        "owning_module_manifest": "application/pom.xml",
+        "source_path": "application/src/main/java/com/example/multimodule/application/DemoApplication.java"
+      }
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "Maven artifact=gs-multi-module; spring_boot_plugin=false"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+        "application/src/main/resources/application.properties",
+        "pom.xml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-02": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": ".",
+        "service": "app"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "app"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "service": "app"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image": "postgres:11.5-alpine",
+        "service": "db"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image_reference": "postgres:11.5-alpine",
+        "image_reference_present": true,
+        "repository_local_build_context_present": false,
+        "repository_local_dockerfile_binding_present": false,
+        "service": "db"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "Dockerfile"
+      ],
+      "value": {
+        "command": "poetry run alembic upgrade head &&\npoetry run uvicorn --host=0.0.0.0 app.main:app",
+        "dockerfile": "Dockerfile",
+        "form": "shell",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "Dockerfile"
+      ],
+      "value": {
+        "command": "poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "role": "executable_entrypoint",
+        "target": "app.main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "Dockerfile"
+      ],
+      "value": {
+        "argument": "0.0.0.0",
+        "command": "poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app",
+        "option": "--host",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=app,db; images=postgres:11.5-alpine"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-03": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./recommender-service",
+        "service": "recommender"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./recommender-service",
+        "dockerfile": "recommender-service/Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "recommender"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./recommender-service",
+        "dockerfile": "recommender-service/Dockerfile",
+        "service": "recommender"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./fraud_detection_service",
+        "service": "fraud_detection"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./fraud_detection_service",
+        "dockerfile": "fraud_detection_service/Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "fraud_detection"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./fraud_detection_service",
+        "dockerfile": "fraud_detection_service/Dockerfile",
+        "service": "fraud_detection"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./chatbot_service",
+        "service": "chatbot"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./chatbot_service",
+        "dockerfile": "chatbot_service/Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "chatbot"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./chatbot_service",
+        "dockerfile": "chatbot_service/Dockerfile",
+        "service": "chatbot"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8003"
+        ],
+        "dockerfile": "chatbot_service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8003",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "role": "executable_entrypoint",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "argument": "0.0.0.0",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8003",
+        "option": "--host",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "argument": "8003",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8003",
+        "option": "--port",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=recommender,fraud_detection,chatbot; images=none"
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8002"
+        ],
+        "dockerfile": "fraud_detection_service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8002",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "role": "executable_entrypoint",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "argument": "0.0.0.0",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8002",
+        "option": "--host",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "argument": "8002",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8002",
+        "option": "--port",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8001"
+        ],
+        "dockerfile": "recommender-service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8001",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "role": "executable_entrypoint",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "argument": "0.0.0.0",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8001",
+        "option": "--host",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "argument": "8001",
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8001",
+        "option": "--port",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "chatbot_service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8003)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "fraud_detection_service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8002)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "recommender-service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8001)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "transformers/transform.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "os.makedirs(\"models\", exist_ok=True)"
+      }
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "chatbot_service/Dockerfile",
+        "docker-compose.yml",
+        "fraud_detection_service/Dockerfile",
+        "recommender-service/Dockerfile"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-04": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image": "redis:6.0",
+        "service": "redis"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image_reference": "redis:6.0",
+        "image_reference_present": true,
+        "repository_local_build_context_present": false,
+        "repository_local_dockerfile_binding_present": false,
+        "service": "redis"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": ".",
+        "service": "fastapi"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "fastapi"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "service": "fastapi"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./celery_app/",
+        "service": "worker"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml",
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./celery_app/",
+        "dockerfile": "celery_app/Dockerfile",
+        "image_reference_present": false,
+        "repository_local_build_context_present": true,
+        "repository_local_dockerfile_binding_present": true,
+        "service": "worker"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./celery_app/",
+        "dockerfile": "celery_app/Dockerfile",
+        "service": "worker"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "command": [
+          "--broker=redis://redis:6379/0"
+        ],
+        "image": "mher/flower:0.9.7",
+        "service": "flower"
+      }
+    },
+    {
+      "kind": "compose_build_provenance",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image_reference": "mher/flower:0.9.7",
+        "image_reference_present": true,
+        "repository_local_build_context_present": false,
+        "repository_local_dockerfile_binding_present": false,
+        "service": "flower"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "Just one-line command ```docker-compose up -d```to start up the redis, Fastapi server, flower and our worker."
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "celery -A celery_app worker --loglevel=info"
+    },
+    {
+      "kind": "command_application_reference",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --loglevel=info",
+        "launcher": "celery",
+        "option": "-A",
+        "origin": "documented_runtime_command",
+        "reference": "celery_app",
+        "reference_type": "python_module"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "celery_app",
+        "command": "celery -A celery_app worker --loglevel=info",
+        "option": "-A",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "info",
+        "command": "celery -A celery_app worker --loglevel=info",
+        "option": "--loglevel",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "celery -A celery_app worker --pool=solo --loglevel=info"
+    },
+    {
+      "kind": "command_application_reference",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --pool=solo --loglevel=info",
+        "launcher": "celery",
+        "option": "-A",
+        "origin": "documented_runtime_command",
+        "reference": "celery_app",
+        "reference_type": "python_module"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "celery_app",
+        "command": "celery -A celery_app worker --pool=solo --loglevel=info",
+        "option": "-A",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "solo",
+        "command": "celery -A celery_app worker --pool=solo --loglevel=info",
+        "option": "--pool",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "info",
+        "command": "celery -A celery_app worker --pool=solo --loglevel=info",
+        "option": "--loglevel",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "4. Start Celery Flower to monitor. `celery -A main.celery_app flower"
+    },
+    {
+      "kind": "command_application_reference",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "celery -A main.celery_app flower",
+        "launcher": "celery",
+        "option": "-A",
+        "origin": "documented_runtime_command",
+        "reference": "main.celery_app",
+        "reference_type": "python_module"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "argument": "main.celery_app",
+        "command": "4. Start Celery Flower to monitor. `celery -A main.celery_app flower",
+        "option": "-A",
+        "origin": "documented_runtime_command"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "5. Start the Fastapi web server. `poetry run python main.py"
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "5. Start the Fastapi web server. `poetry run python main.py",
+        "launcher": "python",
+        "origin": "documented_runtime_command",
+        "role": "executable_entrypoint",
+        "target": "main.py",
+        "target_type": "python_script"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "command": "celery\n-A celery_app\nworker\n--loglevel INFO",
+        "dockerfile": "celery_app/Dockerfile",
+        "form": "shell",
+        "instruction": "ENTRYPOINT"
+      }
+    },
+    {
+      "kind": "command_application_reference",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --loglevel INFO",
+        "launcher": "celery",
+        "option": "-A",
+        "origin": "dockerfile_runtime_command",
+        "reference": "celery_app",
+        "reference_type": "python_module"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "argument": "celery_app",
+        "command": "celery -A celery_app worker --loglevel INFO",
+        "option": "-A",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "command_option_argument",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "argument": "INFO",
+        "command": "celery -A celery_app worker --loglevel INFO",
+        "option": "--loglevel",
+        "origin": "dockerfile_runtime_command"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=redis,fastapi,worker,flower; images=redis:6.0,mher/flower:0.9.7"
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "main.py"
+      ],
+      "value": {
+        "command": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)",
+        "launcher": "uvicorn.run",
+        "origin": "python_launch_guard",
+        "role": "executable_entrypoint",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "README.md",
+        "celery_app/Dockerfile",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ]
+}
