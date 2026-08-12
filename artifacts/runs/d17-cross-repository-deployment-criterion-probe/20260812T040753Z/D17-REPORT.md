@@ -13,4 +13,4 @@
 
 ## Treatment control
 
-Both conditions received byte-identified frozen evidence from D15/D16. B added only the stated runtime-semantics criterion—no repository-specific evidence, filename, framework mapping, or other controller rule. Per-run `evidence-reliance.json` records observable citations and terminal source-path access; the exact YAML contract does not allow the model to provide a rationale.
+Both conditions received byte-identified frozen evidence from D15/D16. B added only the stated runtime-semantics criterion—no repository-specific evidence, filename, framework mapping, or other controller rule. Per-run `evidence-reliance.json` records observable citations and source-path mentions; the exact YAML contract does not allow the model to provide a rationale or expose internal reasoning.

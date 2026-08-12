@@ -261,7 +261,7 @@ def markdown(report: dict[str, Any]) -> str:
         for fixture in FIXTURES:
             item = report["summary"][condition][fixture]
             lines.append(f"| {labels[condition]} | {fixture} | {item['workload_set_correct']}/3 | {item['controller_correct']}/3 | {item['external_dependency_classification_correct']}/3 | {item['semantic_yaml_parseable']}/3 | {item['exact_output_contract_adherence']}/3 |")
-    lines += ["", "## Treatment control", "", "Both conditions received byte-identified frozen evidence from D15/D16. B added only the stated runtime-semantics criterion—no repository-specific evidence, filename, framework mapping, or other controller rule. Per-run `evidence-reliance.json` records observable citations and terminal source-path access; the exact YAML contract does not allow the model to provide a rationale.", ""]
+    lines += ["", "## Treatment control", "", "Both conditions received byte-identified frozen evidence from D15/D16. B added only the stated runtime-semantics criterion—no repository-specific evidence, filename, framework mapping, or other controller rule. Per-run `evidence-reliance.json` records observable citations and source-path mentions; the exact YAML contract does not allow the model to provide a rationale or expose internal reasoning.", ""]
     return "\n".join(lines)
 
 
