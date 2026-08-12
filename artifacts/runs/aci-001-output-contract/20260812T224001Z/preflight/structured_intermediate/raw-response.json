@@ -1,0 +1,136 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.0013515,
+    "finish": "tool-calls",
+    "id": "msg_ff821fd3e001Z0M6O6GlSrLrEe",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff821f97b001dUZnLFIDP58Y6n",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T224001Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007de06e1ffeks3MBplb2oQjzG",
+    "structured": {
+      "deployment_model": {
+        "application": {},
+        "external_dependencies": [],
+        "model_status": {},
+        "process_candidates": [],
+        "relationships": [],
+        "workload_units": []
+      }
+    },
+    "time": {
+      "completed": 1786574407796,
+      "created": 1786574404926
+    },
+    "tokens": {
+      "cache": {
+        "read": 432,
+        "write": 0
+      },
+      "input": 5293,
+      "output": 113,
+      "reasoning": 0,
+      "total": 5838
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff8220606001Dz2Y0gIV3rcX7n",
+      "messageID": "msg_ff821fd3e001Z0M6O6GlSrLrEe",
+      "sessionID": "ses_007de06e1ffeks3MBplb2oQjzG",
+      "snapshot": "c7f6d92ff28bdcff40108da295aaeb222044daaa",
+      "type": "step-start"
+    },
+    {
+      "callID": "s8218l03e0",
+      "id": "prt_ff822060f001M51PAHrHEY0Lz1",
+      "messageID": "msg_ff821fd3e001Z0M6O6GlSrLrEe",
+      "sessionID": "ses_007de06e1ffeks3MBplb2oQjzG",
+      "state": {
+        "input": {
+          "deployment_model": {
+            "application": {},
+            "external_dependencies": [],
+            "model_status": {},
+            "process_candidates": [],
+            "relationships": [],
+            "workload_units": []
+          }
+        },
+        "metadata": {
+          "valid": true
+        },
+        "output": "Structured output captured successfully.",
+        "status": "completed",
+        "time": {
+          "end": 1786574407316,
+          "start": 1786574407306
+        },
+        "title": "Structured Output"
+      },
+      "tool": "StructuredOutput",
+      "type": "tool"
+    },
+    {
+      "callID": "tmy9vc0p5q",
+      "id": "prt_ff82206be001f4EdZHmTyNVWUK",
+      "messageID": "msg_ff821fd3e001Z0M6O6GlSrLrEe",
+      "sessionID": "ses_007de06e1ffeks3MBplb2oQjzG",
+      "state": {
+        "input": {
+          "todos": [
+            {
+              "content": "This is a preflight. No analysis or tool use was performed as requested. Returned empty transport structure per instructions.",
+              "priority": "low",
+              "status": "completed"
+            }
+          ]
+        },
+        "metadata": {
+          "todos": [
+            {
+              "content": "This is a preflight. No analysis or tool use was performed as requested. Returned empty transport structure per instructions.",
+              "priority": "low",
+              "status": "completed"
+            }
+          ],
+          "truncated": false
+        },
+        "output": "[\n  {\n    \"content\": \"This is a preflight. No analysis or tool use was performed as requested. Returned empty transport structure per instructions.\",\n    \"status\": \"completed\",\n    \"priority\": \"low\"\n  }\n]",
+        "status": "completed",
+        "time": {
+          "end": 1786574407657,
+          "start": 1786574407655
+        },
+        "title": "0 todos"
+      },
+      "tool": "todowrite",
+      "type": "tool"
+    },
+    {
+      "cost": 0.0013515,
+      "id": "prt_ff82208240010fZ7s2SoEeHm5D",
+      "messageID": "msg_ff821fd3e001Z0M6O6GlSrLrEe",
+      "reason": "tool-calls",
+      "sessionID": "ses_007de06e1ffeks3MBplb2oQjzG",
+      "snapshot": "c7f6d92ff28bdcff40108da295aaeb222044daaa",
+      "tokens": {
+        "cache": {
+          "read": 432,
+          "write": 0
+        },
+        "input": 5293,
+        "output": 113,
+        "reasoning": 0,
+        "total": 5838
+      },
+      "type": "step-finish"
+    }
+  ]
+}
