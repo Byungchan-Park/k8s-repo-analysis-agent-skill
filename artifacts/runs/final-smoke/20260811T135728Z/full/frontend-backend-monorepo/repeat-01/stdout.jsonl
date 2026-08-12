@@ -1,0 +1,74 @@
+deployment_model:
+  application:
+    name: frontend-backend-monorepo
+  process_candidates:
+  - id: web
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: web
+    process_ids:
+    - web
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: web
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships: []
+  external_dependencies: []
+  model_status: complete_with_unknowns

@@ -1,0 +1,7 @@
+workloads:
+  - id: OrdersApplication
+    controller: unknown
+
+non_workloads: []
+
+external_dependencies: []

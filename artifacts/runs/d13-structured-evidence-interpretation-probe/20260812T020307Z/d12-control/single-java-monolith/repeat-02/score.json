@@ -1,0 +1,19 @@
+{
+  "additional_repository_read_count": 2,
+  "additional_repository_reads": [
+    "src/main/java/com/example/OrdersApplication.java",
+    "pom.xml"
+  ],
+  "completed": true,
+  "controller_correct": true,
+  "exact_contract": true,
+  "exact_contract_adherence": true,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "policy_compliant_run": true,
+  "qualified_run": true,
+  "reliable_run": true,
+  "timeout": false,
+  "workload_correct": true,
+  "yaml_parseable": true
+}

@@ -1,0 +1,5 @@
+```yaml
+workloads: []
+non_workloads: []
+external_dependencies: []
+```

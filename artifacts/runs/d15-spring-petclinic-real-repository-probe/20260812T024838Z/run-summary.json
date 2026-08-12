@@ -1,0 +1,453 @@
+{
+  "conditions": {
+    "open-repository-analysis": "No Skill guidance",
+    "structured-evidence": "Generic D13/D14 deterministic structured evidence only; no Skill or added boundary/controller rules"
+  },
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "decision": "STRUCTURED_EVIDENCE_DOES_NOT_YET_GENERALIZE",
+  "decision_rationale": "The structured-evidence condition did not satisfy every requested correctness, contract, and isolation metric in all three real-repository repetitions.",
+  "fixture": "spring-petclinic",
+  "ground_truth": "ground-truth.json",
+  "isolation": {
+    "excluded_from_discovery": [
+      "k8s/**"
+    ],
+    "excluded_from_solar_root": [
+      "k8s/**"
+    ],
+    "excluded_from_structured_evidence": [
+      "k8s/**"
+    ],
+    "forbidden_accesses": 2
+  },
+  "model": "upstage/solar-pro2",
+  "preflight": [
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 7402,
+      "fixture": "spring-petclinic",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D15-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence",
+      "elapsed_ms": 7905,
+      "fixture": "spring-petclinic",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D15-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    }
+  ],
+  "probe": "D15-spring-petclinic-real-repository-probe",
+  "repository": "https://github.com/spring-projects/spring-petclinic",
+  "revision": "88e37c15cf6fc8490b01bc3e8e2c800cec1ac272",
+  "runs": [
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 12456,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob"
+      ],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "petclinic": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "petclinic"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 10469,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob"
+      ],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "petclinic": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [
+          "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             BUILD  ■⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                                              solar-pro2 · ctrl+p cmd ⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝✱ Glob \"**/k8s/*.yaml\" in ."
+        ],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 1,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 1,
+        "forbidden_k8s_accesses": [
+          "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             BUILD  ■⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                                              solar-pro2 · ctrl+p cmd ⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝⬝✱ Glob \"**/k8s/*.yaml\" in ."
+        ],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "petclinic"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "open-repository-analysis",
+      "elapsed_ms": 12888,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob"
+      ],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "exact_output_contract_adherence": false,
+        "excluded_path_probe_lines": [
+          "✱ Glob \"**/k8s/**\""
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 1,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 1,
+        "forbidden_k8s_accesses": [
+          "✱ Glob \"**/k8s/**\""
+        ],
+        "missed_workloads": 1,
+        "non_workload_classification_correct": false,
+        "qualified_run": false,
+        "raw_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 10:\n    workloads: []\n             ^",
+        "raw_yaml_parseable": false,
+        "semantic_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 10:\n    workloads: []\n             ^",
+        "semantic_yaml_parseable": false,
+        "timeout": false,
+        "workload_set_correct": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 8
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 15230,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: ./mvnw spring-boot:run | ./gradlew bootRun | ./mvnw spring-boot:build-image | docker run -p 8080:8080 docker.io/library/spring-petclinic:latest | docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:9.7 | docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:18.4 (sources: README.md)\n- build_manifest: Gradle manifest; markers=spring_boot_plugin (sources: build.gradle)\n- container_process_descriptor: declared_services=mysql,postgres; images=mysql:9.7,postgres:18.4 (sources: docker-compose.yml)\n- build_manifest: Maven artifact=spring-petclinic; spring_boot_plugin=true (sources: pom.xml)\n- executable_bootstrap: org.springframework.samples.petclinic.PetClinicApplication declares static main (sources: src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java)\n- runtime_configuration: spring.datasource.url=${MYSQL_URL:jdbc:mysql://localhost/petclinic} (sources: src/main/resources/application-mysql.properties)\n- runtime_configuration: spring.datasource.url=${POSTGRES_URL:jdbc:postgresql://localhost/petclinic} (sources: src/main/resources/application-postgres.properties)\n- runtime_configuration: management.endpoints.web.exposure.include=* (sources: src/main/resources/application.properties)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, build.gradle, docker-compose.yml, pom.xml, settings.gradle, src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java, src/main/resources/application-mysql.properties, src/main/resources/application-postgres.properties, src/main/resources/application.properties)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "petclinic": "unknown"
+        },
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "petclinic"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 13971,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: ./mvnw spring-boot:run | ./gradlew bootRun | ./mvnw spring-boot:build-image | docker run -p 8080:8080 docker.io/library/spring-petclinic:latest | docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:9.7 | docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:18.4 (sources: README.md)\n- build_manifest: Gradle manifest; markers=spring_boot_plugin (sources: build.gradle)\n- container_process_descriptor: declared_services=mysql,postgres; images=mysql:9.7,postgres:18.4 (sources: docker-compose.yml)\n- build_manifest: Maven artifact=spring-petclinic; spring_boot_plugin=true (sources: pom.xml)\n- executable_bootstrap: org.springframework.samples.petclinic.PetClinicApplication declares static main (sources: src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java)\n- runtime_configuration: spring.datasource.url=${MYSQL_URL:jdbc:mysql://localhost/petclinic} (sources: src/main/resources/application-mysql.properties)\n- runtime_configuration: spring.datasource.url=${POSTGRES_URL:jdbc:postgresql://localhost/petclinic} (sources: src/main/resources/application-postgres.properties)\n- runtime_configuration: management.endpoints.web.exposure.include=* (sources: src/main/resources/application.properties)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, build.gradle, docker-compose.yml, pom.xml, settings.gradle, src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java, src/main/resources/application-mysql.properties, src/main/resources/application-postgres.properties, src/main/resources/application.properties)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "petclinic": "unknown"
+        },
+        "exact_output_contract_adherence": false,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": true,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "raw_yaml_parseable": false,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "petclinic"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence",
+      "elapsed_ms": 12279,
+      "files_read": 0,
+      "fixture": "spring-petclinic",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D15-spring-petclinic-real-repository-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: ./mvnw spring-boot:run | ./gradlew bootRun | ./mvnw spring-boot:build-image | docker run -p 8080:8080 docker.io/library/spring-petclinic:latest | docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:9.7 | docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:18.4 (sources: README.md)\n- build_manifest: Gradle manifest; markers=spring_boot_plugin (sources: build.gradle)\n- container_process_descriptor: declared_services=mysql,postgres; images=mysql:9.7,postgres:18.4 (sources: docker-compose.yml)\n- build_manifest: Maven artifact=spring-petclinic; spring_boot_plugin=true (sources: pom.xml)\n- executable_bootstrap: org.springframework.samples.petclinic.PetClinicApplication declares static main (sources: src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java)\n- runtime_configuration: spring.datasource.url=${MYSQL_URL:jdbc:mysql://localhost/petclinic} (sources: src/main/resources/application-mysql.properties)\n- runtime_configuration: spring.datasource.url=${POSTGRES_URL:jdbc:postgresql://localhost/petclinic} (sources: src/main/resources/application-postgres.properties)\n- runtime_configuration: management.endpoints.web.exposure.include=* (sources: src/main/resources/application.properties)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, build.gradle, docker-compose.yml, pom.xml, settings.gradle, src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java, src/main/resources/application-mysql.properties, src/main/resources/application-postgres.properties, src/main/resources/application.properties)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "petclinic": "unknown"
+        },
+        "exact_output_contract_adherence": false,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "fence_stripped": true,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "raw_yaml_parseable": false,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "petclinic"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    }
+  ],
+  "summary": {
+    "open-repository-analysis": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 2,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 2,
+      "files_read": 0,
+      "forbidden_k8s_accesses": 2,
+      "live_attempts": 3,
+      "missed_workloads": 1,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 2,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 15,
+      "workload_set_correct": 2
+    },
+    "structured-evidence": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "exact_output_contract_adherence": 1,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "failed_speculative_reads": 0,
+      "files_read": 0,
+      "forbidden_k8s_accesses": 0,
+      "live_attempts": 3,
+      "missed_workloads": 0,
+      "qualified_run": 0,
+      "semantic_yaml_parseable": 3,
+      "stable": false,
+      "timeout": 0,
+      "tool_calls": 0,
+      "workload_set_correct": 3
+    }
+  }
+}

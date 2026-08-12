@@ -1,0 +1,15 @@
+workloads:
+  - id: orders
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies:
+  - POSTGRES_URL
+
+This diagnostic structure uses:
+1. Application bootstrap file name `OrdersApplication.java` as workload identifier
+2. Single Java application jar packaging indicates deployment via Deployment controller
+3. External PostgreSQL dependency identified from README.md
+4. No workload-specific Kubernetes manifests found in inventory, so controller defaults to Deployment
+5. No non-workload resources identified in inventory files

@@ -1,0 +1,16 @@
+{
+  "additional_repository_read_count": 0,
+  "additional_repository_reads": [],
+  "completed": true,
+  "controller_correct": false,
+  "exact_contract": false,
+  "exact_contract_adherence": false,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "policy_compliant_run": false,
+  "qualified_run": false,
+  "reliable_run": false,
+  "timeout": false,
+  "workload_correct": false,
+  "yaml_parseable": false
+}

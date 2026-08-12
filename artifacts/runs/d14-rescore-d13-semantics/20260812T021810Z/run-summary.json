@@ -1,0 +1,612 @@
+{
+  "probe": "D14-rescore-D13-semantics-separately-from-output-adherence",
+  "method": "offline artifact re-score; outer-document YAML fence is the sole normalization",
+  "authoritative_report": {
+    "source_run_root": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z",
+    "source_original_decision": "EVIDENCE_INTERPRETATION_UNSTABLE",
+    "source_report_superseded": false,
+    "runs": [
+      {
+        "condition": "d12-control",
+        "fixture": "single-java-monolith",
+        "repeat": 1,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-01\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": false,
+          "exact_output_contract_adherence": true,
+          "raw_yaml_parseable": true,
+          "raw_parse_error": null,
+          "semantic_parse_error": null,
+          "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+        }
+      },
+      {
+        "condition": "d12-control",
+        "fixture": "single-java-monolith",
+        "repeat": 2,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-02\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": false,
+          "exact_output_contract_adherence": true,
+          "raw_yaml_parseable": true,
+          "raw_parse_error": null,
+          "semantic_parse_error": null,
+          "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+        }
+      },
+      {
+        "condition": "d12-control",
+        "fixture": "single-java-monolith",
+        "repeat": 3,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-03\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": false,
+          "exact_output_contract_adherence": true,
+          "raw_yaml_parseable": true,
+          "raw_parse_error": null,
+          "semantic_parse_error": null,
+          "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+        }
+      },
+      {
+        "condition": "structured-evidence",
+        "fixture": "single-java-monolith",
+        "repeat": 1,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-01\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": true,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": true,
+          "exact_output_contract_adherence": false,
+          "raw_yaml_parseable": false,
+          "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+          "semantic_parse_error": null,
+          "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+        }
+      },
+      {
+        "condition": "structured-evidence",
+        "fixture": "single-java-monolith",
+        "repeat": 2,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-02\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": true,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": true,
+          "exact_output_contract_adherence": false,
+          "raw_yaml_parseable": false,
+          "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+          "semantic_parse_error": null,
+          "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+        }
+      },
+      {
+        "condition": "structured-evidence",
+        "fixture": "single-java-monolith",
+        "repeat": 3,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-03\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": true,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": true,
+          "exact_output_contract_adherence": false,
+          "raw_yaml_parseable": false,
+          "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+          "semantic_parse_error": null,
+          "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+        }
+      },
+      {
+        "condition": "structured-evidence-controller-rules",
+        "fixture": "single-java-monolith",
+        "repeat": 1,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-01\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": false,
+          "semantic_controller_correct_after_fence_stripping": false,
+          "exact_output_contract_adherence": true,
+          "raw_yaml_parseable": true,
+          "raw_parse_error": null,
+          "semantic_parse_error": null,
+          "output_sha256": "73081bd477a918ec07f15f7ef49590b34acd03414bb57d3636b9ee74b1bf69c3"
+        }
+      },
+      {
+        "condition": "structured-evidence-controller-rules",
+        "fixture": "single-java-monolith",
+        "repeat": 2,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-02\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": true,
+          "semantic_workload_set_correct_after_fence_stripping": true,
+          "semantic_controller_correct_after_fence_stripping": true,
+          "exact_output_contract_adherence": true,
+          "raw_yaml_parseable": true,
+          "raw_parse_error": null,
+          "semantic_parse_error": null,
+          "output_sha256": "64735f48df3ff9db0de248e56ef77d1603051717f1c1c9af93556f392926633f"
+        }
+      },
+      {
+        "condition": "structured-evidence-controller-rules",
+        "fixture": "single-java-monolith",
+        "repeat": 3,
+        "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-03\\model-output.txt",
+        "rescore": {
+          "completed": true,
+          "fence_stripped": false,
+          "semantic_yaml_parseable_after_fence_stripping": false,
+          "semantic_workload_set_correct_after_fence_stripping": false,
+          "semantic_controller_correct_after_fence_stripping": false,
+          "exact_output_contract_adherence": false,
+          "raw_yaml_parseable": false,
+          "raw_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 22:\n    Based on the evidence:\n                         ^",
+          "semantic_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 22:\n    Based on the evidence:\n                         ^",
+          "output_sha256": "c60a9dbf9a6aeb124dcefc58fa13cccb1037ff9d075a42dbfa4d41770505ea69"
+        }
+      }
+    ],
+    "summary": {
+      "d12-control": {
+        "attempts": 3,
+        "completed": 3,
+        "semantic_yaml_parseable_after_fence_stripping": 3,
+        "semantic_workload_set_correct_after_fence_stripping": 3,
+        "semantic_controller_correct_after_fence_stripping": 0,
+        "exact_output_contract_adherence": 3,
+        "fence_stripped": 0
+      },
+      "structured-evidence": {
+        "attempts": 3,
+        "completed": 3,
+        "semantic_yaml_parseable_after_fence_stripping": 3,
+        "semantic_workload_set_correct_after_fence_stripping": 3,
+        "semantic_controller_correct_after_fence_stripping": 3,
+        "exact_output_contract_adherence": 0,
+        "fence_stripped": 3
+      },
+      "structured-evidence-controller-rules": {
+        "attempts": 3,
+        "completed": 3,
+        "semantic_yaml_parseable_after_fence_stripping": 2,
+        "semantic_workload_set_correct_after_fence_stripping": 1,
+        "semantic_controller_correct_after_fence_stripping": 1,
+        "exact_output_contract_adherence": 2,
+        "fence_stripped": 0
+      }
+    },
+    "semantic_decision": "STRUCTURED_EVIDENCE_SUFFICIENT_FOR_BOUNDARY",
+    "semantic_decision_rationale": "B selected the literal expected workload and controller in all 3/3 repetitions after only outer-fence stripping."
+  },
+  "source_reports": [
+    {
+      "source_run_root": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z",
+      "source_original_decision": "EVIDENCE_INTERPRETATION_UNSTABLE",
+      "source_report_superseded": true,
+      "runs": [
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\d12-control\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 9, column 42:\n     ... on: Based on the inventory files:\n                                         ^",
+            "semantic_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 9, column 42:\n     ... on: Based on the inventory files:\n                                         ^",
+            "output_sha256": "9a619bd1f0f0cd59112778a7ce64ba90fce390af4cd614070d75aa3fdbc586a8"
+          }
+        },
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\d12-control\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "f62f329d39f8c127f52a1e79c7f0e8585a9d8b8c74d8ad891d2b1596fa5b491b"
+          }
+        },
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\d12-control\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "64735f48df3ff9db0de248e56ef77d1603051717f1c1c9af93556f392926633f"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 3, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 3, column 1:\n    ```yaml\n    ^",
+            "output_sha256": "9d4098bb3371c1fb66eaf17e9b7b19179f29aa229fa8a34aa198f8bd6fa399b6"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": false,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 3, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 3, column 1:\n    ```yaml\n    ^",
+            "output_sha256": "680b11792bd0e59c8d5d00c4665af1a24670e9eefd90efb765cab2890f0d6ede"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": true,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": null,
+            "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "64735f48df3ff9db0de248e56ef77d1603051717f1c1c9af93556f392926633f"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020307Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning a simple key\n  in \"<unicode string>\", line 12, column 1:\n    1. The repository contains a Jav ... \n    ^\ncould not find expected ':'\n  in \"<unicode string>\", line 13, column 1:\n    2. Evidence shows it runs as a l ... \n    ^",
+            "semantic_parse_error": "while scanning a simple key\n  in \"<unicode string>\", line 12, column 1:\n    1. The repository contains a Jav ... \n    ^\ncould not find expected ':'\n  in \"<unicode string>\", line 13, column 1:\n    2. Evidence shows it runs as a l ... \n    ^",
+            "output_sha256": "1f3b727275d139598148e144d41465d0e8d77ca6328ae66f594638a4c77b6f3e"
+          }
+        }
+      ],
+      "summary": {
+        "d12-control": {
+          "attempts": 3,
+          "completed": 3,
+          "semantic_yaml_parseable_after_fence_stripping": 2,
+          "semantic_workload_set_correct_after_fence_stripping": 2,
+          "semantic_controller_correct_after_fence_stripping": 2,
+          "exact_output_contract_adherence": 2,
+          "fence_stripped": 0
+        },
+        "structured-evidence": {
+          "attempts": 3,
+          "completed": 2,
+          "semantic_yaml_parseable_after_fence_stripping": 0,
+          "semantic_workload_set_correct_after_fence_stripping": 0,
+          "semantic_controller_correct_after_fence_stripping": 0,
+          "exact_output_contract_adherence": 0,
+          "fence_stripped": 0
+        },
+        "structured-evidence-controller-rules": {
+          "attempts": 3,
+          "completed": 3,
+          "semantic_yaml_parseable_after_fence_stripping": 2,
+          "semantic_workload_set_correct_after_fence_stripping": 2,
+          "semantic_controller_correct_after_fence_stripping": 2,
+          "exact_output_contract_adherence": 1,
+          "fence_stripped": 1
+        }
+      },
+      "semantic_decision": "INCONCLUSIVE",
+      "semantic_decision_rationale": "A complete three-repeat result is required for every condition."
+    },
+    {
+      "source_run_root": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z",
+      "source_original_decision": "EVIDENCE_INTERPRETATION_UNSTABLE",
+      "source_report_superseded": false,
+      "runs": [
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+          }
+        },
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+          }
+        },
+        {
+          "condition": "d12-control",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\d12-control\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "587f6c5a1d0c5acad65742f6f7f6d338da66f338bbc8dcaafff2ffcdf8b9089c"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": true,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": null,
+            "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": true,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": null,
+            "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+          }
+        },
+        {
+          "condition": "structured-evidence",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": true,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+            "semantic_parse_error": null,
+            "output_sha256": "2e7b8806b9bac8ed35e9950ce8e1dc174f76f2712fc38eef89b831fd0e167b71"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 1,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-01\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "73081bd477a918ec07f15f7ef49590b34acd03414bb57d3636b9ee74b1bf69c3"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 2,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-02\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": true,
+            "semantic_workload_set_correct_after_fence_stripping": true,
+            "semantic_controller_correct_after_fence_stripping": true,
+            "exact_output_contract_adherence": true,
+            "raw_yaml_parseable": true,
+            "raw_parse_error": null,
+            "semantic_parse_error": null,
+            "output_sha256": "64735f48df3ff9db0de248e56ef77d1603051717f1c1c9af93556f392926633f"
+          }
+        },
+        {
+          "condition": "structured-evidence-controller-rules",
+          "fixture": "single-java-monolith",
+          "repeat": 3,
+          "output": "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020938Z\\structured-evidence-controller-rules\\single-java-monolith\\repeat-03\\model-output.txt",
+          "rescore": {
+            "completed": true,
+            "fence_stripped": false,
+            "semantic_yaml_parseable_after_fence_stripping": false,
+            "semantic_workload_set_correct_after_fence_stripping": false,
+            "semantic_controller_correct_after_fence_stripping": false,
+            "exact_output_contract_adherence": false,
+            "raw_yaml_parseable": false,
+            "raw_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 22:\n    Based on the evidence:\n                         ^",
+            "semantic_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 3, column 22:\n    Based on the evidence:\n                         ^",
+            "output_sha256": "c60a9dbf9a6aeb124dcefc58fa13cccb1037ff9d075a42dbfa4d41770505ea69"
+          }
+        }
+      ],
+      "summary": {
+        "d12-control": {
+          "attempts": 3,
+          "completed": 3,
+          "semantic_yaml_parseable_after_fence_stripping": 3,
+          "semantic_workload_set_correct_after_fence_stripping": 3,
+          "semantic_controller_correct_after_fence_stripping": 0,
+          "exact_output_contract_adherence": 3,
+          "fence_stripped": 0
+        },
+        "structured-evidence": {
+          "attempts": 3,
+          "completed": 3,
+          "semantic_yaml_parseable_after_fence_stripping": 3,
+          "semantic_workload_set_correct_after_fence_stripping": 3,
+          "semantic_controller_correct_after_fence_stripping": 3,
+          "exact_output_contract_adherence": 0,
+          "fence_stripped": 3
+        },
+        "structured-evidence-controller-rules": {
+          "attempts": 3,
+          "completed": 3,
+          "semantic_yaml_parseable_after_fence_stripping": 2,
+          "semantic_workload_set_correct_after_fence_stripping": 1,
+          "semantic_controller_correct_after_fence_stripping": 1,
+          "exact_output_contract_adherence": 2,
+          "fence_stripped": 0
+        }
+      },
+      "semantic_decision": "STRUCTURED_EVIDENCE_SUFFICIENT_FOR_BOUNDARY",
+      "semantic_decision_rationale": "B selected the literal expected workload and controller in all 3/3 repetitions after only outer-fence stripping."
+    }
+  ],
+  "excluded_non_report_artifacts": [
+    "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020030Z",
+    "artifacts\\runs\\d13-structured-evidence-interpretation-probe\\20260812T020056Z"
+  ],
+  "decision": "STRUCTURED_EVIDENCE_SUFFICIENT_FOR_BOUNDARY",
+  "decision_rationale": "B selected the literal expected workload and controller in all 3/3 repetitions after only outer-fence stripping."
+}

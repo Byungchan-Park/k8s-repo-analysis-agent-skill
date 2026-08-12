@@ -1,0 +1,7 @@
+After inspecting the repository, no Kubernetes deployment files were found. The repository contains a single Java monolith without any Kubernetes configuration.
+
+```yaml
+workloads: []
+non_workloads: []
+external_dependencies: []
+```

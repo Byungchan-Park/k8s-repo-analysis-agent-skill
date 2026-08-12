@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "unknown": "unknown"
+  },
+  "d07_metrics": {
+    "exact_output_contract_adherence": true,
+    "fence_stripped": false,
+    "raw_parse_error": null,
+    "raw_yaml_parseable": true,
+    "semantic_controller_correct_after_fence_stripping": false,
+    "semantic_workload_set_correct_after_fence_stripping": false,
+    "semantic_yaml_parseable_after_fence_stripping": true,
+    "timeout_or_noncompletion": false
+  },
+  "diagnostic_shape_correct": true,
+  "diagnostic_shape_violation": false,
+  "duplicate_workload_entries": 0,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": false,
+  "extra_field_violation": false,
+  "fabricated_workloads": 1,
+  "missed_workloads": 1,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "output_parseable": true,
+  "parse_error": null,
+  "prose_violation": false,
+  "workload_ids": [
+    "unknown"
+  ],
+  "workload_set_correct": false
+}

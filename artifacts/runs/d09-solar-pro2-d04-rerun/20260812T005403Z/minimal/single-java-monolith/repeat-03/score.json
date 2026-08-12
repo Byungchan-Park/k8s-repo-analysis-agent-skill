@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "single-java-monolith": "unknown"
+  },
+  "diagnostic_shape_correct": true,
+  "duplicate_workload_entries": 0,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": 1,
+  "missed_workloads": 1,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "output_parseable": true,
+  "parse_error": null,
+  "workload_ids": [
+    "single-java-monolith"
+  ],
+  "workload_set_correct": false
+}

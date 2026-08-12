@@ -1,0 +1,9 @@
+```
+workloads:
+  - id: java-monolith
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+```

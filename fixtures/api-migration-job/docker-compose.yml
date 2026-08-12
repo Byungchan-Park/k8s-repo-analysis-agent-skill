@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    command: python -m app.api
+    ports: ["8000:8000"]
+  migrate:
+    build: .
+    command: python -m app.migrate

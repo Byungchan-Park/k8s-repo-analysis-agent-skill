@@ -1,0 +1,1 @@
+Analyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model. Return the Deployment Model as YAML only.

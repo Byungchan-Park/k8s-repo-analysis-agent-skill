@@ -1,0 +1,47 @@
+{
+  "changed_paths": [],
+  "completion_rate_eligible": true,
+  "condition": "full-minus-output-template",
+  "elapsed_ms": 305319,
+  "files_read": 1,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "observed_tools": [
+    "read"
+  ],
+  "probe": "D05-targeted-full-skill-output-ablation",
+  "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": "response timeout after 300s",
+  "repeat": 2,
+  "skill_ablation": {
+    "ablated_skill_size": {
+      "bytes": 7139,
+      "lines": 142
+    },
+    "condition": "full",
+    "original_skill_size": {
+      "bytes": 7547,
+      "lines": 149
+    },
+    "removed_blocks": [
+      {
+        "lines": 4,
+        "sha256": "b610fc42d2c55edc6e854a5e3b0eaf43a05992489f84d2958980782eec3312d5",
+        "text": "### 6. Render output\n\nRead `assets/deployment-model-template.yaml` immediately before rendering. Follow its shape. The Deployment Model is an intermediate specification for a later manifest renderer; it is **not** Kubernetes manifest YAML.\n\n"
+      },
+      {
+        "lines": 3,
+        "sha256": "3899d191e2dafc9085ff81a2f657d19878f27ed3d2985c9647f7d6b84af34a9e",
+        "text": "## Output\n\nReturn the Deployment Model YAML only, unless the user explicitly asks for explanation. Use `assets/deployment-model-template.yaml` as the output template.\n"
+      }
+    ],
+    "variant": "full-minus-output-template"
+  },
+  "status": "FAIL",
+  "terminal_trace": "terminal.log",
+  "timed_out": true,
+  "timeout_seconds": 300,
+  "tool_call_count": 1
+}

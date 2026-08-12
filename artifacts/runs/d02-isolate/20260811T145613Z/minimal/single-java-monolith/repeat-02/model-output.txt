@@ -1,0 +1,29 @@
+{
+  "todos": [
+    {
+      "content": "Examine the pom.xml to understand project structure and dependencies",
+      "status": "completed",
+      "priority": "high"
+    },
+    {
+      "content": "Search codebase for any Kubernetes‑related files (k8s, yaml, json) or deployment scripts",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "content": "Identify executable entry points / main classes that could correspond to processes",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "content": "Determine if there are any external dependencies that would affect workload boundaries",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "content": "Validate findings against the minimal workload model and produce final YAML",
+      "status": "pending",
+      "priority": "high"
+    }
+  ]
+}

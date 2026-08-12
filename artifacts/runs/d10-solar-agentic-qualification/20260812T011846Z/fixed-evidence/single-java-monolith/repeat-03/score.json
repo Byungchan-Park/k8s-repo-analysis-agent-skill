@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "exact_contract": true,
+  "qualified_run": true,
+  "timeout": false,
+  "tool_error_lines": [],
+  "tool_errors": 0,
+  "workload_correct": true,
+  "yaml_parseable": true
+}

@@ -1,0 +1,40 @@
+deployment_model:
+  application:
+    name: "<repository/application name>"
+  process_candidates:
+    - id: "<candidate-id>"
+      disposition: "accepted|rejected"
+      start_definition:
+        status: "observed|inferred|unknown|conflicted|not_applicable"
+        value: null
+        rationale: "<why>"
+        evidence: []
+      rejection_reason: null
+  workload_units:
+    - id: "<workload-id>"
+      process_ids: ["<accepted-process-id>"]
+      boundary:
+        status: "observed|inferred|unknown|conflicted|not_applicable"
+        rationale: "<why these processes form one independently operated unit>"
+        evidence: []
+      workload_type:
+        status: "observed|inferred|unknown|conflicted|not_applicable"
+        value: "Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown"
+        rationale: "<execution semantics>"
+        evidence: []
+      pod:
+        containers:
+          - name: "<container logical name>"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: []
+  relationships: []
+  external_dependencies: []
+  model_status: "complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence"

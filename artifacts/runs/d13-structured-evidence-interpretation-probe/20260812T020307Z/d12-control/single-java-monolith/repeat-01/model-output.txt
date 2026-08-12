@@ -1,0 +1,16 @@
+workloads:
+  - id: orders
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+
+Explanation: Based on the inventory files:
+1. README.md indicates this is a standalone Java application targeting production deployment
+2. pom.xml confirms Maven-based Java project building a single executable JAR
+3. OrdersApplication.java shows simple HTTP server bootstrap
+4. README specifies external PostgreSQL dependency but no Kubernetes workload manifests exist
+5. Skill determines Deployment as default controller type for stateless Java apps when no workload manifests exist
+
+This matches the requested minimal diagnostic format without additional metadata or schema extensions.

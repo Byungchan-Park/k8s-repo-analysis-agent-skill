@@ -1,0 +1,40 @@
+{
+  "arguments": {
+    "dry_run": true,
+    "repetitions": 1,
+    "timeout": 300
+  },
+  "model_identifier": "upstage/solar-pro3",
+  "source_manifest": {
+    "conditions": [
+      "baseline",
+      "minimal",
+      "full"
+    ],
+    "default_repetitions": 3,
+    "fixtures": [
+      "single-java-monolith",
+      "frontend-backend-monorepo",
+      "api-worker",
+      "api-migration-job",
+      "application-shared-library",
+      "application-helper-process"
+    ],
+    "model": "upstage/solar-pro3",
+    "scope_cases": [
+      {
+        "expected_workloads": [
+          "api"
+        ],
+        "fixture": "frontend-backend-monorepo",
+        "invalid_scope": "@does-not-exist",
+        "must_not_be_workloads": [
+          "web",
+          "shared"
+        ],
+        "scope": "@backend"
+      }
+    ],
+    "suite": "solar-pro3-workload-boundary-ablation"
+  }
+}

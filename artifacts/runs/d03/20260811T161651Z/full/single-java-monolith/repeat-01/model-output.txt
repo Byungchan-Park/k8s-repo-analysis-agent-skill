@@ -1,0 +1,1 @@
+I’m ready to finish analyzing the repository and produce the deployment model YAML, but I need to run a command to locate the source files. Could you execute that command for me (or give me permission to run it)?

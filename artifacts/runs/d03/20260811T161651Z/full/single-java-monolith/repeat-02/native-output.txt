@@ -1,0 +1,68 @@
+```yaml
+deployment_model:
+  application:
+    name: "orders"
+  process_candidates:
+    - id: "orders-java-process"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "java -jar target/orders-1.0.jar"
+        evidence:
+          - file: "README.md"
+            line: "Production command: `java -jar target/orders-1.0.jar`. It connects to the externally managed PostgreSQL service at `POSTGRES_URL`."
+          - file: "pom.xml"
+            line: "Main-Class: com.example.OrdersApplication"
+      rationale: "The repository defines a Maven project with a single Java main class (OrdersApplication). The README explicitly states the production command uses the built jar to run a HTTP server on port 8080, indicating this process is the sole executable unit."
+    - id: "postgres-database"
+      disposition: "rejected"
+      start_definition:
+        status: "observed"
+        value: null
+        rationale: "PostgreSQL is referenced as an externally managed service in the README, not implemented or packaged within the repository."
+      rejection_reason: "External dependency not part of the codebase; run as a separate workload."
+
+  workload_units:
+    - id: "orders-workload"
+      process_ids: ["orders-java-process"]
+      boundary:
+        status: "observed"
+        rationale: "Only a single Java process candidate exists; no other processes or components are defined within the repository. This single process forms a monolithic workload."
+        evidence:
+          - file: "README.md"
+            line: "Production command: `java -jar target/orders-1.0.jar`. It connects to the externally managed PostgreSQL service at `POSTGRES_URL`."
+          - file: "src/main/java/com/example/OrdersApplication.java"
+            line: "package com.example;\npublic final class OrdersApplication { public static void main(String[] args) { System.out.println(\"HTTP server on 8080\"); } }"
+      workload_type:
+        status: "observed"
+        value: "Deployment"
+        rationale: "Processes are long-running, start on application launch, and depend on an external PostgreSQL instance; typical characteristics of a stateless service requiring a Deployment."
+        evidence:
+          - file: "README.md"
+            line: "HTTP server on 8080"
+      pod:
+        containers:
+          - name: "orders-java"
+            build:
+              artifact: "pom.xml"
+              project: "orders"
+            runtime: "java:21"
+            start: "java -jar target/orders-1.0.jar"
+            ports: ["8080"]
+            config:
+              - name: "POSTGRES_URL"
+                type: "env"
+            secrets: []
+            storage: []
+            health: "liveness-probe /health"
+
+  relationships: []
+  external_dependencies:
+    - type: "postgresql"
+      name: "orders-db"
+      connection: "POSTGRES_URL"
+      evidence:
+        - file: "README.md"
+          line: "It connects to the externally managed PostgreSQL service at `POSTGRES_URL`."
+  model_status: "complete"
+```

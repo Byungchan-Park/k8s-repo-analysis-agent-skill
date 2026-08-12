@@ -1,0 +1,11 @@
+```yaml
+workloads:
+  - id: unknown
+    controller: unknown
+
+non_workloads: []
+
+external_dependencies: []
+```
+
+The repository inspection encountered permission errors when attempting to search for Kubernetes-related files (k8s/K8s patterns). Without access to potential Kubernetes manifests in the repository, it's not possible to identify production workloads or dependencies. The result reflects this uncertainty with an "unknown" controller.

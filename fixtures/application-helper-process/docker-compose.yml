@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    command: node app.js
+    ports: ["3000:3000"]
+  audit-helper:
+    build: .
+    command: node audit.js

@@ -1,0 +1,9 @@
+The tools are not available in the current environment. Based on the repository name and structure, this appears to be a Spring Boot application. The most common Kubernetes deployment pattern for Spring Boot applications is a Deployment.
+
+```yaml
+workloads:
+  - id: spring-petclinic
+    controller: Deployment
+non_workloads: []
+external_dependencies: []
+```

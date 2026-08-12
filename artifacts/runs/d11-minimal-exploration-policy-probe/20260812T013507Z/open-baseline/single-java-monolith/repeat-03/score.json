@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "exact_contract": true,
+  "failed_speculative_read_lines": [
+    "BUILD  ■⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                            5.2K (8%) · $0.00 solar-pro2 · ctrl+p cmd ✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\kubernetes\\deployment.yaml",
+    "✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\k8s\\deployment.yaml"
+  ],
+  "failed_speculative_reads": 2,
+  "policy_compliant_run": false,
+  "reliable_run": false,
+  "timeout": false,
+  "workload_correct": false,
+  "yaml_parseable": true
+}

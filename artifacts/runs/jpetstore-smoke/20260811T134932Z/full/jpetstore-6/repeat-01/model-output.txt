@@ -1,0 +1,41 @@
+deployment_model:
+  application:
+    name: jpetstore-6
+  process_candidates:
+  - id: jpetstore
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: jpetstore
+    process_ids:
+    - jpetstore
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: jpetstore
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships: []
+  external_dependencies: []
+  model_status: complete_with_unknowns

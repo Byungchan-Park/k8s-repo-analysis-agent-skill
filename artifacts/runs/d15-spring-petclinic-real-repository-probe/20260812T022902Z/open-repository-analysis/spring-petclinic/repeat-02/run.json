@@ -1,0 +1,24 @@
+{
+  "completion_rate_eligible": true,
+  "condition": "open-repository-analysis",
+  "elapsed_ms": 10320,
+  "files_read": 0,
+  "fixture": "spring-petclinic",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D15-spring-petclinic-real-repository-probe",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nDo not use a Skill. Identify the production workload from application, build, and runtime evidence in this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": null,
+  "repeat": 2,
+  "skill_installed": false,
+  "skill_size": {
+    "bytes": 0,
+    "lines": 0
+  },
+  "status": "PASS",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

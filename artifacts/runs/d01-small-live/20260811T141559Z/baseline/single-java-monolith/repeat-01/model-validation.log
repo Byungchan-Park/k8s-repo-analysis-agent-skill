@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\scripts\validate_deployment_model.py", line 36, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\scripts\validate_deployment_model.py", line 13, in main
+    dm=(doc or {}).get("deployment_model")
+       ^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

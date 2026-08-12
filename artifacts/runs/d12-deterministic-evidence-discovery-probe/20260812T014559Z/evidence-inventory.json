@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "category": "root-runtime-documentation",
+      "path": "README.md"
+    },
+    {
+      "category": "root-build-manifest",
+      "path": "pom.xml"
+    },
+    {
+      "category": "application-bootstrap",
+      "path": "src/main/java/com/example/OrdersApplication.java"
+    }
+  ],
+  "fixture": "single-java-monolith",
+  "generation": "generic path and filename role rules; no file contents interpreted",
+  "probe": "D12-deterministic-evidence-discovery-probe"
+}

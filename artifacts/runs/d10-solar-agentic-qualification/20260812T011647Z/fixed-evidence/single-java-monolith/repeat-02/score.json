@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "controller_correct": true,
+  "controllers": {
+    "orders": "Deployment"
+  },
+  "diagnostic_shape_correct": true,
+  "duplicate_workload_entries": 0,
+  "exact_contract": true,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": 0,
+  "missed_workloads": 0,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "output_parseable": true,
+  "parse_error": null,
+  "qualified_run": true,
+  "timeout": false,
+  "tool_error_lines": [],
+  "tool_errors": 0,
+  "workload_correct": true,
+  "workload_ids": [
+    "orders"
+  ],
+  "workload_set_correct": true,
+  "yaml_parseable": true
+}

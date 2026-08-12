@@ -1,0 +1,43 @@
+{
+  "runs": [
+    {
+      "changed_paths": [],
+      "command": [
+        "pywinpty",
+        "opencode",
+        "<fixture>",
+        "--mini",
+        "--auto",
+        "--model",
+        "upstage/solar-pro3"
+      ],
+      "condition": "full",
+      "elapsed_ms": 38257,
+      "exit_code": 0,
+      "files_read": 7,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "mode": "live",
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "model_validation": "Traceback (most recent call last):\n  File \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\scripts\\validate_deployment_model.py\", line 37, in <module>\n    main(sys.argv[1])\n    ~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\scripts\\validate_deployment_model.py\", line 12, in main\n    with open(path, encoding=\"utf-8\") as f: doc=yaml.safe_load(f)\n                                                ~~~~~~~~~~~~~~^^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\__init__.py\", line 125, in safe_load\n    return load(stream, SafeLoader)\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\__init__.py\", line 81, in load\n    return loader.get_single_data()\n           ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\constructor.py\", line 49, in get_single_data\n    node = self.get_single_node()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\composer.py\", line 36, in get_single_node\n    document = self.compose_document()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\composer.py\", line 58, in compose_document\n    self.get_event()\n    ~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\parser.py\", line 118, in get_event\n    self.current_event = self.state()\n                         ~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\parser.py\", line 193, in parse_document_end\n    token = self.peek_token()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 129, in peek_token\n    self.fetch_more_tokens()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 223, in fetch_more_tokens\n    return self.fetch_value()\n           ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\n            \"mapping values are not allowed here\",\n            self.get_mark())\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d01-small-live\\20260811T141821Z\\full\\single-java-monolith\\repeat-01\\model-output.txt\", line 9, column 35",
+      "observed_tools": [
+        "read"
+      ],
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "raw_stderr": "stderr.log",
+      "raw_stdout": "stdout.jsonl",
+      "reason": "final Deployment Model validation failed: Traceback (most recent call last):\n  File \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\scripts\\validate_deployment_model.py\", line 37, in <module>\n    main(sys.argv[1])\n    ~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\scripts\\validate_deployment_model.py\", line 12, in main\n    with open(path, encoding=\"utf-8\") as f: doc=yaml.safe_load(f)\n                                                ~~~~~~~~~~~~~~^^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\__init__.py\", line 125, in safe_load\n    return load(stream, SafeLoader)\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\__init__.py\", line 81, in load\n    return loader.get_single_data()\n           ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\constructor.py\", line 49, in get_single_data\n    node = self.get_single_node()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\composer.py\", line 36, in get_single_node\n    document = self.compose_document()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\composer.py\", line 58, in compose_document\n    self.get_event()\n    ~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\parser.py\", line 118, in get_event\n    self.current_event = self.state()\n                         ~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\parser.py\", line 193, in parse_document_end\n    token = self.peek_token()\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 129, in peek_token\n    self.fetch_more_tokens()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 223, in fetch_more_tokens\n    return self.fetch_value()\n           ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\박병찬\\AppData\\Roaming\\Python\\Python313\\site-packages\\yaml\\scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\n            \"mapping values are not allowed here\",\n            self.get_mark())\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d01-small-live\\20260811T141821Z\\full\\single-java-monolith\\repeat-01\\model-output.txt\", line 9, column 35",
+      "repeat": 1,
+      "retrieval_test": false,
+      "scope": null,
+      "skill_size": {
+        "bytes": 7547,
+        "lines": 149
+      },
+      "status": "FAIL",
+      "token_usage": null,
+      "tool_call_count": 7
+    }
+  ]
+}

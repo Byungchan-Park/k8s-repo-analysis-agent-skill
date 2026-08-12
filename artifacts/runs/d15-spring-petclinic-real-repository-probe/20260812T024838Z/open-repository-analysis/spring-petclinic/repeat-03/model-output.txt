@@ -1,0 +1,5 @@
+The system does not have permission to access the file system. Therefore, I cannot perform the necessary file operations to analyze the repository. Please check the system permissions and try again. 
+
+workloads: []
+non_workloads: []
+external_dependencies: []

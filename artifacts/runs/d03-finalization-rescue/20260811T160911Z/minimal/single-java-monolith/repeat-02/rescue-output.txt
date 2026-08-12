@@ -1,0 +1,46 @@
+```yaml
+deployment_model:
+  application:
+    name: "Orders"
+  process_candidates:
+    - id: "orders-main"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "com.example.OrdersApplication"
+        rationale: "Main class defined in pom.xml manifest entry"
+        evidence: ["pom.xml line with Main-Class"]
+      rejection_reason: null
+  workload_units:
+    - id: "orders-deploy"
+      process_ids: ["orders-main"]
+      boundary:
+        status: "observed"
+        rationale: "Single Java monolith with one entry point constitutes a unified independently deployable unit"
+        evidence: []
+      workload_type:
+        status: "observed"
+        value: "Deployment"
+        rationale: "HTTP server process typically deployed as a Deployment for scalable, long‑running service with replicas"
+        evidence: []
+      pod:
+        containers:
+          - name: "orders-container"
+            build: null
+            runtime: null
+            start: null
+            ports:
+              - containerPort: 8080
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: []
+  relationships: []
+  external_dependencies:
+    - name: "PostgreSQL"
+      type: "database"
+      connection: "POSTGRES_URL"
+  model_status: "complete_with_unknowns"
+```

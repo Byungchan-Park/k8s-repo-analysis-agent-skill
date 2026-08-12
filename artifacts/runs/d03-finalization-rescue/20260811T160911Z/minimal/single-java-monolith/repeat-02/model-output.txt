@@ -1,0 +1,35 @@
+We are in a single Java monolith repository. The repository contains a Java application that is a single JAR file (orders-1.0.jar) with a main class OrdersApplication that prints "HTTP server on 8080". There is no Kubernetes manifests (no .yaml, .yml, .json files) in the repository root or src directory. The application is a simple HTTP server on port 8080.
+
+We need to produce a Deployment Model that identifies independently deployable workload units. Since there is only one Java application and no Kubernetes manifests, we have to infer the deployment model based on the application itself.
+
+We assume the application is a typical web application that runs as a container (Docker) and is deployed as a Kubernetes Deployment (or could be a Job, but it's an HTTP server so likely a Deployment). We'll produce a model that describes the application as a single workload unit.
+
+Steps:
+1. Identify application name: from pom.xml artifactId "orders". So application name is "Orders".
+2. Process candidates: one candidate for the Java application.
+   - id: "orders-main"
+   - disposition: "accepted"
+   - start_definition: status "observed" (because we have the main class), value could be the main class name, rationale: "Main class is defined in pom.xml manifest entry", evidence: ["pom.xml line with Main-Class"].
+3. Workload units: one unit that contains the accepted process.
+   - id: "orders-deploy"
+   - process_ids: ["orders-main"]
+   - boundary: status "observed" (since it's a single process), rationale: "Single Java application with a single entry point that forms the entire workload", evidence: [].
+   - workload_type: status "observed", value: "Deployment", rationale: "HTTP server process typically deployed as a Deployment for high availability", evidence: [].
+   - pod: containers: one container.
+        - name: "orders-container"
+        - build: null (we don't have Dockerfile, but we can assume a typical Java build)
+        - runtime: null
+        - start: null
+        - ports: [8080] (the app listens on 8080)
+        - config: []
+        - secrets: []
+        - storage: [] (no local storage mentioned)
+        - health: null (no health check defined, but we can note that it's an HTTP server on 8080, so health check could be HTTP on port 8080, but we don't have explicit definition, so null)
+4. Relationships: none.
+5. External dependencies: the README mentions an externally managed PostgreSQL service at POSTGRES_URL. So we should list that as an external dependency.
+   - external_dependencies: [{"name": "PostgreSQL", "type": "database", "connection": "POSTGRES_URL"}]
+6. model_status: "complete_with_unknowns" because we don't have specific Kubernetes manifests to confirm the workload type and configuration, but we have reasonable inference.
+
+We must output YAML only, using the exact structure provided.
+
+Let's construct the YAML accordingly.

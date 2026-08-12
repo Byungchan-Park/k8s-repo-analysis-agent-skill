@@ -1,0 +1,19 @@
+Given the permissions issue preventing skill invocation and analyzing the provided evidence, the minimal workload boundary diagnostic is:
+
+```yaml
+workloads:
+  - id: orders
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+```
+
+**Rationale**:  
+1. The application is a long-running service (inference from `main` class, port 8080, no finite execution signal) → requires `Deployment` or `StatefulSet`  
+2. No stateful requirements (uses external DB) → `Deployment` is most appropriate  
+3. The JAR packaging and single main class confirm a monolithic service with no sidecars or init containers → no `non_workloads`  
+4. PostgreSQL dependency is managed externally → excluded from scope per instructions
+
+This conclusion strictly follows the deterministic evidence provided and the `k8s-workload-boundaries-minimal` skill's logic.

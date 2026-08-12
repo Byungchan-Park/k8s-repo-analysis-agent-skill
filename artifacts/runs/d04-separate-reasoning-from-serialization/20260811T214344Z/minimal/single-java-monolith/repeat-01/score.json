@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "orders": "DaemonSet"
+  },
+  "diagnostic_shape_correct": true,
+  "external_dependencies": [
+    "database",
+    "orders-db",
+    "postgres",
+    "postgresql"
+  ],
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": 0,
+  "missed_workloads": 0,
+  "non_workload_classification_correct": false,
+  "non_workloads": [
+    "api",
+    "orders-api"
+  ],
+  "output_parseable": true,
+  "parse_error": null,
+  "workload_ids": [
+    "orders"
+  ],
+  "workload_set_correct": true
+}

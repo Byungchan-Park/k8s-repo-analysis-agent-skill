@@ -1,0 +1,37 @@
+deployment_model:
+  application:
+    name: "single-java-monolith"
+  process_candidates:
+    - id: "single-java-monolith"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "main"
+        rationale: "Entry point of Java application identified by pom.xml and source structure."
+        evidence: ["pom.xml shows artifactId 'single-java-monolith'", "src/ contains Java source files"]
+  workload_units:
+    - id: "single-java-monolith"
+      process_ids: ["single-java-monolith"]
+      boundary:
+        status: "inferred"
+        rationale: "Only one Java process present; all its routines are likely tightly coupled and serve a single application."
+        evidence: ["No additional independent service entry points found"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless Java service commonly deployed as a Deployment for scaling and availability."
+        evidence: ["No stateful requirements (e.g., leader election, persistent data) observed"]
+      pod:
+        containers:
+          - name: "java-container"
+            build: "jar"
+            runtime: "java"
+            start: "java -jar target/single-java-monolith.jar"
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+  relationships: []
+  external_dependencies: []
+  model_status: "complete"

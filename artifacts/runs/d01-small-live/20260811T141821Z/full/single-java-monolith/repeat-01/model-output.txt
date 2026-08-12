@@ -1,0 +1,27 @@
+We need to analyze repository for kubernetes deployment model. The repository is a single Java monolith. The only file is a class OrdersApplication.java with a main method that prints "HTTP server on 8080". There's no actual web server code, just a print statement. The pom.xml may contain dependencies.
+
+We need to produce a YAML as specified. The repository root is C:\Users\\... Provide deployment model.
+
+We need to examine pom.xml to see dependencies, application name maybe from groupId or artifactId. Also maybe there is other files not discovered? Possibly hidden under other directories. The listing only shows pom.xml, README.md, src/. Under src there's main/java/com/example/OrdersApplication.java. So it's a very minimal Java program that prints something.
+
+We need to identify independently deployable workload units. Likely the monolith is a single process (the Java application). So we have one process candidate, accepted.
+
+We need to define start definition: status observed? We can infer from the main method. Could be observed because we have source code. The start definition value null? We could set value: "java -jar ..."? Provide rationale: source code shows main method entry point.
+
+Rejection reason: null.
+
+Now workload unit: id maybe "ordersapp". process_ids: list of accepted process IDs.
+
+Boundary: status inferred? Provide rationale: only one process, no evidence of separate components.
+
+Workload type: likely Deployment (stateless web server). However the program prints not actually listening? But no actual server code, but it's an HTTP server placeholder? We could treat as Deployment.
+
+Pod containers: name "ordersapp". Build: maybe from source with Maven, runtime Java, start "java -cp ..." ports: maybe default 8080? Since main prints "HTTP server on 8080", perhaps bound to port 8080. Provide ports list with name "http", containerPort 8080.
+
+Config: maybe no config files. Secrets: none. Storage: none. Health: maybe Liveness/readiness? Could use HTTP GET / but no actual server; maybe health unknown.
+
+Exposure: likely via Service of type LoadBalancer or NodePort? Could be unspecified.
+
+Unknowns: maybe unknown if it's actually a server.
+
+External dependencies: maybe Apache Maven, JDK, maybe dependencies defined in pom.xml like spring-boot? Let's read pom.xml.

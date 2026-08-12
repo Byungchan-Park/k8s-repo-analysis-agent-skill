@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "diagnostic_shape_violation": true,
+  "external_dependency_classification_correct": false,
+  "extra_field_violation": false,
+  "fabricated_workloads": null,
+  "missed_workloads": null,
+  "non_workload_classification_correct": false,
+  "output_parseable": false,
+  "parse_error": "while scanning a simple key\n  in \"<unicode string>\", line 5, column 1:\n    1. The repository is a simple Ja ... \n    ^\ncould not find expected ':'\n  in \"<unicode string>\", line 6, column 1:\n    2. The main class is `com.exampl ... \n    ^",
+  "prose_violation": true,
+  "workload_set_correct": false
+}

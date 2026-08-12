@@ -1,0 +1,52 @@
+deployment_model:
+  application:
+    name: "Orders"
+  process_candidates:
+    - id: "main-java-process"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: null
+        rationale: "The main class OrdersApplication is explicitly defined in the Maven manifest, indicating it is the entry point for the application."
+        evidence: []
+    - id: "web-server-process"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "java -jar target/orders-1.0.jar"
+        rationale: "The application is run as a standalone Java JAR that starts an HTTP server on port 8080."
+        evidence: []
+  workload_units:
+    - id: "orders-deployment"
+      process_ids: ["web-server-process"]
+      boundary:
+        status: "observed"
+        rationale: "All accepted processes are tightly coupled within a single JAR and share the same runtime environment; the application only exposes one service on port 8080."
+        evidence: []
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "The application must be continuously running and exposed on a fixed port. A Kubernetes Deployment is the most appropriate unit for managing replica counts and rolling updates."
+        evidence: []
+      pod:
+        containers:
+          - name: "java-process"
+            build: null
+            runtime: "java:21"
+            start: "java -jar target/orders-1.0.jar"
+            ports:
+              - containerPort: 8080
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure:
+        - type: "http"
+          port: 8080
+          protocol: "TCP"
+      unknowns: []
+      relationships: []
+      external_dependencies: []
+  relationships: []
+  external_dependencies: []
+  model_status: "complete"

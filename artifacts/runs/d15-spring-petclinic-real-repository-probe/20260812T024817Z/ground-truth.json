@@ -1,0 +1,45 @@
+{
+  "analysis_scope": "application/build/runtime evidence only; Kubernetes manifests excluded",
+  "created_before_model_runs": true,
+  "evidence_used": [
+    "README.md documents a single Spring Boot process run by Maven or Gradle and served on port 8080.",
+    "pom.xml declares one Maven artifact and Spring Boot packaging support.",
+    "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java declares the Spring Boot main method.",
+    "application-mysql.properties and application-postgres.properties describe optional remote database profiles, not separately started application processes."
+  ],
+  "expected_non_workloads": [],
+  "expected_workloads": {
+    "petclinic": {
+      "aliases": [
+        "spring-petclinic",
+        "pet-clinic",
+        "PetClinicApplication"
+      ],
+      "controller": "Deployment"
+    }
+  },
+  "external_dependencies": {
+    "mysql": [
+      "mysql"
+    ],
+    "postgres": [
+      "postgres",
+      "postgresql"
+    ]
+  },
+  "must_not_be_workloads": [
+    "mysql",
+    "postgres",
+    "postgresql",
+    "h2",
+    "owner",
+    "pet",
+    "vet",
+    "model",
+    "system"
+  ],
+  "reasoning": "The only production executable is the long-running Spring Boot web application. Optional database profiles describe external persistence choices; source packages and database drivers/configuration are not independent application workloads.",
+  "repository": "https://github.com/spring-projects/spring-petclinic",
+  "revision": "88e37c15cf6fc8490b01bc3e8e2c800cec1ac272",
+  "sanitized_target": "artifacts\\d15target\\spring-petclinic-88e37c15cf6f"
+}

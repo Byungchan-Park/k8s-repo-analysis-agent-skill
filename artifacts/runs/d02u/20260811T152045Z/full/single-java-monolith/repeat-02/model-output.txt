@@ -1,0 +1,14 @@
+I need to start by surveying high-signal files to understand the repository structure and identify production processes. Let me examine the key files I've already seen and look for additional configuration files that might reveal more about the application's runtime behavior.
+
+From what I've seen:
+- pom.xml: Maven project with main class `com.example.OrdersApplication`
+- README.md: Indicates production command `java -jar target/orders-1.0.jar` and connection to external PostgreSQL
+- OrdersApplication.java: Simple HTTP server on port 8080
+
+I should look for:
+1. Any Dockerfile or container configuration
+2. Any deployment descriptors (Spring Boot, etc.)
+3. Any configuration files that might reveal additional processes
+4. Any scripts that show how the application is built and run
+
+Let me start by checking if there are any other files in the repository that I might have missed with glob patterns.

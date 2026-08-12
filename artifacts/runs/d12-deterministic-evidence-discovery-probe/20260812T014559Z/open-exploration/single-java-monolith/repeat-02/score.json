@@ -1,0 +1,23 @@
+{
+  "completed": false,
+  "controller_correct": false,
+  "discovery_qualified_run": false,
+  "evidence_files_selected_read": [],
+  "evidence_files_selected_read_count": 0,
+  "exact_contract": false,
+  "exact_contract_adherence": false,
+  "failed_reads": 1,
+  "failed_speculative_read_lines": [
+    "✖ read failed: The read tool was called with invalid arguments: SchemaError(Missing key"
+  ],
+  "failed_speculative_reads": 1,
+  "policy_compliant_run": false,
+  "reliable_run": false,
+  "timeout": true,
+  "unnecessary_read_count": 1,
+  "unnecessary_reads": [
+    "[params=filePath=\"C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\fixtures\\\\single-java-monolith\\\\k8s\\\\deployment.yaml\"]"
+  ],
+  "workload_correct": false,
+  "yaml_parseable": false
+}

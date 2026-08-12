@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": null,
+  "missed_workloads": null,
+  "non_workload_classification_correct": false,
+  "output_parseable": false,
+  "parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+  "workload_set_correct": false
+}

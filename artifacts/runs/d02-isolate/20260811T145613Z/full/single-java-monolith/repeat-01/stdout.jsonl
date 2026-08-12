@@ -1,0 +1,8 @@
+I need to analyze the repository for Kubernetes deployment model, but I'm facing permission errors when trying to search for files. I've only been able to read the pom.xml and one Java file so far. Let me think about what I need to find:
+
+1. The repository structure - I need to see what Java files are present to identify candidate processes
+2. The application name - from pom.xml I can see it's "orders" from demo group
+3. Process candidates - I need to find all Java classes that could be deployed as processes
+4. Workload units - I need to understand how these processes might be grouped
+
+Since I can't search for files due to permission errors, let me try to read the directory structure to see what's available.

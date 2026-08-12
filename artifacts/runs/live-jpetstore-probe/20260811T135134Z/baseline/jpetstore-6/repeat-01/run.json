@@ -1,0 +1,33 @@
+{
+  "changed_paths": [],
+  "command": [
+    "pywinpty",
+    "opencode",
+    "<fixture>",
+    "--mini",
+    "--auto",
+    "--model",
+    "upstage/solar-pro3"
+  ],
+  "condition": "baseline",
+  "elapsed_ms": 309513,
+  "exit_code": 124,
+  "fixture": "jpetstore-6",
+  "fixture_unchanged": true,
+  "mode": "live",
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "prompt": "Analyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.",
+  "raw_stderr": "stderr.log",
+  "raw_stdout": "stdout.jsonl",
+  "reason": "timeout after 300s",
+  "repeat": 1,
+  "retrieval_test": false,
+  "scope": null,
+  "skill_size": {
+    "bytes": 0,
+    "lines": 0
+  },
+  "status": "FAIL",
+  "tool_call_count": null
+}

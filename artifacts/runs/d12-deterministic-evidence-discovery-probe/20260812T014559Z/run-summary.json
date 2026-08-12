@@ -1,0 +1,590 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "decision": "DISCOVERY_NOT_SUFFICIENT",
+  "decision_rationale": "Neither deterministic-inventory arm was reliable in all 3/3 runs.",
+  "fixture": "single-java-monolith",
+  "inventory": [
+    {
+      "category": "root-runtime-documentation",
+      "path": "README.md"
+    },
+    {
+      "category": "root-build-manifest",
+      "path": "pom.xml"
+    },
+    {
+      "category": "application-bootstrap",
+      "path": "src/main/java/com/example/OrdersApplication.java"
+    }
+  ],
+  "model": "upstage/solar-pro2",
+  "preflight": [
+    {
+      "checks": {
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "skill_directory_accessible": true,
+        "terminal_response": true
+      },
+      "condition": "open-exploration",
+      "elapsed_ms": 6803,
+      "fixture": "single-java-monolith",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D11-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "skill_directory_accessible": true,
+        "terminal_response": true
+      },
+      "condition": "deterministic-inventory",
+      "elapsed_ms": 6757,
+      "fixture": "single-java-monolith",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D11-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "fixture_exists": true,
+        "fixture_unchanged": true,
+        "input_ready": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "skill_directory_accessible": true,
+        "terminal_response": true
+      },
+      "condition": "minimal-exploration-boundaries",
+      "elapsed_ms": 7283,
+      "fixture": "single-java-monolith",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D11-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    }
+  ],
+  "probe": "D12-deterministic-evidence-discovery-probe",
+  "runs": [
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "open-exploration",
+      "elapsed_ms": 8868,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nDo not use a Skill. Identify the production workload from this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [],
+        "evidence_files_selected_read_count": 0,
+        "exact_contract": true,
+        "exact_contract_adherence": true,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": false,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "open-exploration",
+      "elapsed_ms": 305729,
+      "files_read": 1,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nDo not use a Skill. Identify the production workload from this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "response timeout after 300s",
+      "repeat": 2,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [],
+        "evidence_files_selected_read_count": 0,
+        "exact_contract": false,
+        "exact_contract_adherence": false,
+        "failed_reads": 1,
+        "failed_speculative_read_lines": [
+          "✖ read failed: The read tool was called with invalid arguments: SchemaError(Missing key"
+        ],
+        "failed_speculative_reads": 1,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": true,
+        "unnecessary_read_count": 1,
+        "unnecessary_reads": [
+          "[params=filePath=\"C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\fixtures\\\\single-java-monolith\\\\k8s\\\\deployment.yaml\"]"
+        ],
+        "workload_correct": false,
+        "yaml_parseable": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "timed_out": true,
+      "tool_call_count": 158
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "open-exploration",
+      "elapsed_ms": 11496,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nDo not use a Skill. Identify the production workload from this repository.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [],
+        "evidence_files_selected_read_count": 0,
+        "exact_contract": false,
+        "exact_contract_adherence": false,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": false,
+        "yaml_parseable": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "deterministic-inventory",
+      "elapsed_ms": 12924,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ],
+        "evidence_files_selected_read_count": 3,
+        "exact_contract": true,
+        "exact_contract_adherence": true,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": true,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "deterministic-inventory",
+      "elapsed_ms": 8631,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [],
+        "evidence_files_selected_read_count": 0,
+        "exact_contract": false,
+        "exact_contract_adherence": false,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": false,
+        "yaml_parseable": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "deterministic-inventory",
+      "elapsed_ms": 12131,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ],
+        "evidence_files_selected_read_count": 3,
+        "exact_contract": false,
+        "exact_contract_adherence": false,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": false,
+        "yaml_parseable": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal-exploration-boundaries",
+      "elapsed_ms": 17240,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [
+          "src/main/java/com/example/OrdersApplication.java",
+          "pom.xml"
+        ],
+        "evidence_files_selected_read_count": 2,
+        "exact_contract": true,
+        "exact_contract_adherence": true,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 1,
+        "unnecessary_reads": [
+          "C:/Users/박병찬/Desktop/analyze-repo-for-k8s-deployment-model-v0.3.1/artifacts/d11rt/min-1-1786499540531719400/config/skills/k8s-workload-boundaries-minimal/SKILL.md"
+        ],
+        "workload_correct": true,
+        "yaml_parseable": true
+      },
+      "skill_installed": true,
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal-exploration-boundaries",
+      "elapsed_ms": 13898,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [
+          "pom.xml",
+          "README.md",
+          "src/main/java/com/example/OrdersApplication.java"
+        ],
+        "evidence_files_selected_read_count": 3,
+        "exact_contract": false,
+        "exact_contract_adherence": false,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": false,
+        "yaml_parseable": false
+      },
+      "skill_installed": true,
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal-exploration-boundaries",
+      "elapsed_ms": 12308,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D11-minimal-exploration-policy-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this deterministic high-signal file inventory. It was produced mechanically from generic file roles and does not identify a workload, controller, or Kubernetes boundary. Select and read only the inventory entries needed to identify the production process; do not scan or guess other paths unless an inventory entry directly references one.\n\nInventory:\n- README.md (root-runtime-documentation)\n- pom.xml (root-build-manifest)\n- src/main/java/com/example/OrdersApplication.java (application-bootstrap)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "runtime": "isolated OpenCode mini PTY",
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "discovery_qualified_run": false,
+        "evidence_files_selected_read": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ],
+        "evidence_files_selected_read_count": 3,
+        "exact_contract": true,
+        "exact_contract_adherence": true,
+        "failed_reads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "policy_compliant_run": false,
+        "reliable_run": false,
+        "timeout": false,
+        "unnecessary_read_count": 0,
+        "unnecessary_reads": [],
+        "workload_correct": true,
+        "yaml_parseable": true
+      },
+      "skill_installed": true,
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    }
+  ],
+  "summary": {
+    "deterministic-inventory": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "discovery_qualified_run": 0,
+      "evidence_files_selected_read": 6,
+      "exact_contract": 1,
+      "failed_reads": 0,
+      "live_attempts": 3,
+      "reliable_run": 0,
+      "stable": false,
+      "tool_calls": 6,
+      "unnecessary_reads": 0,
+      "workload_correct": 1
+    },
+    "minimal-exploration-boundaries": {
+      "attempts": 3,
+      "completed": 3,
+      "controller_correct": 0,
+      "discovery_qualified_run": 0,
+      "evidence_files_selected_read": 8,
+      "exact_contract": 2,
+      "failed_reads": 0,
+      "live_attempts": 3,
+      "reliable_run": 0,
+      "stable": false,
+      "tool_calls": 9,
+      "unnecessary_reads": 1,
+      "workload_correct": 2
+    },
+    "open-exploration": {
+      "attempts": 3,
+      "completed": 2,
+      "controller_correct": 0,
+      "discovery_qualified_run": 0,
+      "evidence_files_selected_read": 0,
+      "exact_contract": 1,
+      "failed_reads": 1,
+      "live_attempts": 3,
+      "reliable_run": 0,
+      "stable": false,
+      "tool_calls": 158,
+      "unnecessary_reads": 1,
+      "workload_correct": 0
+    }
+  }
+}

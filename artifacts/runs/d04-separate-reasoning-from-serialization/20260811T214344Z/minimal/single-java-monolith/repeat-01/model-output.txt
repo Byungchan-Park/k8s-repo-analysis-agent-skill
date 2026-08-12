@@ -1,0 +1,19 @@
+workloads:
+  - id: orders
+    controller: Job
+  - id: orders
+    controller: Deployment
+  - id: orders
+    controller: StatefulSet
+  - id: orders
+    controller: DaemonSet
+
+non_workloads:
+  - id: api
+  - id: orders-api
+
+external_dependencies:
+  - id: postgres
+  - id: orders-db
+  - id: postgresql
+  - id: database

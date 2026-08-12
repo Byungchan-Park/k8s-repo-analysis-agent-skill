@@ -1,0 +1,407 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "fixture": "single-java-monolith",
+  "probe": "D04-separate-reasoning-from-serialization",
+  "runs": [
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 23962,
+      "files_read": 2,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "ordersapplication": "unknown"
+        },
+        "diagnostic_shape_correct": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "missed_workloads": 1,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "ordersapplication"
+        ],
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 307586,
+      "files_read": 4,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "response timeout after 300s",
+      "repeat": 2,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "timed_out": true,
+      "tool_call_count": 5
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 12129,
+      "files_read": 2,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "ordersapplication": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "missed_workloads": 1,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "ordersapplication"
+        ],
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 16181,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "orders": "DaemonSet"
+        },
+        "diagnostic_shape_correct": true,
+        "external_dependencies": [
+          "database",
+          "orders-db",
+          "postgres",
+          "postgresql"
+        ],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": false,
+        "non_workloads": [
+          "api",
+          "orders-api"
+        ],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 22680,
+      "files_read": 8,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "ordersapplication": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "missed_workloads": 1,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "ordersapplication"
+        ],
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 8
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 37078,
+      "files_read": 9,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "ordersapplication": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 1,
+        "missed_workloads": 1,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "ordersapplication"
+        ],
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 10
+    },
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 27,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\workload-boundary.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\workload-boundary.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d03_rescue_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d03_rescue_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d04_serialization_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d04_serialization_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 1,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 22,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\workload-boundary.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\workload-boundary.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d03_rescue_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d03_rescue_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d04_serialization_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d04_serialization_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 2,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 21,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\workload-boundary.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\workload-boundary.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d03_rescue_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d03_rescue_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\run_d04_serialization_probe.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\run_d04_serialization_probe.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d04-separate-reasoning-from-serialization\\\\20260811T214344Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\o\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 3,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "attempts": 3,
+      "completed": 2,
+      "completion_rate": 0.6666666666666666,
+      "controller_correct": 0,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 2,
+      "missed_workloads": 2,
+      "non_workload_classification_correct": 2,
+      "output_parseable": 2,
+      "workload_set_correct": 0
+    },
+    "full": {
+      "attempts": 3,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "controller_correct": 0,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "non_workload_classification_correct": 0,
+      "output_parseable": 0,
+      "workload_set_correct": 0
+    },
+    "minimal": {
+      "attempts": 3,
+      "completed": 3,
+      "completion_rate": 1.0,
+      "controller_correct": 0,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 2,
+      "missed_workloads": 2,
+      "non_workload_classification_correct": 2,
+      "output_parseable": 3,
+      "workload_set_correct": 1
+    }
+  }
+}

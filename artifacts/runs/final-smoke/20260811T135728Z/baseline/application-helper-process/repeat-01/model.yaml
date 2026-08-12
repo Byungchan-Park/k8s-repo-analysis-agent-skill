@@ -1,0 +1,74 @@
+deployment_model:
+  application:
+    name: application-helper-process
+  process_candidates:
+  - id: app
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  - id: audit-helper
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: app
+    process_ids:
+    - app
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: app
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  - id: audit-helper
+    process_ids:
+    - audit-helper
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: audit-helper
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships: []
+  external_dependencies: []
+  model_status: complete_with_unknowns

@@ -1,0 +1,12 @@
+Based on the evidence provided:
+- Long-running service indicated by production_start_command and runtime_port
+- Stateless nature shown by persistence_state_signal (external PostgreSQL)
+- No signals for finite/scheduled execution or stateful requirements
+
+```yaml
+workloads:
+  - id: orders
+    controller: Deployment
+non_workloads: []
+external_dependencies: []
+```

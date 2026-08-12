@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "changed_paths": [],
+      "command": [
+        "opencode",
+        "run",
+        "--format",
+        "json",
+        "--model",
+        "upstage/solar-pro3",
+        "--dir",
+        "<fixture>",
+        "<prompt>"
+      ],
+      "condition": "baseline",
+      "elapsed_ms": 75210,
+      "exit_code": 124,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "mode": "live",
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "prompt": "Analyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.",
+      "raw_stderr": "stderr.log",
+      "raw_stdout": "stdout.jsonl",
+      "reason": "timeout after 60s",
+      "repeat": 1,
+      "retrieval_test": false,
+      "scope": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "FAIL"
+    }
+  ]
+}

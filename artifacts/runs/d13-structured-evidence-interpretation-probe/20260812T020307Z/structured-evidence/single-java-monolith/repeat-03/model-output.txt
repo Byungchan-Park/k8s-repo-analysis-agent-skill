@@ -1,0 +1,20 @@
+The `k8s-workload-boundaries-minimal` skill is not available in the current environment. Based on the provided evidence, the repository contains a Java monolith application that can be deployed as a stateless workload. Here is the diagnostic YAML:
+
+```yaml
+workloads:
+  - id: orders
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+``` 
+
+This conclusion is based on:
+- The application is a self-contained JAR with a main class (not a finite task)
+- It listens on port 8080 (stateless service pattern)
+- It connects to an external PostgreSQL (not co-located state)
+- No evidence of finite/scheduled execution
+- No evidence of stateful requirements beyond the external database
+
+The `Deployment` controller is the most appropriate Kubernetes workload type for this application.

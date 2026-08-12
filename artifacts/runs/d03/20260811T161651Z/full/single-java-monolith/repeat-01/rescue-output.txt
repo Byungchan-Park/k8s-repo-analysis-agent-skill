@@ -1,0 +1,49 @@
+deployer_model:
+  application:
+    name: "orders"
+  process_candidates:
+    - id: "com.example.OrdersApplication"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: "java -jar target/orders-1.0.jar"
+        rationale: "The application is packaged as a JAR with a specified Main-Class, indicating a Java process that can be started from the JAR."
+        evidence: ["pom.xml manifest entry Main-Class=com.example.OrdersApplication", "README production command: java -jar target/orders-1.0.jar", "OrdersApplication.java containing main method"]
+  workload_units:
+    - id: "orders-workload"
+      process_ids: ["com.example.OrdersApplication"]
+      boundary:
+        status: "observed"
+        rationale: "Single JAR with a single entry point; no internal service decomposition or external dependencies that would split it into multiple independently operated units."
+        evidence: ["pom.xml Maven build targets a single JAR", "Main class is OrdersApplication only", "No other Java files or modules present"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless HTTP server with no persistent data or scheduled execution; default Kubernetes Deployment best fits this type of process."
+        evidence: ["Runs via java -jar on port 8080", "No database internal to app", "No cron or daemon patterns detected"]
+      pod:
+        containers:
+          - name: "java"
+            build: null
+            runtime: "java:21"
+            start: "java -jar target/orders-1.0.jar --server.port=8080"
+            ports: ["8080"]
+            config: []
+            secrets: []
+            storage: []
+            health:
+              readinessProbe:
+                httpGet:
+                  path: "/"
+                  port: 8080
+                initialDelaySeconds: 5
+                periodSeconds: 10
+              livenessProbe:
+                httpGet:
+                  path: "/health"
+                  port: 8080
+                initialDelaySeconds: 10
+                periodSeconds: 15
+  external_dependencies: ["PostgreSQL (external DB service)", "Spring Actuator endpoints (if used)", "Logging/monitoring services"]
+  relationships: []
+  model_status: "complete"

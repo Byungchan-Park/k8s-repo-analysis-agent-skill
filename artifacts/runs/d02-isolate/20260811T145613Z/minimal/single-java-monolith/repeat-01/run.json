@@ -1,0 +1,37 @@
+{
+  "changed_paths": [],
+  "command": [
+    "pywinpty",
+    "opencode",
+    "<fixture>",
+    "--mini",
+    "--auto",
+    "--model",
+    "upstage/solar-pro3"
+  ],
+  "condition": "minimal",
+  "elapsed_ms": 20712,
+  "exit_code": 0,
+  "files_read": 0,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "mode": "live",
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "model_validation": "INVALID: YAML root is not an object",
+  "observed_tools": [],
+  "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+  "raw_stderr": "stderr.log",
+  "raw_stdout": "stdout.jsonl",
+  "reason": "final Deployment Model validation failed: INVALID: YAML root is not an object",
+  "repeat": 1,
+  "retrieval_test": false,
+  "scope": null,
+  "skill_size": {
+    "bytes": 706,
+    "lines": 14
+  },
+  "status": "FAIL",
+  "token_usage": null,
+  "tool_call_count": 0
+}

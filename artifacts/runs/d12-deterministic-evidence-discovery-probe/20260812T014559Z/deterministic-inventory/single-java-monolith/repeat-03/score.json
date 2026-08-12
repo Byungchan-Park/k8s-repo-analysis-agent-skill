@@ -1,0 +1,23 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "discovery_qualified_run": false,
+  "evidence_files_selected_read": [
+    "README.md",
+    "pom.xml",
+    "src/main/java/com/example/OrdersApplication.java"
+  ],
+  "evidence_files_selected_read_count": 3,
+  "exact_contract": false,
+  "exact_contract_adherence": false,
+  "failed_reads": 0,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "policy_compliant_run": false,
+  "reliable_run": false,
+  "timeout": false,
+  "unnecessary_read_count": 0,
+  "unnecessary_reads": [],
+  "workload_correct": false,
+  "yaml_parseable": false
+}

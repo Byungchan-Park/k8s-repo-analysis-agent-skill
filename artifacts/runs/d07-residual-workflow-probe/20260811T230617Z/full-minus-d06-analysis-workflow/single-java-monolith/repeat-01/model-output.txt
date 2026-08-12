@@ -1,0 +1,9 @@
+```yaml
+workloads:
+  - id: OrdersApplication
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+```

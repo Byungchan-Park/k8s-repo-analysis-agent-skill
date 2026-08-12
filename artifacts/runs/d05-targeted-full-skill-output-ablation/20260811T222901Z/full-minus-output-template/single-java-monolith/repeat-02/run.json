@@ -1,0 +1,19 @@
+{
+  "changed_paths": [],
+  "condition": "full-minus-output-template",
+  "elapsed_ms": 4,
+  "files_read": 0,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D05-targeted-full-skill-output-ablation",
+  "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": "[Errno 13] Permission denied: 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\.tmp\\\\d05-output-template-2-92p9gj2n\\\\opencode.json'",
+  "repeat": 2,
+  "status": "FAIL",
+  "terminal_trace": "terminal.log",
+  "timeout_seconds": 300,
+  "tool_call_count": 0
+}

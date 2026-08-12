@@ -1,0 +1,38 @@
+deployment_model:
+  application:
+    name: "orders"
+  process_candidates:
+    - id: "orders-java-main"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: "java -jar target/orders-1.0.jar"
+        rationale: "Main class is configured in pom.xml manifest and follows the standard Java packaging pattern."
+        evidence: ["pom.xml line 4: Main-Class entry", "README.md line 3: production command"]
+  workload_units:
+    - id: "orders-workload-1"
+      process_ids: ["orders-java-main"]
+      boundary:
+        status: "inferred"
+        rationale: "Only one process candidate identified, no evidence of separate lifecycle or scaling requirements."
+        evidence: []
+      workload_type:
+        status: "observed"
+        value: "Deployment"
+        rationale: "Standard Java web application requiring multiple replica scalability and independent lifecycle management."
+        evidence: ["pom.xml artifact-id 'orders'", "README.md indicates a production command to start the server"]
+      pod:
+        containers:
+          - name: "java-app"
+            build: null
+            runtime: "Java 21"
+            start: "java -jar target/orders-1.0.jar"
+            ports: ["8080"]
+            config: []
+            secrets: []
+            storage: []
+            health: "HTTP GET on /health"
+      exposure: ["8080"]
+      unknowns: []
+  relationships: []
+  external_dependencies: ["PostgreSQL (service)"]

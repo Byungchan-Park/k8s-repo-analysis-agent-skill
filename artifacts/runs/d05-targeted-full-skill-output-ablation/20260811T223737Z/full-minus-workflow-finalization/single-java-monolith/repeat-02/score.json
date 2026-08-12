@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "orders": "unknown"
+  },
+  "diagnostic_shape_correct": true,
+  "diagnostic_shape_violation": false,
+  "duplicate_workload_entries": 0,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": false,
+  "extra_field_violation": false,
+  "fabricated_workloads": 0,
+  "missed_workloads": 0,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "output_parseable": true,
+  "parse_error": null,
+  "prose_violation": false,
+  "workload_ids": [
+    "orders"
+  ],
+  "workload_set_correct": true
+}

@@ -1,0 +1,8 @@
+{
+  "suite": "solar-pro3-workload-boundary-ablation",
+  "model": "upstage/solar-pro2",
+  "default_repetitions": 3,
+  "conditions": ["baseline", "minimal", "full"],
+  "fixtures": ["single-java-monolith", "frontend-backend-monorepo", "api-worker", "api-migration-job", "application-shared-library", "application-helper-process", "jpetstore-6"],
+  "scope_cases": [{"fixture":"frontend-backend-monorepo","scope":"@backend","expected_workloads":["api"],"must_not_be_workloads":["web","shared"],"invalid_scope":"@does-not-exist"}]
+}

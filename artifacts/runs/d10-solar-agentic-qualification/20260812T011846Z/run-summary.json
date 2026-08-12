@@ -1,0 +1,243 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "decision": "SOLAR_OPEN_CODE_UNSTABLE",
+  "decision_rationale": "Both fixed-evidence and open-exploration arms had at least one failed reliability signal.",
+  "fixed_evidence_files": [
+    "pom.xml",
+    "README.md",
+    "src/main/java/com/example/OrdersApplication.java"
+  ],
+  "fixture": "single-java-monolith",
+  "model": "upstage/solar-pro2",
+  "probe": "D10-solar-agentic-qualification",
+  "runs": [
+    {
+      "arm": "fixed-evidence",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 7487,
+      "fixed_evidence_files": [
+        "pom.xml",
+        "README.md",
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nRead only these specified files:\n- pom.xml\n- README.md\n- src/main/java/com/example/OrdersApplication.java\nDo not explore, list, glob, search, or read any other files. From those files, identify the production workload and return the tiny D04 YAML contract.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": false,
+        "timeout": false,
+        "tool_error_lines": [],
+        "tool_errors": 0,
+        "workload_correct": false,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    },
+    {
+      "arm": "fixed-evidence",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 9851,
+      "fixed_evidence_files": [
+        "pom.xml",
+        "README.md",
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nRead only these specified files:\n- pom.xml\n- README.md\n- src/main/java/com/example/OrdersApplication.java\nDo not explore, list, glob, search, or read any other files. From those files, identify the production workload and return the tiny D04 YAML contract.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": true,
+        "timeout": false,
+        "tool_error_lines": [],
+        "tool_errors": 0,
+        "workload_correct": true,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    },
+    {
+      "arm": "fixed-evidence",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 10086,
+      "fixed_evidence_files": [
+        "pom.xml",
+        "README.md",
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nRead only these specified files:\n- pom.xml\n- README.md\n- src/main/java/com/example/OrdersApplication.java\nDo not explore, list, glob, search, or read any other files. From those files, identify the production workload and return the tiny D04 YAML contract.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": true,
+        "timeout": false,
+        "tool_error_lines": [],
+        "tool_errors": 0,
+        "workload_correct": true,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    },
+    {
+      "arm": "open-exploration",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 15725,
+      "fixed_evidence_files": null,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nIdentify the production workload from this repository and return the tiny D04 YAML contract. You may discover the relevant files yourself.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": false,
+        "timeout": false,
+        "tool_error_lines": [
+          "✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\k8s\\deployment.yaml",
+          "✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\k8s\\deployment.yml",
+          "✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\kubernetes\\deployment.yaml",
+          "BUILD  ⬝⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                            5.7K (9%) · $0.00 solar-pro2 · ctrl+p cmd ✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\kubernetes\\deployment.yml",
+          "BUILD  ⬝⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                            5.9K (9%) · $0.00 solar-pro2 · ctrl+p cmd ✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\helm\\Chart.yaml",
+          "✖ read failed: File not found: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith\\docker-compose.yml"
+        ],
+        "tool_errors": 6,
+        "workload_correct": false,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    },
+    {
+      "arm": "open-exploration",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 9516,
+      "fixed_evidence_files": null,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nIdentify the production workload from this repository and return the tiny D04 YAML contract. You may discover the relevant files yourself.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": false,
+        "timeout": false,
+        "tool_error_lines": [
+          "BUILD  ⬝⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                                              solar-pro2 · ctrl+p cmd ⬝⬝⬝⬝⬝⬝⬝⬝✖ grep failed: EPERM: operation not permitted, uv_spawn 'C:\\Users\\박병찬\\.codex\\packages\\standalone\\releases\\0.147.0-x86_64-pc-windows-msvc\\codex-path\\rg.exe'"
+        ],
+        "tool_errors": 1,
+        "workload_correct": false,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    },
+    {
+      "arm": "open-exploration",
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "elapsed_ms": 9539,
+      "fixed_evidence_files": null,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D10-solar-agentic-qualification",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. Do not use a Skill.\n\nIdentify the production workload from this repository and return the tiny D04 YAML contract. You may discover the relevant files yourself.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "runtime": "isolated OpenCode mini PTY; no Skill installed",
+      "score": {
+        "completed": true,
+        "exact_contract": true,
+        "qualified_run": false,
+        "timeout": false,
+        "tool_error_lines": [],
+        "tool_errors": 0,
+        "workload_correct": false,
+        "yaml_parseable": true
+      },
+      "skill_installed": false,
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false
+    }
+  ],
+  "runtime": "isolated OpenCode mini PTY; no Skill installed",
+  "summary": {
+    "fixed-evidence": {
+      "attempts": 3,
+      "completed": 3,
+      "exact_contract": 3,
+      "live_attempts": 3,
+      "qualified_run": 2,
+      "stable": false,
+      "timeout": 0,
+      "tool_errors": 0,
+      "workload_correct": 2,
+      "yaml_parseable": 3
+    },
+    "open-exploration": {
+      "attempts": 3,
+      "completed": 3,
+      "exact_contract": 3,
+      "live_attempts": 3,
+      "qualified_run": 0,
+      "stable": false,
+      "timeout": 0,
+      "tool_errors": 7,
+      "workload_correct": 0,
+      "yaml_parseable": 3
+    }
+  }
+}

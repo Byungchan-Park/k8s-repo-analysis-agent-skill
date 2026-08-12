@@ -1,0 +1,82 @@
+{
+  "comparison": {
+    "baseline": {
+      "accuracy_scored_trajectories": 1,
+      "controller_type_accuracy": 1.0,
+      "exact_workload_set_match_rate": 1,
+      "execution_time_ms": 265,
+      "external_dependency_classification_accuracy": 1.0,
+      "fabricated_workload_count": 0,
+      "instruction_violation_count": 0,
+      "missed_workload_count": 0,
+      "same_pod_sidecar_misclassification_count": 0,
+      "schema_completion_overreach_count": 0,
+      "statefulset_false_positive_count": 0,
+      "status_counts": {
+        "FAIL": 0,
+        "PASS": 1,
+        "UNAVAILABLE": 0
+      },
+      "structured_output_yaml_validation_failure_count": 0,
+      "trajectories": 1,
+      "unsupported_deployment_claim_count": 0,
+      "workload_boundary_precision": 1.0,
+      "workload_boundary_recall": 1.0
+    },
+    "full": {
+      "accuracy_scored_trajectories": 1,
+      "controller_type_accuracy": 1.0,
+      "exact_workload_set_match_rate": 1,
+      "execution_time_ms": 222,
+      "external_dependency_classification_accuracy": 1.0,
+      "fabricated_workload_count": 0,
+      "instruction_violation_count": 0,
+      "missed_workload_count": 0,
+      "same_pod_sidecar_misclassification_count": 0,
+      "schema_completion_overreach_count": 0,
+      "statefulset_false_positive_count": 0,
+      "status_counts": {
+        "FAIL": 0,
+        "PASS": 1,
+        "UNAVAILABLE": 0
+      },
+      "structured_output_yaml_validation_failure_count": 0,
+      "trajectories": 1,
+      "unsupported_deployment_claim_count": 0,
+      "workload_boundary_precision": 1.0,
+      "workload_boundary_recall": 1.0
+    },
+    "minimal": {
+      "accuracy_scored_trajectories": 1,
+      "controller_type_accuracy": 1.0,
+      "exact_workload_set_match_rate": 1,
+      "execution_time_ms": 271,
+      "external_dependency_classification_accuracy": 1.0,
+      "fabricated_workload_count": 0,
+      "instruction_violation_count": 0,
+      "missed_workload_count": 0,
+      "same_pod_sidecar_misclassification_count": 0,
+      "schema_completion_overreach_count": 0,
+      "statefulset_false_positive_count": 0,
+      "status_counts": {
+        "FAIL": 0,
+        "PASS": 1,
+        "UNAVAILABLE": 0
+      },
+      "structured_output_yaml_validation_failure_count": 0,
+      "trajectories": 1,
+      "unsupported_deployment_claim_count": 0,
+      "workload_boundary_precision": 1.0,
+      "workload_boundary_recall": 1.0
+    }
+  },
+  "decision": "INCONCLUSIVE",
+  "decision_rationale": "No complete live Solar Pro 3 comparison is available.",
+  "limitations": [
+    "Tool-call count, files-read count, token usage, rereads, and progressive-reference loading are null unless OpenCode emits them in retained events.",
+    "Provider-free smoke results validate harness mechanics only and are excluded from the complexity decision.",
+    "Retrieval and scope runs are secondary and are not combined with core boundary scores."
+  ],
+  "live_provider_results_present": false,
+  "model": "upstage/solar-pro3"
+}

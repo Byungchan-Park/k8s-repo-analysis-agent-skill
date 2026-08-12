@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "unknown": "unknown"
+  },
+  "diagnostic_shape_correct": true,
+  "duplicate_workload_entries": 0,
+  "exact_contract": true,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": 1,
+  "missed_workloads": 1,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "output_parseable": true,
+  "parse_error": null,
+  "qualified_run": false,
+  "timeout": false,
+  "tool_error_lines": [],
+  "tool_errors": 0,
+  "workload_correct": false,
+  "workload_ids": [
+    "unknown"
+  ],
+  "workload_set_correct": false,
+  "yaml_parseable": true
+}

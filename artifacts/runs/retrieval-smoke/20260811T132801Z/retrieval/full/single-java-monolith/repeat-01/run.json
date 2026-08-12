@@ -1,0 +1,21 @@
+{
+  "changed_paths": [],
+  "condition": "full",
+  "elapsed_ms": 8,
+  "exit_code": 0,
+  "files_read": null,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "mode": "dry-run",
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "prompt": "Analyze this repository for Kubernetes deployment.",
+  "raw_stderr": "stderr.log",
+  "raw_stdout": "stdout.jsonl",
+  "repeat": 1,
+  "retrieval_test": true,
+  "scope": null,
+  "status": "PASS",
+  "token_usage": null,
+  "tool_call_count": 0
+}

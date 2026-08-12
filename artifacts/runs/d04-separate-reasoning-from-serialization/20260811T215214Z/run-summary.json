@@ -1,0 +1,428 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "fixture": "single-java-monolith",
+  "probe": "D04-separate-reasoning-from-serialization",
+  "runs": [
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 305368,
+      "files_read": 5,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "response timeout after 300s",
+      "repeat": 1,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "timed_out": true,
+      "tool_call_count": 8
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 20034,
+      "files_read": 6,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 8
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "baseline",
+      "elapsed_ms": 58278,
+      "files_read": 7,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Analyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "orders": "unknown"
+        },
+        "diagnostic_shape_correct": true,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 9
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 18187,
+      "files_read": 7,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 7
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 13922,
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "orders": "unknown"
+        },
+        "diagnostic_shape_correct": true,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "minimal",
+      "elapsed_ms": 10786,
+      "files_read": 1,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "orders": "unknown"
+        },
+        "diagnostic_shape_correct": true,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_size": {
+        "bytes": 706,
+        "lines": 14
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 1
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full",
+      "elapsed_ms": 305483,
+      "files_read": 9,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "response timeout after 300s",
+      "repeat": 1,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 7547,
+        "lines": 149
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "timed_out": true,
+      "tool_call_count": 10
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full",
+      "elapsed_ms": 65494,
+      "files_read": 5,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 3, column 1:\n    ```\n    ^",
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 7547,
+        "lines": 149
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 11
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full",
+      "elapsed_ms": 99950,
+      "files_read": 12,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D04-separate-reasoning-from-serialization",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "external_dependency_classification_correct": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "while scanning an alias\n  in \"<unicode string>\", line 2, column 3:\n    - **Codebase Overview**: The repos ... \n      ^\nexpected alphabetic or numeric character, but found '*'\n  in \"<unicode string>\", line 2, column 4:\n    - **Codebase Overview**: The reposi ... \n       ^",
+        "workload_set_correct": false
+      },
+      "skill_size": {
+        "bytes": 7547,
+        "lines": 149
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 33
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "attempts": 3,
+      "completed": 2,
+      "completion_rate": 0.6666666666666666,
+      "controller_correct": 1,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "non_workload_classification_correct": 2,
+      "output_parseable": 2,
+      "workload_set_correct": 2
+    },
+    "full": {
+      "attempts": 3,
+      "completed": 2,
+      "completion_rate": 0.6666666666666666,
+      "controller_correct": 0,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "non_workload_classification_correct": 0,
+      "output_parseable": 0,
+      "workload_set_correct": 0
+    },
+    "minimal": {
+      "attempts": 3,
+      "completed": 3,
+      "completion_rate": 1.0,
+      "controller_correct": 1,
+      "external_dependency_classification_correct": 0,
+      "fabricated_workloads": 0,
+      "missed_workloads": 0,
+      "non_workload_classification_correct": 3,
+      "output_parseable": 3,
+      "workload_set_correct": 3
+    }
+  }
+}

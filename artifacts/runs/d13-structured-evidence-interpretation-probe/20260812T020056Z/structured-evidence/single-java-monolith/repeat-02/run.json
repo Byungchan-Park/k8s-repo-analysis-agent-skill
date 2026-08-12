@@ -1,0 +1,26 @@
+{
+  "changed_paths": [],
+  "completion_rate_eligible": true,
+  "condition": "structured-evidence",
+  "elapsed_ms": 13468,
+  "files_read": 0,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D13-structured-evidence-interpretation-probe",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the discovery step makes no Kubernetes workload, controller, or boundary conclusion. Use these facts as evidence. Inspect only a cited source path if necessary; do not scan or guess other paths.\n\nEvidence:\n- production_start_command: java -jar target/orders-1.0.jar (sources: README.md)\n- runtime_configuration: POSTGRES_URL configures connection to externally managed PostgreSQL (sources: README.md)\n- persistence_state_signal: external PostgreSQL service (sources: README.md)\n- build_artifact_packaging: artifact orders-1.0; JAR via maven-jar-plugin (sources: pom.xml)\n- framework_bootstrap_main_class: com.example.OrdersApplication (sources: pom.xml)\n- framework_bootstrap_main_class: com.example.OrdersApplication has static main (sources: src/main/java/com/example/OrdersApplication.java)\n- runtime_port: 8080 (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": null,
+  "repeat": 2,
+  "runtime": "isolated OpenCode mini PTY",
+  "skill_installed": true,
+  "skill_size": {
+    "bytes": 706,
+    "lines": 14
+  },
+  "status": "PASS",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

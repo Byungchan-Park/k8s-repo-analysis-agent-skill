@@ -1,0 +1,7 @@
+```yaml
+workloads:
+  - id: spring-petclinic
+    controller: unknown
+non_workloads: []
+external_dependencies: []
+```

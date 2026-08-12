@@ -1,0 +1,216 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "fixture": "single-java-monolith",
+  "probe": "D05-targeted-full-skill-output-ablation",
+  "runs": [
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full-minus-output-template",
+      "elapsed_ms": 59616,
+      "files_read": 11,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D05-targeted-full-skill-output-ablation",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "diagnostic_shape_correct": true,
+        "diagnostic_shape_violation": false,
+        "duplicate_workload_entries": 0,
+        "external_dependencies": [],
+        "external_dependency_classification_correct": false,
+        "extra_field_violation": false,
+        "fabricated_workloads": 0,
+        "missed_workloads": 0,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "output_parseable": true,
+        "parse_error": null,
+        "prose_violation": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_ablation": {
+        "ablated_skill_size": {
+          "bytes": 7139,
+          "lines": 142
+        },
+        "condition": "full",
+        "original_skill_size": {
+          "bytes": 7547,
+          "lines": 149
+        },
+        "removed_blocks": [
+          {
+            "lines": 4,
+            "sha256": "b610fc42d2c55edc6e854a5e3b0eaf43a05992489f84d2958980782eec3312d5",
+            "text": "### 6. Render output\n\nRead `assets/deployment-model-template.yaml` immediately before rendering. Follow its shape. The Deployment Model is an intermediate specification for a later manifest renderer; it is **not** Kubernetes manifest YAML.\n\n"
+          },
+          {
+            "lines": 3,
+            "sha256": "3899d191e2dafc9085ff81a2f657d19878f27ed3d2985c9647f7d6b84af34a9e",
+            "text": "## Output\n\nReturn the Deployment Model YAML only, unless the user explicitly asks for explanation. Use `assets/deployment-model-template.yaml` as the output template.\n"
+          }
+        ],
+        "variant": "full-minus-output-template"
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "tool_call_count": 21
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full-minus-output-template",
+      "elapsed_ms": 305319,
+      "files_read": 1,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D05-targeted-full-skill-output-ablation",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": "response timeout after 300s",
+      "repeat": 2,
+      "score": {
+        "completed": false,
+        "controller_correct": false,
+        "diagnostic_shape_violation": true,
+        "external_dependency_classification_correct": false,
+        "extra_field_violation": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "YAML root is not an object",
+        "prose_violation": true,
+        "workload_set_correct": false
+      },
+      "skill_ablation": {
+        "ablated_skill_size": {
+          "bytes": 7139,
+          "lines": 142
+        },
+        "condition": "full",
+        "original_skill_size": {
+          "bytes": 7547,
+          "lines": 149
+        },
+        "removed_blocks": [
+          {
+            "lines": 4,
+            "sha256": "b610fc42d2c55edc6e854a5e3b0eaf43a05992489f84d2958980782eec3312d5",
+            "text": "### 6. Render output\n\nRead `assets/deployment-model-template.yaml` immediately before rendering. Follow its shape. The Deployment Model is an intermediate specification for a later manifest renderer; it is **not** Kubernetes manifest YAML.\n\n"
+          },
+          {
+            "lines": 3,
+            "sha256": "3899d191e2dafc9085ff81a2f657d19878f27ed3d2985c9647f7d6b84af34a9e",
+            "text": "## Output\n\nReturn the Deployment Model YAML only, unless the user explicitly asks for explanation. Use `assets/deployment-model-template.yaml` as the output template.\n"
+          }
+        ],
+        "variant": "full-minus-output-template"
+      },
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "timed_out": true,
+      "timeout_seconds": 300,
+      "tool_call_count": 1
+    },
+    {
+      "changed_paths": [],
+      "completion_rate_eligible": true,
+      "condition": "full-minus-output-template",
+      "elapsed_ms": 71274,
+      "files_read": 9,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D05-targeted-full-skill-output-ablation",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment and identify independently deployable workload units.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "diagnostic_shape_violation": true,
+        "external_dependency_classification_correct": false,
+        "extra_field_violation": false,
+        "fabricated_workloads": null,
+        "missed_workloads": null,
+        "non_workload_classification_correct": false,
+        "output_parseable": false,
+        "parse_error": "while scanning a simple key\n  in \"<unicode string>\", line 5, column 1:\n    1. The repository is a simple Ja ... \n    ^\ncould not find expected ':'\n  in \"<unicode string>\", line 6, column 1:\n    2. The main class is `com.exampl ... \n    ^",
+        "prose_violation": true,
+        "workload_set_correct": false
+      },
+      "skill_ablation": {
+        "ablated_skill_size": {
+          "bytes": 7139,
+          "lines": 142
+        },
+        "condition": "full",
+        "original_skill_size": {
+          "bytes": 7547,
+          "lines": 149
+        },
+        "removed_blocks": [
+          {
+            "lines": 4,
+            "sha256": "b610fc42d2c55edc6e854a5e3b0eaf43a05992489f84d2958980782eec3312d5",
+            "text": "### 6. Render output\n\nRead `assets/deployment-model-template.yaml` immediately before rendering. Follow its shape. The Deployment Model is an intermediate specification for a later manifest renderer; it is **not** Kubernetes manifest YAML.\n\n"
+          },
+          {
+            "lines": 3,
+            "sha256": "3899d191e2dafc9085ff81a2f657d19878f27ed3d2985c9647f7d6b84af34a9e",
+            "text": "## Output\n\nReturn the Deployment Model YAML only, unless the user explicitly asks for explanation. Use `assets/deployment-model-template.yaml` as the output template.\n"
+          }
+        ],
+        "variant": "full-minus-output-template"
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "tool_call_count": 26
+    }
+  ],
+  "summary": {
+    "output-template": {
+      "attempts": 3,
+      "completed": 2,
+      "completion_rate": 0.6666666666666666,
+      "controller_correct": 1,
+      "diagnostic_shape_violation": 2,
+      "extra_field_violation": 0,
+      "output_parseable": 1,
+      "prose_violation": 2,
+      "workload_set_correct": 1
+    }
+  },
+  "variants_tested": [
+    "output-template"
+  ]
+}

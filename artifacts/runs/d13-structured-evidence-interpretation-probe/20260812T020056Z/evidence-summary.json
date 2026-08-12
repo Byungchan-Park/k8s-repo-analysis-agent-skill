@@ -1,0 +1,79 @@
+{
+  "facts": [
+    {
+      "kind": "production_start_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "java -jar target/orders-1.0.jar"
+    },
+    {
+      "kind": "runtime_configuration",
+      "sources": [
+        "README.md"
+      ],
+      "value": "POSTGRES_URL configures connection to externally managed PostgreSQL"
+    },
+    {
+      "kind": "persistence_state_signal",
+      "sources": [
+        "README.md"
+      ],
+      "value": "external PostgreSQL service"
+    },
+    {
+      "kind": "build_artifact_packaging",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "artifact orders-1.0; JAR via maven-jar-plugin"
+    },
+    {
+      "kind": "framework_bootstrap_main_class",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "com.example.OrdersApplication"
+    },
+    {
+      "kind": "framework_bootstrap_main_class",
+      "sources": [
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "value": "com.example.OrdersApplication has static main"
+    },
+    {
+      "kind": "runtime_port",
+      "sources": [
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "value": "8080"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/example/OrdersApplication.java"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "fixture": "single-java-monolith",
+  "generation": "deterministic extraction of observable facts from D12 inventory contents; no Kubernetes workload, boundary, or controller conclusions",
+  "inventory": [
+    {
+      "category": "root-runtime-documentation",
+      "path": "README.md"
+    },
+    {
+      "category": "root-build-manifest",
+      "path": "pom.xml"
+    },
+    {
+      "category": "application-bootstrap",
+      "path": "src/main/java/com/example/OrdersApplication.java"
+    }
+  ],
+  "probe": "D13-structured-evidence-interpretation-probe"
+}

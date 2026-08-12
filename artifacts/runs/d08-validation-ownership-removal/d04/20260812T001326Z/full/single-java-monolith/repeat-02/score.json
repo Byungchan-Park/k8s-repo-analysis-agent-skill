@@ -1,0 +1,11 @@
+{
+  "completed": false,
+  "controller_correct": false,
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": null,
+  "missed_workloads": null,
+  "non_workload_classification_correct": false,
+  "output_parseable": false,
+  "parse_error": "YAML root is not an object",
+  "workload_set_correct": false
+}

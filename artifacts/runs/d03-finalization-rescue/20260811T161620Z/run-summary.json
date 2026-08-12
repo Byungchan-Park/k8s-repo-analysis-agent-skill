@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "FAIL": 3,
+    "PASS": 0,
+    "UNAVAILABLE": 0
+  },
+  "probe": "D03-finalization-rescue",
+  "rescue_instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+  "runs": [
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 160,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "native-output.txt",
+      "native": null,
+      "observed_tools": [],
+      "probe": "D03-finalization-rescue",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-01\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 1,
+      "rescue": {
+        "attempted": false
+      },
+      "rescue_instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+      "rescue_output": "rescue-output.txt",
+      "skill_size": null,
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 89,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "native-output.txt",
+      "native": null,
+      "observed_tools": [],
+      "probe": "D03-finalization-rescue",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-02\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 2,
+      "rescue": {
+        "attempted": false
+      },
+      "rescue_instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+      "rescue_output": "rescue-output.txt",
+      "skill_size": null,
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    },
+    {
+      "changed_paths": [],
+      "condition": "full",
+      "elapsed_ms": 86,
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro3",
+      "model_output": "native-output.txt",
+      "native": null,
+      "observed_tools": [],
+      "probe": "D03-finalization-rescue",
+      "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "reason": "[('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\assets\\\\deployment-model-template.yaml', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\assets\\\\deployment-model-template.yaml', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\references\\\\exploration-strategy.md', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\references\\\\exploration-strategy.md', '[WinError 3] 지정된 경로를 찾을 수 없습니다'), ('C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\scripts\\\\validate_deployment_model.py', 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d03-finalization-rescue\\\\20260811T161620Z\\\\full\\\\single-java-monolith\\\\repeat-03\\\\_opencode_runtime\\\\config\\\\skills\\\\analyze-repo-for-k8s-deployment-model\\\\scripts\\\\validate_deployment_model.py', '[WinError 3] 지정된 경로를 찾을 수 없습니다')]",
+      "repeat": 3,
+      "rescue": {
+        "attempted": false
+      },
+      "rescue_instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+      "rescue_output": "rescue-output.txt",
+      "skill_size": null,
+      "status": "FAIL",
+      "terminal_trace": "terminal.log",
+      "tool_call_count": 0
+    }
+  ]
+}

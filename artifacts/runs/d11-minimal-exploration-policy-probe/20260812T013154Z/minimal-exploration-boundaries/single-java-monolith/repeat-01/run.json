@@ -1,0 +1,22 @@
+{
+  "changed_paths": [],
+  "completion_rate_eligible": true,
+  "condition": "minimal-exploration-boundaries",
+  "elapsed_ms": 7,
+  "files_read": 0,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D11-minimal-exploration-policy-probe",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace. \n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this exploration policy:\n\n- Start from repository-root build/runtime descriptors.\n- Identify production start definitions before reading implementation source.\n- Prefer build files, Dockerfiles, runtime configuration, entrypoints, and framework bootstrap files.\n- Follow references only when needed to confirm the production process.\n- Do not guess filenames or repeatedly probe speculative paths.\n- Stop exploring once the production process and runtime type are evidence-supported.\n\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": "[WinError 3] 지정된 경로를 찾을 수 없습니다: 'C:\\\\Users\\\\박병찬\\\\Desktop\\\\analyze-repo-for-k8s-deployment-model-v0.3.1\\\\artifacts\\\\runs\\\\d11-minimal-exploration-policy-probe\\\\20260812T013154Z\\\\minimal-exploration-boundaries\\\\single-java-monolith\\\\repeat-01\\\\_opencode_runtime\\\\config\\\\skills\\\\k8s-workload-boundaries-minimal'",
+  "repeat": 1,
+  "runtime": "isolated OpenCode mini PTY",
+  "skill_installed": true,
+  "status": "FAIL",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

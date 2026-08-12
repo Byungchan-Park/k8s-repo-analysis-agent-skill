@@ -1,0 +1,21 @@
+{
+  "changed_paths": [],
+  "condition": "full",
+  "elapsed_ms": 12,
+  "exit_code": 0,
+  "files_read": null,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "mode": "dry-run",
+  "model": "upstage/solar-pro3",
+  "model_output": "model-output.txt",
+  "prompt": "Use the analyze-repo-for-k8s-deployment-model Skill exactly as installed.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.",
+  "raw_stderr": "stderr.log",
+  "raw_stdout": "stdout.jsonl",
+  "repeat": 1,
+  "retrieval_test": false,
+  "scope": null,
+  "status": "PASS",
+  "token_usage": null,
+  "tool_call_count": 0
+}

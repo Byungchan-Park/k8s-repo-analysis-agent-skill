@@ -1,0 +1,7 @@
+workloads:
+  - id: orders-1.0
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []

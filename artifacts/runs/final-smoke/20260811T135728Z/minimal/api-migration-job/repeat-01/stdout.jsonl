@@ -1,0 +1,75 @@
+deployment_model:
+  application:
+    name: api-migration-job
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  - id: migrate
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  - id: migrate
+    process_ids:
+    - migrate
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Job
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: migrate
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships:
+  - migrate->api
+  external_dependencies: []
+  model_status: complete_with_unknowns

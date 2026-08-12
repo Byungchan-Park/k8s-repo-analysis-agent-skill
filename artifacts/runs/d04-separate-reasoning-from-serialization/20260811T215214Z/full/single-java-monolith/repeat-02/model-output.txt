@@ -1,0 +1,61 @@
+The user wants a YAML output with specific structure:
+
+```
+workloads:
+  - id: <name>
+    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>
+
+non_workloads: []
+
+external_dependencies: []
+```
+
+We need to produce exactly this format. No extra fields. So we need to fill in workloads with the correct id and controller based on the analysis. We have only one candidate process: OrdersApplication. It is a Java application that prints "HTTP server on 8080". It has a Main-Class in pom.xml. There's no Dockerfile, no kubernetes config. It's a single executable process, long-running, no special stateful or per-node requirements. So it's a Deployment.
+
+We need to output exactly that YAML. Let's produce:
+
+workloads:
+  - id: orders-application
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+
+But we need to check if there are any external dependencies like PostgreSQL. The README says "It connects to the externally managed PostgreSQL service at POSTGRES_URL". That's an external dependency. Should we include it in external_dependencies list? The user expects external_dependencies list, maybe empty. But we could include a placeholder entry with evidence. However the format only expects a list of strings? The example didn't specify structure. Likely we can just list them as strings: "postgresql". Or we could be explicit: ["postgresql"] but YAML list of strings. The user didn't specify format for external dependencies, but likely just a list of dependencies. Since we have an external PostgreSQL service referenced in the environment variable POSTGRES_URL, we can include that as an external dependency.
+
+But the user said "Return YAML only. Return exactly this diagnostic structure and no other fields". They gave a template with three top-level keys: workloads, non_workloads, external_dependencies. So we must keep only those keys, no extra keys like "application" etc. So we need to fill the workloads list and external_dependencies list accordingly.
+
+We need to ensure the YAML is exactly:
+
+workloads:
+  - id: ...
+    controller: ...
+
+non_workloads: []
+
+external_dependencies: []
+
+Make sure indentation is correct.
+
+Now decide id: Could be "OrdersApplication" or "orders". We'll choose a descriptive id: "orders-application". That's fine.
+
+Now controller: Since it's a long-running application with replaceable pods, it's Deployment.
+
+Now external dependencies: The README mentions external PostgreSQL. Also maybe other dependencies? Only that. So include "postgresql". Possibly include evidence? The field doesn't have evidence sub-field, just external_dependencies list. So we can just list strings.
+
+Thus final answer:
+
+```
+workloads:
+  - id: orders-application
+    controller: Deployment
+non_workloads: []
+external_dependencies: ["postgresql"]
+```
+
+But we might want to include "database" or "postgresql". We'll include "postgresql". That's fine.
+
+We need to confirm no other processes. The pom.xml only defines one Main-Class. The Java file is just a stub. There's no other process. So it's single process candidate.
+
+Thus final answer.

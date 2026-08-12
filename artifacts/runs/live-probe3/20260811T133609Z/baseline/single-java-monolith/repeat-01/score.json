@@ -1,0 +1,20 @@
+{
+  "condition": "baseline",
+  "controller_type_accuracy": 0.0,
+  "exact_workload_set_match": false,
+  "external_dependency_classification_accuracy": 0.0,
+  "fabricated_workload_count": 0,
+  "fixture": "single-java-monolith",
+  "instruction_violation_count": 0,
+  "missed_workload_count": 1,
+  "model_parse_error": "YAML root is not an object",
+  "same_pod_sidecar_misclassification_count": 0,
+  "schema_completion_overreach_count": 0,
+  "statefulset_false_positive_count": 0,
+  "status": "FAIL",
+  "structured_output_yaml_validation_failure_count": 1,
+  "unsupported_deployment_claim_count": 0,
+  "workload_boundary_precision": 0.0,
+  "workload_boundary_recall": 0.0,
+  "yaml_validation_failure": 1
+}

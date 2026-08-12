@@ -1,0 +1,1 @@
+I’m ready to analyze the repository for Kubernetes deployment candidates. Could you please provide the repository URL or path so I can examine its contents and identify independently deployable workload units?

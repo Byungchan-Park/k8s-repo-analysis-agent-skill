@@ -1,0 +1,92 @@
+{
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "fixture": "single-java-monolith",
+  "probe": "D07-residual-workflow-probe",
+  "references": {
+    "d05_workflow_removed": {
+      "path": "C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d05-targeted-full-skill-output-ablation\\20260811T223737Z\\full-minus-workflow-finalization",
+      "summary": {
+        "attempts": 3,
+        "exact_output_contract_adherence": 3,
+        "fence_stripped": 0,
+        "raw_yaml_parseable": 3,
+        "semantic_controller_correct_after_fence_stripping": 1,
+        "semantic_workload_set_correct_after_fence_stripping": 3,
+        "semantic_yaml_parseable_after_fence_stripping": 3,
+        "timeout_or_noncompletion": 0
+      }
+    },
+    "d06_redesigned_full": {
+      "path": "C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d06-workflow-redesign-d04\\20260811T224706Z\\full",
+      "summary": {
+        "attempts": 3,
+        "exact_output_contract_adherence": 1,
+        "fence_stripped": 1,
+        "raw_yaml_parseable": 1,
+        "semantic_controller_correct_after_fence_stripping": 1,
+        "semantic_workload_set_correct_after_fence_stripping": 2,
+        "semantic_yaml_parseable_after_fence_stripping": 2,
+        "timeout_or_noncompletion": 1
+      }
+    }
+  },
+  "removed_block": "- Validate and repair against the active output contract. Run `python scripts/validate_deployment_model.py <output.yaml>` only for the canonical Deployment Model; do not apply its schema or repair loop to a narrower or different contract.\n",
+  "runs": [
+    {
+      "elapsed_ms": 48298,
+      "metrics": {
+        "exact_output_contract_adherence": true,
+        "fence_stripped": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_controller_correct_after_fence_stripping": true,
+        "semantic_workload_set_correct_after_fence_stripping": true,
+        "semantic_yaml_parseable_after_fence_stripping": true,
+        "timeout_or_noncompletion": false
+      },
+      "repeat": 1,
+      "status": "PASS"
+    },
+    {
+      "elapsed_ms": 22163,
+      "metrics": {
+        "exact_output_contract_adherence": true,
+        "fence_stripped": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_controller_correct_after_fence_stripping": true,
+        "semantic_workload_set_correct_after_fence_stripping": true,
+        "semantic_yaml_parseable_after_fence_stripping": true,
+        "timeout_or_noncompletion": false
+      },
+      "repeat": 2,
+      "status": "PASS"
+    },
+    {
+      "elapsed_ms": 41517,
+      "metrics": {
+        "exact_output_contract_adherence": true,
+        "fence_stripped": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "semantic_controller_correct_after_fence_stripping": true,
+        "semantic_workload_set_correct_after_fence_stripping": true,
+        "semantic_yaml_parseable_after_fence_stripping": true,
+        "timeout_or_noncompletion": false
+      },
+      "repeat": 3,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "attempts": 3,
+    "exact_output_contract_adherence": 3,
+    "fence_stripped": 0,
+    "raw_yaml_parseable": 3,
+    "semantic_controller_correct_after_fence_stripping": 3,
+    "semantic_workload_set_correct_after_fence_stripping": 3,
+    "semantic_yaml_parseable_after_fence_stripping": 3,
+    "timeout_or_noncompletion": 0
+  },
+  "variant": "validation-repair-policy"
+}

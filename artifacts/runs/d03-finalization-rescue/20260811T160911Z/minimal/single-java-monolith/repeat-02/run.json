@@ -1,0 +1,45 @@
+{
+  "changed_paths": [],
+  "condition": "minimal",
+  "elapsed_ms": 59035,
+  "files_read": 9,
+  "fixture": "single-java-monolith",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro3",
+  "model_output": "native-output.txt",
+  "native": {
+    "completed": true,
+    "schema_valid": false,
+    "validation": "INVALID: invalid YAML: mapping values are not allowed here\n  in \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d03-finalization-rescue\\20260811T160911Z\\minimal\\single-java-monolith\\repeat-02\\native-output.txt\", line 7, column 6",
+    "yaml_parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 7, column 6:\n    Steps:\n         ^",
+    "yaml_parseable": false
+  },
+  "observed_tools": [
+    "read"
+  ],
+  "probe": "D03-finalization-rescue",
+  "prompt": "Use the k8s-workload-boundaries-minimal Skill.\nAnalyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model.\nRepository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Use repository-relative paths from this directory; do not access /workspace.\n\nReturn YAML only. Use exactly this required Deployment Model structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+  "reason": "rescued Deployment Model validation failed: INVALID: invalid YAML: while scanning for the next token\nfound character '`' that cannot start any token\n  in \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d03-finalization-rescue\\20260811T160911Z\\minimal\\single-java-monolith\\repeat-02\\rescue-output.txt\", line 1, column 1",
+  "repeat": 2,
+  "rescue": {
+    "additional_files_read": 0,
+    "additional_observed_tools": [],
+    "additional_tool_call_count": 0,
+    "additional_tools_attempted_after_rescue": false,
+    "attempted": true,
+    "completed": true,
+    "eligible": true,
+    "instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+    "schema_valid": false,
+    "timed_out": false,
+    "validation": "INVALID: invalid YAML: while scanning for the next token\nfound character '`' that cannot start any token\n  in \"C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\runs\\d03-finalization-rescue\\20260811T160911Z\\minimal\\single-java-monolith\\repeat-02\\rescue-output.txt\", line 1, column 1",
+    "yaml_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+    "yaml_parseable": false
+  },
+  "rescue_instruction": "Return the Deployment Model now. Output only YAML matching the required schema. Do not perform any more repository exploration.",
+  "rescue_output": "rescue-output.txt",
+  "skill_size": null,
+  "status": "FAIL",
+  "terminal_trace": "terminal.log",
+  "tool_call_count": 9
+}

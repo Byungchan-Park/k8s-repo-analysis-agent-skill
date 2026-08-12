@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": null,
+  "missed_workloads": null,
+  "non_workload_classification_correct": false,
+  "output_parseable": false,
+  "parse_error": "while scanning an alias\n  in \"<unicode string>\", line 2, column 3:\n    - **Codebase Overview**: The repos ... \n      ^\nexpected alphabetic or numeric character, but found '*'\n  in \"<unicode string>\", line 2, column 4:\n    - **Codebase Overview**: The reposi ... \n       ^",
+  "workload_set_correct": false
+}

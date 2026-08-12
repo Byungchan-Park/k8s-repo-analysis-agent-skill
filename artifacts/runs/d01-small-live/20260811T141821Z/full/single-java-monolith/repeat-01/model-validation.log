@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\scripts\validate_deployment_model.py", line 37, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\scripts\validate_deployment_model.py", line 12, in main
+    with open(path, encoding="utf-8") as f: doc=yaml.safe_load(f)
+                                                ~~~~~~~~~~~~~~^^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\composer.py", line 36, in get_single_node
+    document = self.compose_document()
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\composer.py", line 58, in compose_document
+    self.get_event()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\parser.py", line 118, in get_event
+    self.current_event = self.state()
+                         ~~~~~~~~~~^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\parser.py", line 193, in parse_document_end
+    token = self.peek_token()
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\scanner.py", line 129, in peek_token
+    self.fetch_more_tokens()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\scanner.py", line 223, in fetch_more_tokens
+    return self.fetch_value()
+           ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\박병찬\AppData\Roaming\Python\Python313\site-packages\yaml\scanner.py", line 577, in fetch_value
+    raise ScannerError(None, None,
+            "mapping values are not allowed here",
+            self.get_mark())
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\artifacts\runs\d01-small-live\20260811T141821Z\full\single-java-monolith\repeat-01\model-output.txt", line 9, column 35

@@ -1,0 +1,26 @@
+## Analysis Summary
+- **Codebase Overview**: The repository is a single-module Maven project (`pom.xml`, `src/`).
+- **Production Process**: The only executable entry point is the Java main class `com.example.OrdersApplication`, which prints a placeholder message.
+- **No Multiple Workloads**: There are no other source files, Dockerfiles, Kubernetes manifests, or dependencies that indicate distinct production processes.
+- **External Dependency**: The application references an externally managed PostgreSQL service (`POSTGRES_URL`), which is an outside service, not an internal workload.
+
+## Conclusion
+The project represents **exactly one** independently deployable workload unit. Since there is only a single Java application with a single main class and no internal sub‑services, the appropriate controller is a `Deployment`.
+
+---
+
+## Final Deployment Model YAML
+```yaml
+workloads:
+  - id: orders
+    controller: Deployment
+    start: java -jar target/orders-1.0.jar
+    ports: [8080]
+    external_dependencies: [POSTGRES_URL]
+
+non_workloads: []
+
+external_dependencies: []
+```
+
+The above YAML follows the required diagnostic structure and reflects the evidence gathered from the repository.

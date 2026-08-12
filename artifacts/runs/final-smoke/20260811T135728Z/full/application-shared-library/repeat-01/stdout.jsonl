@@ -1,0 +1,41 @@
+deployment_model:
+  application:
+    name: application-shared-library
+  process_candidates:
+  - id: billing-api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: billing-api
+    process_ids:
+    - billing-api
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: billing-api
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships: []
+  external_dependencies: []
+  model_status: complete_with_unknowns

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "fixture_exists": true,
+    "fixture_unchanged": true,
+    "input_ready": true,
+    "opencode_available": true,
+    "provider_key_available": true,
+    "skill_directory_accessible": true,
+    "terminal_response": true
+  },
+  "condition": "d12-control",
+  "elapsed_ms": 6498,
+  "fixture": "single-java-monolith",
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "probe": "D13-harness-preflight",
+  "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+  "reason": null,
+  "skill_size": {
+    "bytes": 706,
+    "lines": 14
+  },
+  "status": "PASS",
+  "terminal_trace": "terminal.log"
+}

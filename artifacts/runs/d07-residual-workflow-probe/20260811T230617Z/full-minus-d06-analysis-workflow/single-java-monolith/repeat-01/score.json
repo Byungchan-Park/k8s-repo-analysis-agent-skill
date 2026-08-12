@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "d07_metrics": {
+    "exact_output_contract_adherence": false,
+    "fence_stripped": false,
+    "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+    "raw_yaml_parseable": false,
+    "semantic_controller_correct_after_fence_stripping": false,
+    "semantic_workload_set_correct_after_fence_stripping": false,
+    "semantic_yaml_parseable_after_fence_stripping": false,
+    "timeout_or_noncompletion": false
+  },
+  "diagnostic_shape_violation": true,
+  "external_dependency_classification_correct": false,
+  "extra_field_violation": false,
+  "fabricated_workloads": null,
+  "missed_workloads": null,
+  "non_workload_classification_correct": false,
+  "output_parseable": false,
+  "parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+  "prose_violation": true,
+  "workload_set_correct": false
+}

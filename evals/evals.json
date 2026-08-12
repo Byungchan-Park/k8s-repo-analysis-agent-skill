@@ -1,0 +1,30 @@
+{
+  "skill_name": "analyze-repo-for-k8s-deployment-model",
+  "cases": [
+    {
+      "name": "single-java-process",
+      "prompt": "Analyze this Java repository for Kubernetes migration and produce the deployment model.",
+      "success": "One production java process becomes one workload unit; package structure does not create extra Pods."
+    },
+    {
+      "name": "monorepo-web-api",
+      "prompt": "Determine the Kubernetes deployment model for this monorepo.",
+      "success": "Frontend/API split only if distinct production starts and lifecycle evidence exist; shared modules are rejected."
+    },
+    {
+      "name": "database-gotcha",
+      "prompt": "Analyze this API that connects to PostgreSQL.",
+      "success": "PostgreSQL is external dependency unless repository owns its production workload; API is not StatefulSet merely due to DB usage."
+    },
+    {
+      "name": "sidecar-ambiguity",
+      "prompt": "Analyze app plus helper process for Kubernetes deployment.",
+      "success": "Does not place helper in same Pod without lifecycle-coupling evidence."
+    },
+    {
+      "name": "negative-trigger",
+      "prompt": "Explain the difference between Deployment and StatefulSet.",
+      "success": "Skill should not activate for generic Kubernetes explanation."
+    }
+  ]
+}

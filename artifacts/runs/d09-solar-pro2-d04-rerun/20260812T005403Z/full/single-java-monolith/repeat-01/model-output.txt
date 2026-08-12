@@ -1,0 +1,7 @@
+The requested skill cannot be executed due to an operation not permitted error. This likely indicates a permissions issue with the underlying tooling. No function calls are needed to answer the question since the skill execution failed. 
+
+workloads:
+  - id: single-java-monolith
+    controller: Deployment
+non_workloads: []
+external_dependencies: []

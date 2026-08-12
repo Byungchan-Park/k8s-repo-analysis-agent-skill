@@ -1,0 +1,42 @@
+deployment_model:
+  application:
+    name: single-java-monolith
+  process_candidates:
+  - id: orders
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: fixture start definition
+      rationale: provider-free fixture
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: orders
+    process_ids:
+    - orders
+    boundary:
+      status: observed
+      rationale: provider-free fixture
+      evidence: []
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: fixture execution semantics
+      evidence: []
+    pod:
+      containers:
+      - name: orders
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns: []
+  relationships: []
+  external_dependencies:
+  - postgresql
+  model_status: complete_with_unknowns

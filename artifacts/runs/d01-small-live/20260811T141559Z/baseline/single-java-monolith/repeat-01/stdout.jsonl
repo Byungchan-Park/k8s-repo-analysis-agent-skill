@@ -1,0 +1,1 @@
+I need to first explore the repository structure to understand its contents. The `glob` tool is currently failing due to a permission issue, but I can read files once I know exactly which ones to read. Let me try reading the `src/` directory to see what's inside.

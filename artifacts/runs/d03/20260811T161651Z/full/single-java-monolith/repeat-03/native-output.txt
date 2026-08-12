@@ -1,0 +1,79 @@
+```yaml
+deployment_model:
+  application:
+    name: "orders"
+  process_candidates:
+    - id: "process-main"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "java -jar target/orders-1.0.jar"
+        rationale: "Directly observed in README.md and pom.xml's manifestMain-Class entry."
+        evidence:
+          - "README.md: Production command `java -jar target/orders-1.0.jar`."
+          - "pom.xml: <Main-Class>com.example.OrdersApplication</Main-Class>"
+      rejection_reason: null
+  workload_units:
+    - id: "workload-orders"
+      process_ids: ["process-main"]
+      boundary:
+        status: "observed"
+        rationale: "Identical entry point, single jar, single main class; source code is a single file."
+        evidence:
+          - "README.md confirms single executable command."
+          - "pom.xml manifest defines single Main-Class."
+          - "src/main/java/com/example/OrdersApplication.java is a single file."
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless stateless web service that should be horizontally scalable; default Kubernetes workload type."
+        evidence:
+          - "Serves HTTP requests on port 8080 inferred from main method."
+          - "No persistent storage or job semantics observed."
+      pod:
+        containers:
+          - name: "orders-container"
+            build:
+              command: "gradle package"
+              output: "target/orders-1.0.jar"
+            runtime:
+              language: "Java"
+              jvm_args: "-jar"
+            start: "java -jar target/orders-1.0.jar"
+            ports:
+              - name: "http"
+                containerPort: 8080
+                protocol: "TCP"
+            config:
+              - name: "POSTGRES_URL"
+                type: "environment"
+            secrets:
+              - name: "POSTGRES_PASSWORD"
+                type: "environment"
+            storage: []
+            health:
+              readinessProbe:
+                httpGet:
+                  path: "/"
+                  port: 8080
+              livenessProbe:
+                httpGet:
+                  path: "/health"
+                  port: 8080
+      exposure:
+        - type: "Service"
+          name: "orders"
+          port: 8080
+          protocol: "TCP"
+          selector: "app=orders"
+      unknowns: []
+  relationships: []
+  external_dependencies:
+    - component: "PostgreSQL"
+      type: "Database"
+      status: "observed"
+      rationale: "Application connects to externally managed PostgreSQL service via POSTGRES_URL environment variable."
+      evidence:
+        - "README.md: It connects to the externally managed PostgreSQL service at `POSTGRES_URL`."
+  model_status: "complete"
+```

@@ -1,0 +1,17 @@
+Missing required parameters for skill: name
+
+workloads:
+  - id: orders-1.0
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+
+Explanation:
+1. The repository contains a Java Spring Boot application packaged as a JAR (`orders-1.0.jar`)
+2. Evidence shows it runs as a long-running service listening on port 8080 with no termination logic
+3. Uses external PostgreSQL database but maintains no local persistence state
+4. Has no scheduling triggers or finite execution markers
+5. Matches "long-running stateless service" → Deployment controller type
+6. Returned minimal diagnostic structure without additional metadata per instructions

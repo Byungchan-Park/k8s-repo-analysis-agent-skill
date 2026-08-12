@@ -1,0 +1,8 @@
+workloads:
+  - id: java-monolith
+    controller: unknown
+    type: monolith
+
+non_workloads: []
+
+external_dependencies: []

@@ -1,0 +1,24 @@
+{
+  "completion_rate_eligible": true,
+  "condition": "structured-evidence",
+  "elapsed_ms": 305919,
+  "files_read": 0,
+  "fixture": "spring-petclinic",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D15-spring-petclinic-real-repository-probe",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d15target\\spring-petclinic-88e37c15cf6f. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse the k8s-workload-boundaries-minimal Skill.\n\nUse this deterministic structured repository evidence. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: ./mvnw spring-boot:run | ./gradlew bootRun | ./mvnw spring-boot:build-image | docker run -p 8080:8080 docker.io/library/spring-petclinic:latest | docker run -e MYSQL_USER=petclinic -e MYSQL_PASSWORD=petclinic -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=petclinic -p 3306:3306 mysql:9.7 | docker run -e POSTGRES_USER=petclinic -e POSTGRES_PASSWORD=petclinic -e POSTGRES_DB=petclinic -p 5432:5432 postgres:18.4 (sources: README.md)\n- build_manifest: Gradle manifest; markers=spring_boot_plugin (sources: build.gradle)\n- container_process_descriptor: declared_services=mysql,postgres; images=mysql:9.7,postgres:18.4 (sources: docker-compose.yml)\n- build_manifest: Maven artifact=spring-petclinic; spring_boot_plugin=true (sources: pom.xml)\n- executable_bootstrap: org.springframework.samples.petclinic.PetClinicApplication declares static main (sources: src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java)\n- runtime_configuration: spring.datasource.url=${MYSQL_URL:jdbc:mysql://localhost/petclinic} (sources: src/main/resources/application-mysql.properties)\n- runtime_configuration: spring.datasource.url=${POSTGRES_URL:jdbc:postgresql://localhost/petclinic} (sources: src/main/resources/application-postgres.properties)\n- runtime_configuration: management.endpoints.web.exposure.include=* (sources: src/main/resources/application.properties)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, build.gradle, docker-compose.yml, pom.xml, settings.gradle, src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java, src/main/resources/application-mysql.properties, src/main/resources/application-postgres.properties, src/main/resources/application.properties)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": "response timeout after 300s",
+  "repeat": 2,
+  "skill_installed": true,
+  "skill_size": {
+    "bytes": 706,
+    "lines": 14
+  },
+  "status": "FAIL",
+  "terminal_trace": "terminal.log",
+  "timed_out": true,
+  "tool_call_count": 0
+}

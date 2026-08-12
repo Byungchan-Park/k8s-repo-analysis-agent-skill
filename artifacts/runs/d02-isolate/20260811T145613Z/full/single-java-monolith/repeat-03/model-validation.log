@@ -1,0 +1,2 @@
+INVALID: invalid YAML: mapping values are not allowed here
+  in "C:\Users\박병찬\Desktop\analyze-repo-for-k8s-deployment-model-v0.3.1\artifacts\runs\d02-isolate\20260811T145613Z\full\single-java-monolith\repeat-03\model-output.txt", line 3, column 162

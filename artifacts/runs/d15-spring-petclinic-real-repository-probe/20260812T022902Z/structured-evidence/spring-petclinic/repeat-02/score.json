@@ -1,0 +1,21 @@
+{
+  "completed": false,
+  "controller_correct": false,
+  "exact_output_contract_adherence": false,
+  "external_dependency_classification_correct": false,
+  "fabricated_workloads": 0,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "fence_stripped": false,
+  "forbidden_k8s_access_count": 0,
+  "forbidden_k8s_accesses": [],
+  "missed_workloads": 1,
+  "non_workload_classification_correct": false,
+  "qualified_run": false,
+  "raw_parse_error": null,
+  "raw_yaml_parseable": false,
+  "semantic_parse_error": null,
+  "semantic_yaml_parseable": false,
+  "timeout": true,
+  "workload_set_correct": false
+}

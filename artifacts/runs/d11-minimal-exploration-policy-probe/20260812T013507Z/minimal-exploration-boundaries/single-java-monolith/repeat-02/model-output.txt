@@ -1,0 +1,8 @@
+The system encountered an error while attempting to load the skill. This may be due to permission restrictions or an unavailable tool. Without access to the skill's functionality, I cannot complete the requested analysis of Kubernetes workload boundaries.
+
+To proceed, you may need to:
+1. Check file permissions for the tool path
+2. Confirm the tool exists at the expected location
+3. Try running the operation in a different environment
+
+The analysis requires the "k8s-workload-boundaries-minimal" skill to identify workloads from repository evidence, and this cannot be performed without that skill.

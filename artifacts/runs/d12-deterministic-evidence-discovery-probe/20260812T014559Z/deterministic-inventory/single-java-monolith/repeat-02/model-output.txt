@@ -1,0 +1,11 @@
+Based on repository inspection using inventory metadata only:
+
+workloads:
+  - id: OrdersApplication
+    controller: unknown
+
+non_workloads: []
+
+external_dependencies: []
+
+The inventory contains no Kubernetes deployment descriptors or workload manifests. The application-bootstrap file path suggests a Spring Boot Java application, but no Kubernetes controller type can be determined from the provided inventory entries.

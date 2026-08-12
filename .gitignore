@@ -1,0 +1,23 @@
+# Reproducible local dependencies and OpenCode runtime state.
+.opencode/node_modules/
+artifacts/.tmp/
+artifacts/d04rt/
+artifacts/d05rt/
+artifacts/d11rt/
+artifacts/d13rt/
+artifacts/d15rt/
+artifacts/d15target/
+artifacts/d11-install-check/
+artifacts/runtime-test/
+artifacts/runs/**/_opencode_runtime/
+artifacts/runs/**/o/
+artifacts/runs/**/home/
+artifacts/runs/**/config/
+artifacts/runs/**/node_modules/
+
+# External target checkout; its immutable revision is recorded in experiment artifacts.
+fixtures/spring-petclinic/
+
+# Python cache files are generated locally.
+__pycache__/
+*.py[cod]

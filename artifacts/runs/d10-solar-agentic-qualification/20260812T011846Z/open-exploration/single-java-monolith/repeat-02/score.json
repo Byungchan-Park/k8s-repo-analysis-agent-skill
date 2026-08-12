@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "exact_contract": true,
+  "qualified_run": false,
+  "timeout": false,
+  "tool_error_lines": [
+    "BUILD  ⬝⬝⬝⬝⬝⬝⬝⬝ esc interrupt                                                                                                                              solar-pro2 · ctrl+p cmd ⬝⬝⬝⬝⬝⬝⬝⬝✖ grep failed: EPERM: operation not permitted, uv_spawn 'C:\\Users\\박병찬\\.codex\\packages\\standalone\\releases\\0.147.0-x86_64-pc-windows-msvc\\codex-path\\rg.exe'"
+  ],
+  "tool_errors": 1,
+  "workload_correct": false,
+  "yaml_parseable": true
+}
