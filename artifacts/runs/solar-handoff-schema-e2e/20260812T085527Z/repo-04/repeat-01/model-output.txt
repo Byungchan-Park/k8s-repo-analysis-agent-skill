@@ -1,0 +1,559 @@
+{
+  "schema_version": "kubernetes_deployment_handoff/v0.1",
+  "repository": {
+    "root": "C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d19snapshots\\repo-04"
+  },
+  "workloads": [
+    {
+      "id": "redis",
+      "identity": {
+        "name": "redis",
+        "kind": "stateless"
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "args": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "working_directory": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "dockerfile": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "image": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "redis:6.0",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with persistent image reference",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with persistent image reference",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "network": {
+        "layer": "observed",
+        "status": "observed",
+        "value": {
+          "host_port": "6379",
+          "container_port": "6379",
+          "protocol": "tcp"
+        },
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "configuration": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "state": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "health": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "unresolved": [
+        "command",
+        "args",
+        "working_directory",
+        "build_context",
+        "dockerfile",
+        "configuration",
+        "state",
+        "health"
+      ]
+    },
+    {
+      "id": "fastapi",
+      "identity": {
+        "name": "fastapi",
+        "kind": "stateless"
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)",
+          "evidence": [
+            {
+              "source": "main.py",
+              "path": "main.py"
+            }
+          ]
+        },
+        "args": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "working_directory": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "observed",
+          "value": ".",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        },
+        "dockerfile": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "Dockerfile",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        },
+        "image": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with local build context and Dockerfile",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with local build context and Dockerfile",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "network": {
+        "layer": "observed",
+        "status": "observed",
+        "value": {
+          "host_port": "8000",
+          "container_port": "8000",
+          "protocol": "tcp"
+        },
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "configuration": {
+        "layer": "observed",
+        "status": "observed",
+        "value": {
+          "PORT": "configuration_candidate",
+          "DOCKER": "configuration_candidate"
+        },
+        "evidence": [
+          {
+            "source": "Dockerfile",
+            "path": "Dockerfile"
+          }
+        ]
+      },
+      "state": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "health": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "unresolved": [
+        "args",
+        "working_directory",
+        "image",
+        "state",
+        "health"
+      ]
+    },
+    {
+      "id": "worker",
+      "identity": {
+        "name": "worker",
+        "kind": "stateless"
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "celery -A celery_app worker --loglevel INFO",
+          "evidence": [
+            {
+              "source": "celery_app/Dockerfile",
+              "path": "celery_app/Dockerfile"
+            }
+          ]
+        },
+        "args": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "working_directory": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "./celery_app/",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        },
+        "dockerfile": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "celery_app/Dockerfile",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        },
+        "image": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with local build context and Dockerfile",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with local build context and Dockerfile",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "network": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "configuration": {
+        "layer": "observed",
+        "status": "observed",
+        "value": {
+          "DOCKER": "configuration_candidate"
+        },
+        "evidence": [
+          {
+            "source": "celery_app/Dockerfile",
+            "path": "celery_app/Dockerfile"
+          }
+        ]
+      },
+      "state": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "health": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "unresolved": [
+        "args",
+        "working_directory",
+        "network",
+        "image",
+        "state",
+        "health"
+      ]
+    },
+    {
+      "id": "flower",
+      "identity": {
+        "name": "flower",
+        "kind": "stateless"
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "--broker=redis://redis:6379/0",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        },
+        "args": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "working_directory": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "dockerfile": {
+          "layer": "observed",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        "image": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "mher/flower:0.9.7",
+          "evidence": [
+            {
+              "source": "docker-compose.yml",
+              "path": "docker-compose.yml"
+            }
+          ]
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with persistent image reference",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "high",
+        "rationale": "Stateless service with persistent image reference",
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "network": {
+        "layer": "observed",
+        "status": "observed",
+        "value": {
+          "host_port": "5555",
+          "container_port": "5555",
+          "protocol": "tcp"
+        },
+        "evidence": [
+          {
+            "source": "docker-compose.yml",
+            "path": "docker-compose.yml"
+          }
+        ]
+      },
+      "configuration": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "state": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "health": {
+        "layer": "observed",
+        "status": "unknown",
+        "value": null,
+        "evidence": []
+      },
+      "unresolved": [
+        "args",
+        "working_directory",
+        "build_context",
+        "dockerfile",
+        "configuration",
+        "state",
+        "health"
+      ]
+    }
+  ],
+  "external_dependencies": [],
+  "relationships": [
+    {
+      "source": {
+        "id": "worker",
+        "kind": "Deployment"
+      },
+      "target": {
+        "id": "redis",
+        "kind": "Deployment"
+      },
+      "relationship_type": "startup_order",
+      "protocol": "tcp",
+      "endpoint_source": "redis://redis:6379/0",
+      "evidence": [
+        {
+          "source": "docker-compose.yml",
+          "path": "docker-compose.yml"
+        },
+        {
+          "source": "celery_app/__init__.py",
+          "path": "celery_app/__init__.py"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "flower",
+        "kind": "Deployment"
+      },
+      "target": {
+        "id": "redis",
+        "kind": "Deployment"
+      },
+      "relationship_type": "startup_order",
+      "protocol": "tcp",
+      "endpoint_source": "redis://redis:6379/0",
+      "evidence": [
+        {
+          "source": "docker-compose.yml",
+          "path": "docker-compose.yml"
+        },
+        {
+          "source": "celery_app/__init__.py",
+          "path": "celery_app/__init__.py"
+        }
+      ]
+    }
+  ],
+  "engineer_input_required": [
+    "args",
+    "working_directory",
+    "image (for fastapi and worker)",
+    "network (for worker)",
+    "configuration (for redis and flower)",
+    "state",
+    "health"
+  ]
+}

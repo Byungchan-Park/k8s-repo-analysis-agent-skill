@@ -1,0 +1,28 @@
+{
+  "condition": "handoff_model_v0_1_json",
+  "fixture": "repo-04",
+  "model": "upstage/solar-pro2",
+  "passed": true,
+  "probe": "solar-handoff-schema-e2e-preflight",
+  "result": {
+    "checks": {
+      "evidence_readable": true,
+      "fixture_exists": true,
+      "input_ready": true,
+      "opencode_available": true,
+      "provider_key_available": true,
+      "snapshot_unchanged": true,
+      "terminal_response": true
+    },
+    "elapsed_ms": 11507,
+    "fixture": "repo-01",
+    "model": "upstage/solar-pro2",
+    "model_output": "model-output.txt",
+    "probe": "D21-R-host-readiness-smoke",
+    "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+    "reason": null,
+    "status": "PASS",
+    "terminal_trace": "terminal.log"
+  },
+  "scored_runs_started": 0
+}
