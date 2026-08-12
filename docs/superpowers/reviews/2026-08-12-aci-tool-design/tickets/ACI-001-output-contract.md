@@ -42,10 +42,19 @@ Do not select an implementation strategy by intuition. Compare these candidates
 through the approved Solar E2E ablation before promoting either one to a spec
 and implementation plan:
 
-1. Provider-supported structured output plus deterministic validation
-   (**recommended**).
-2. Free-form YAML followed by deterministic validation and one bounded repair
-   turn.
+1. Provider-supported structured intermediate output, deterministic YAML
+   rendering, and validation.
+2. Free-form YAML, a narrowly bounded lossless envelope normalizer, and
+   validation.
+
+The ablation has exactly four **scored primary trajectories** (two per
+condition). It is not a hard cap of four provider calls: condition-specific
+preflights and structured-output validation retries are retained and reported
+separately. Validator-directed repair is explicitly outside this evaluation.
+
+The result may identify only a provisional output-path candidate. It cannot
+justify MCP adoption, a harness change, Pi adoption, or a generalization claim
+without the separately required evidence.
 
 The experiment definition is
 `docs/superpowers/specs/2026-08-12-aci-001-output-contract-e2e-design.md`.
@@ -56,12 +65,15 @@ The experiment definition is
 - A fenced but otherwise valid YAML answer follows the documented bounded
   normalization policy.
 - Invalid YAML fails with a specific, actionable error.
-- Regression trials preserve or improve semantic topology correctness while
-  materially improving raw parseability.
+- Regression trials preserve semantic correctness and produce two valid final
+  Deployment Model payloads for a selected condition.
+- The bounded normalizer rejects every malformed shape outside its explicitly
+  allowed single-outer-fence case.
 
 ## Verification
 
 - Add deterministic tests for valid YAML, one outer fence, invalid YAML, and
   an invalid required field.
-- Run a preflight-approved multi-trial comparison against the existing output
-  path. Report raw parseability, semantic correctness, retries, and latency.
+- Run the preflight-approved four-primary-trajectory screen against the
+  canonical Deployment Model contract. Report raw parseability, semantic
+  correctness, normalization use, provider attempts/retries, and latency.

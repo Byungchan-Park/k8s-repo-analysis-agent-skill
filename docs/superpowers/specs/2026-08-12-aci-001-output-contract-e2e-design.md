@@ -2,29 +2,38 @@
 
 ## Goal
 
-Choose between two runtime-owned final-output contract strategies using a
-small, host-executed Solar E2E ablation. The experiment isolates output
-serialization from workload-boundary reasoning and does not modify the
-production Skill.
+Screen two one-turn, runtime-owned final-output paths using a small,
+host-executed Solar E2E ablation. The experiment isolates output serialization
+from workload-boundary reasoning and does not modify the production Skill. It
+does not make an MCP, agent-framework, or general repository-shape decision.
 
 ## Scope
 
-The experiment uses the fixed D21-F repo-04 snapshot and its existing
-diagnostic topology task. Repo-04 is chosen because the retained D21-Qwen
-trajectories were semantically correct while both raw YAML outputs violated the
-contract. The result is directional evidence for the output-contract choice;
-it is not a claim of repository-shape generalization.
+The scored experiment uses the existing canonical Deployment Model output
+contract and its deterministic validator. The selected fixture, frozen truth,
+and source hashes must be recorded in the runner before its preflight; the
+D21-F diagnostic task is not a scored input because its contract expressly
+forbids a validation or repair loop.
 
-There are four primary trajectories:
+The retained D21-Qwen outputs are used only for an offline regression of the
+bounded normalizer. They show that five of six raw serialization failures were
+recoverable without changing semantic content, while one failure was not. This
+is evidence for testing a narrow normalizer, not evidence that formatting is
+the only output risk or that a general solution has already been selected.
+
+There are exactly four **scored primary trajectories**: two for each condition.
+This is not a four-provider-request cap. Each condition also requires an
+unscored, condition-specific preflight, and the report must record every
+provider/model attempt performed by the harness, including any structured-output
+validation retry. A result may not describe itself as a four-call experiment.
 
 | Condition | Primary trajectories | Runtime behavior |
 | --- | ---: | --- |
-| `structured_output` | 2 | The harness requests a schema-constrained final response from the active OpenCode/provider path, then validates it deterministically. |
-| `validate_repair` | 2 | The harness validates a free-form response; on validation failure it permits one bounded correction turn containing only the parser/schema error and the original contract. |
+| `structured_intermediate` | 2 | The harness requests a schema-constrained intermediate object from the active OpenCode/provider path, renders canonical YAML deterministically, then validates it. |
+| `freeform_normalized` | 2 | The harness accepts one free-form YAML response, applies only the documented lossless envelope normalization, then validates it. |
 
-A correction turn is part of a `validate_repair` trajectory, not an additional
-primary trajectory. The report records every model turn, including any repair,
-so latency and call overhead remain visible.
+No repair or correction prompt is sent in either condition. A validation
+failure is the final outcome of that trajectory.
 
 ## Fixed inputs and isolation
 
@@ -33,38 +42,40 @@ so latency and call overhead remain visible.
 - The copied evidence, source paths, snapshots, and ground truth are hashed
   and recorded before any model turn.
 - Each candidate uses the same model, provider, terminal dimensions, fixture,
-  evidence, task semantics, and diagnostic YAML schema.
+  evidence, task semantics, and canonical Deployment Model contract.
 - Per-run OpenCode homes and short disposable runtime paths remain isolated.
 - Raw responses, terminal traces, validation results, and final delivered
   payloads are retained separately. No raw response is overwritten.
 
 ## Condition contracts
 
-### `structured_output`
+### `structured_intermediate`
 
 The condition is valid only when the current OpenCode/provider transport can
 actually transmit and enforce a response schema. Its condition-specific
-preflight must prove that a short schema-constrained probe returns exactly the
-required structured payload without model-side repair.
+preflight must prove that a short schema-constrained probe returns the required
+intermediate object. The runtime, not the model, serializes that object to the
+canonical YAML response and then runs the existing validator.
 
 If this transport feature cannot be configured, record
 `HARNESS_FAILURE`/`UNAVAILABLE` for this condition, start no scored matrix,
-and do not infer a winner from the repair condition alone.
+and do not infer a winner from the free-form condition alone.
 
-### `validate_repair`
+### `freeform_normalized`
 
-The first turn receives the same repository task and output contract as the
-structured condition, without provider schema enforcement. The runtime parses
-and validates the raw response. If it fails, it sends one correction prompt
-that includes:
+The one turn receives the same repository task and output contract as the
+structured condition, without provider schema enforcement. The runtime may
+apply only a predeclared, lossless envelope transformation before parsing:
 
-- the exact parser or schema error;
-- the unchanged required output contract;
-- an instruction to return only the corrected payload.
+- accept raw YAML unchanged when it is valid;
+- otherwise remove exactly one outer Markdown YAML fence only when the
+  remaining complete document validates as YAML;
+- reject every other malformed payload, including prose prefixes/suffixes,
+  multiple documents, field insertion, value alteration, or inferred repair.
 
 The runtime never changes workload IDs, controller choices, classifications,
-or YAML syntax on the model's behalf. A failed correction is a final model
-failure, not a reason to retry again.
+or YAML syntax on the model's behalf. A parse or schema failure is final for
+this trajectory.
 
 ## Preflight and scoring
 
@@ -75,12 +86,14 @@ and its condition-specific output behavior.
 
 Primary outcome metrics:
 
-1. final delivered payload is valid YAML and meets the exact diagnostic schema;
+1. final delivered payload is valid YAML and meets the exact Deployment Model
+   schema;
 2. final workload, controller, and external-dependency classifications match
    the frozen ground truth.
 
-Supporting metrics: first-turn raw validity, correction count, total model
-turns, latency, invalid tool calls, evidence reads, and unrecoverable failures.
+Supporting metrics: raw validity before normalization, normalization-rule use,
+structured-output retry count, total model turns/provider attempts, latency,
+invalid tool calls, evidence reads, and unrecoverable failures.
 
 The report must distinguish `HARNESS_FAILURE`, `UNAVAILABLE`, and model
 failures. Harness failures are excluded from model-performance denominators.
@@ -90,21 +103,24 @@ failures. Harness failures are excluded from model-performance denominators.
 - Reject either candidate that produces a semantic regression in either of its
   two primary trajectories.
 - If only one candidate returns two valid final payloads with no semantic
-  regression, select that candidate.
-- If both candidates meet that result, prefer `structured_output` when it uses
-  no more model turns and does not materially increase latency; otherwise
-  select `validate_repair`.
+  regression, mark it as the **provisional output-path candidate**.
+- If both candidates meet that result, prefer `structured_intermediate` only
+  when its total provider attempts and latency are not materially higher;
+  otherwise mark `freeform_normalized` as provisional.
 - If results split, a condition is unavailable, or either condition has a
-  harness failure, classify the ablation as inconclusive and do not promote an
+  harness failure, classify the screen as inconclusive and do not promote an
   implementation to the review branch.
+
+Even a provisional result is not a general architecture decision. Confirm it
+against at least one contrasting repository shape before production promotion.
 
 ## Harness contingency
 
-An alternative coding harness CLI may be evaluated only if OpenCode cannot
-support the structured-output condition. It must run *both* conditions with
-the same Solar model, fixture, prompts, isolation, and outcome grader. This is
-a new harness baseline, so it cannot be pooled with historical OpenCode
-results.
+An alternative coding harness CLI may be evaluated only after the
+production-equivalent OpenCode path fails the structured-intermediate
+preflight. It must run *both* conditions with the same Solar model, fixture,
+prompts, isolation, and outcome grader. This is a new harness baseline, so it
+cannot be pooled with historical OpenCode results.
 
 A Pi-agent implementation is a separate agent/harness comparison, not a
 substitute baseline for this ablation. It changes the agent loop and tool
@@ -115,4 +131,5 @@ surface, and therefore requires its own ticket and evaluation design.
 - MCP introduction or tool-surface redesign.
 - Changes to workload-boundary evidence or controller criteria.
 - Broad repository-generalization claims.
-- More than one repair turn or any ground-truth-assisted correction.
+- Any repair or correction turn, including validator-directed repair.
+- A hard cap of four total provider/model calls.
