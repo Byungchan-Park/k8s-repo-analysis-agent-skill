@@ -36,14 +36,19 @@ Source: `artifacts/runs/d21-qwen-topology-regression/20260812T081159Z/run-summar
 - Treating evaluator normalization as a production solution without a runtime
   contract.
 
-## Architectural decision required
+## Decision method
 
-Choose one implementation strategy before planning:
+Do not select an implementation strategy by intuition. Compare these candidates
+through the approved Solar E2E ablation before promoting either one to a spec
+and implementation plan:
 
 1. Provider-supported structured output plus deterministic validation
    (**recommended**).
 2. Free-form YAML followed by deterministic validation and one bounded repair
    turn.
+
+The experiment definition is
+`docs/superpowers/specs/2026-08-12-aci-001-output-contract-e2e-design.md`.
 
 ## Acceptance criteria
 
