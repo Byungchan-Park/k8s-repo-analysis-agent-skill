@@ -7,7 +7,7 @@ import yaml
 
 _OUTER_YAML_FENCE = re.compile(
     r"\A(?:\ufeff)?[ \t\r\n]*```(?:yaml|yml)[ \t]*\r?\n"
-    r"(?P<payload>.*?)(?P<linebreak>\r?\n)?[ \t]*```[ \t\r\n]*\Z",
+    r"(?P<payload>.*?)(?:(?P<linebreak>\r?\n)|(?<=\n))[ \t]*```[ \t\r\n]*\Z",
     re.IGNORECASE | re.DOTALL,
 )
 

@@ -25,6 +25,13 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
         self.assertEqual(rule, "REJECTED")
         self.assertIn("outside", error)
 
+    def test_normalize_rejects_inline_closing_fence(self):
+        raw = "```yaml\ndeployment_model: {name: api}```\n"
+        payload, rule, error = contract.normalize_freeform_yaml(raw)
+        self.assertIsNone(payload)
+        self.assertEqual(rule, "REJECTED")
+        self.assertIn("outside", error)
+
     def test_normalize_rejects_malformed_yaml(self):
         raw = "```yaml\ndeployment_model:\n  application: [broken\n```\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)
