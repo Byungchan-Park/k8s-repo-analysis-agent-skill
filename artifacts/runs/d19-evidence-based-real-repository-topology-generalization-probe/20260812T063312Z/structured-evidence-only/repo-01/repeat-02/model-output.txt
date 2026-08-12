@@ -1,0 +1,5 @@
+workloads:
+  - id: gs-multi-module
+    controller: unknown
+non_workloads: []
+external_dependencies: []

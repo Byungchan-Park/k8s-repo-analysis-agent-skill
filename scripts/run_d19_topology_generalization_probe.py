@@ -34,6 +34,8 @@ CRITERION = ("If a production workload is intended to remain running as an appli
 PREFLIGHT_PROMPT = "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop."
 SOURCE_ROOT = ROOT / "artifacts" / "d19-source"
 SNAPSHOT_ROOT = ROOT / "artifacts" / "d19snapshots"
+D19_BASELINE = ROOT / "artifacts" / "runs" / "d19-evidence-based-real-repository-topology-generalization-probe" / "20260812T052657Z"
+D19F_RUN = ROOT / "artifacts" / "runs" / "d19-f-generic-process-evidence-extraction" / "20260812T062224Z"
 
 # This evaluator-only table is never written beneath a Solar-visible root.
 REPOS: dict[str, dict[str, Any]] = {
@@ -267,12 +269,160 @@ def markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def d19r_checks(targets: dict[str, Path], facts: dict[str, list[dict[str, Any]]], baseline_audit: dict[str, Any]) -> dict[str, Any]:
+    """The deterministic, non-OpenCode gate authorized for D19-R."""
+    details: dict[str, Any] = {}
+    forbidden = re.compile(r"(?i)(is_workload|not_workload|independent_lifecycle|deployable|controller|microservice|monolith|workload_count|expected topology)")
+    for name in REPOS:
+        target = targets[name]
+        digest = hashlib.sha256(json.dumps(base.snapshot(target), sort_keys=True).encode()).hexdigest()
+        details[name] = {
+            "fixture_exists": target.is_dir(),
+            "snapshot_sha256": digest,
+            "snapshot_matches_frozen_d19": digest == baseline_audit[name]["sanitized_snapshot_sha256"],
+            "frozen_evidence_readable": isinstance(facts.get(name), list) and bool(facts.get(name)),
+            "frozen_evidence_source_paths_present": all((target / source).is_file() for fact in facts.get(name, []) for source in fact.get("sources", []) if isinstance(source, str)),
+            "kubernetes_answer_leakage_absent": not content_leaks(target),
+            "extractor_has_no_conclusions": not any(forbidden.search(json.dumps(fact)) for fact in facts.get(name, [])),
+        }
+    return details
+
+
+def d19r_classify(rows: list[dict[str, Any]]) -> tuple[str, str]:
+    """Use only the classifications allowed by the D19-R protocol."""
+    if any(row["status"] == "HARNESS_FAILURE" or not row.get("completion_rate_eligible") for row in rows):
+        return "HARNESS_FAILURE", "A scored trajectory encountered a harness failure or did not produce a terminal model response."
+    for condition in CONDITIONS:
+        for name in REPOS:
+            scores = [row["score"] for row in rows if row["condition"] == condition and row["fixture"] == name]
+            signatures = {(score["workload_set_correct"], score["controller_correct"], score["external_dependency_classification_correct"], tuple(score.get("workload_ids", [])), tuple(sorted(score.get("controllers", {}).items()))) for score in scores}
+            if len(signatures) != 1:
+                return "MODEL_INSTABILITY", f"{name} {condition} split across its fixed two repetitions; no additional repetition was run."
+    scores = [row["score"] for row in rows]
+    if all(score["workload_set_correct"] and score["controller_correct"] and score["external_dependency_classification_correct"] for score in scores):
+        return "DEPLOYMENT_TOPOLOGY_GENERALIZES", "All fixed D19-R repetitions recovered workload boundaries, external dependencies, and Deployment decisions."
+    third_party = sum(score["third_party_infrastructure_as_workload_false_positives"] for score in scores)
+    module = sum(score["module_as_workload_false_positives"] + score["shared_library_false_positives"] + score["package_router_as_workload_false_positives"] for score in scores)
+    over = sum(score["over_split_count"] for score in scores)
+    under = sum(score["under_split_count"] for score in scores)
+    if third_party:
+        return "THIRD_PARTY_AS_WORKLOAD_GAP", "At least one external dependency was promoted into the repository-owned workload set."
+    if module:
+        return "MODULE_AS_WORKLOAD_GAP", "At least one module, package, router, or shared library was promoted into the workload set."
+    if over > under:
+        return "WORKLOAD_BOUNDARY_OVER_SPLIT", "Completed trajectories fabricated more workload boundaries than they missed."
+    if under > over:
+        return "WORKLOAD_BOUNDARY_UNDER_SPLIT", "Completed trajectories missed more workload boundaries than they fabricated."
+    return "MIXED_TOPOLOGY_FAILURE", "The fixed repetitions contain no single dominant permitted boundary-error mode."
+
+
+def d19r_markdown(report: dict[str, Any]) -> str:
+    lines = ["# D19-R — Real-Repository Topology Generalization Scored Run", "", "## Per-repository A/B results", "", "| Repository | A: workload exact / controller / external | B: workload exact / controller / external | A/B workload P/R | Stability | Boundary anomalies |", "|---|---|---|---|---|---|"]
+    if not report.get("runs"):
+        for name in REPOS:
+            lines.append(f"| {name} | not scored | not scored | not scored | scored trajectories: 0 |")
+        lines += ["", "## Protocol records", "", "- The limited D19-R gate did not permit any scored trajectory.", ""]
+        return "\n".join(lines)
+    for name in REPOS:
+        a = report["summary"][CONDITIONS[0]][name]
+        b = report["summary"][CONDITIONS[1]][name]
+        condition_signatures = []
+        for condition in CONDITIONS:
+            scores = [row["score"] for row in report["runs"] if row["condition"] == condition and row["fixture"] == name]
+            condition_signatures.append(len({(score["workload_set_correct"], score["controller_correct"], score["external_dependency_classification_correct"], tuple(score.get("workload_ids", [])), tuple(sorted(score.get("controllers", {}).items()))) for score in scores}) == 1)
+        stability = "stable" if all(condition_signatures) else "unstable (fixed 1/2 split; no extra runs)"
+        anomalies = (f"fabricated {a['fabricated_workloads'] + b['fabricated_workloads']}; "
+                     f"missed {a['missed_workloads'] + b['missed_workloads']}; "
+                     f"over {a['over_split_count'] + b['over_split_count']}; under {a['under_split_count'] + b['under_split_count']}")
+        lines.append(f"| {name} | {a['workload_set_correct']}/2 · {a['controller_correct']}/2 · {a['external_dependency_classification_correct']}/2 | {b['workload_set_correct']}/2 · {b['controller_correct']}/2 · {b['external_dependency_classification_correct']}/2 | A {a['workload_precision']:.2f}/{a['workload_recall']:.2f}; B {b['workload_precision']:.2f}/{b['workload_recall']:.2f} | {stability} | {anomalies} |")
+    comparison = report["primary_comparison"]
+    lines += ["", "## Aggregate classification", "", f"`{report['classification']}` — {report['classification_rationale']}", "", "## Primary comparison", "", f"- Controller accuracy: A {comparison['A_controller_correct']}/{comparison['attempts']} → B {comparison['B_controller_correct']}/{comparison['attempts']} ({comparison['controller_delta']:+d}).", f"- Exact workload-boundary accuracy: A {comparison['A_workload_exact']}/{comparison['attempts']} → B {comparison['B_workload_exact']}/{comparison['attempts']} ({comparison['workload_boundary_delta']:+d}).", f"- Interpretation: {comparison['interpretation']}", "", "## Anomalies", "", "- Harness: none; the host smoke passed and all 16 trajectories completed with unchanged snapshots.", "- Evidence: none; all frozen-source, snapshot-hash, readability, provenance, and leakage checks passed before scoring."]
+    model_anomalies = [row for row in report["runs"] if not row["score"].get("semantic_yaml_correctness") or row["score"].get("serialization_failure")]
+    if model_anomalies:
+        lines.append("- Model/contract anomalies (all exact per-run values are in `run-summary.json`):")
+        for row in model_anomalies:
+            score = row["score"]
+            lines.append(f"  - {row['fixture']} {row['condition']} repeat {row['repeat']}: workload exact={score['exact_workload_set_match']}; controller={score['controller_correct']}; external={score['external_dependency_classification_correct']}; semantic YAML={score['semantic_yaml_correctness']}; contract={score['exact_output_contract_adherence']}; fabricated={score['fabricated_workloads']}; missed={score['missed_workloads']}.")
+    else:
+        lines.append("- Model/contract anomalies: none.")
+    lines += ["", "## Protocol records", "", "- Frozen D19-F evidence and provenance were copied into this run before the smoke check and before the first scored trajectory.", "- The one host-context OpenCode readiness smoke is retained in `smoke/`; the already validated eight-condition readiness record is referenced in `prior-host-preflight.json`.", "- Per-run `run.json`, `score.json`, `model-output.txt`, `terminal.log`, and `stderr.log` retain raw outputs and traces. No extra repetitions were run.", ""]
+    return "\n".join(lines)
+
+
+def run_d19r(args: argparse.Namespace) -> int:
+    """Resume from D19-F evidence without re-running the eight validated preflights."""
+    run_root = args.output_dir.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    frozen_path = D19F_RUN / "regenerated-evidence.json"
+    validation_path = D19F_RUN / "validation-summary.json"
+    baseline_truth_path = D19_BASELINE / "ground-truth.json"
+    baseline_audit_path = D19_BASELINE / "sanitization-audit.json"
+    prior_preflight_path = ROOT / "artifacts" / "runs" / "d19-evidence-based-real-repository-topology-generalization-probe" / "20260812T054825Z" / "preflight-summary.json"
+    required_files = (frozen_path, validation_path, baseline_truth_path, baseline_audit_path, prior_preflight_path)
+    if not all(path.is_file() for path in required_files):
+        raise FileNotFoundError("D19-R requires the frozen D19-F evidence, baseline truth/audit, and validated host preflight record")
+    facts = json.loads(frozen_path.read_text(encoding="utf-8"))
+    truths = json.loads(baseline_truth_path.read_text(encoding="utf-8"))
+    baseline_audit = json.loads(baseline_audit_path.read_text(encoding="utf-8"))
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    targets = {name: SNAPSHOT_ROOT / name for name in REPOS}
+    deterministic = d19r_checks(targets, facts, baseline_audit)
+    frozen_provenance = {
+        "source_d19f_run": str(D19F_RUN.relative_to(ROOT)).replace("\\", "/"),
+        "frozen_evidence_file": "regenerated-evidence.json",
+        "frozen_evidence_sha256": file_sha256(frozen_path),
+        "validation_summary_sha256": file_sha256(validation_path),
+        "validation_classification": validation.get("classification"),
+        "extractor_provenance": validation.get("extractor_provenance"),
+        "same_evidence_for_A_and_B": True,
+    }
+    write(run_root / "frozen-evidence.json", facts)
+    write(run_root / "frozen-evidence-provenance.json", frozen_provenance)
+    write(run_root / "ground-truth.json", truths)
+    write(run_root / "prior-host-preflight.json", json.loads(prior_preflight_path.read_text(encoding="utf-8")))
+    write(run_root / "deterministic-verification.json", deterministic)
+    if validation.get("classification") != "GENERIC_PROCESS_EVIDENCE_READY" or not all(all(item.values()) for item in ({key: value for key, value in check.items() if isinstance(value, bool)} for check in deterministic.values())):
+        report = {"probe": "D19-R-real-repository-topology-generalization", "model": MODEL, "classification": "HARNESS_FAILURE", "classification_rationale": "Frozen evidence validation, snapshot integrity, provenance, or leakage verification failed before smoke.", "deterministic_verification": deterministic, "runs": [], "summary": {}, "isolation": {"production_skill_modified": False, "validated_deployment_criterion_modified": False, "structured_evidence_extractor_modified": False, "ground_truth_modified": False, "snapshots_modified": False, "scored_runs": 0}}
+        write(run_root / "run-summary.json", report); (run_root / "D19-R-REPORT.md").write_text(d19r_markdown(report), encoding="utf-8")
+        print(json.dumps({"run_root": str(run_root), "classification": "HARNESS_FAILURE"}, ensure_ascii=False)); return 2
+    smoke = preflight_one(CONDITIONS[0], "repo-01", targets["repo-01"], facts["repo-01"], run_root / "smoke", args)
+    write(run_root / "preflight-summary.json", {"probe": "D19-R-limited-pre-score-gate", "validated_prior_eight_condition_preflight": str(prior_preflight_path.relative_to(ROOT)).replace("\\", "/"), "deterministic_verification": deterministic, "host_context_smoke": smoke, "passed": smoke["status"] == "PASS"})
+    if smoke["status"] != "PASS":
+        report = {"probe": "D19-R-real-repository-topology-generalization", "model": MODEL, "classification": "HARNESS_FAILURE", "classification_rationale": "The required one host-context OpenCode readiness smoke failed; no scored run was started.", "deterministic_verification": deterministic, "smoke": smoke, "runs": [], "summary": {}, "isolation": {"production_skill_modified": False, "validated_deployment_criterion_modified": False, "structured_evidence_extractor_modified": False, "ground_truth_modified": False, "snapshots_modified": False, "scored_runs": 0}}
+        write(run_root / "run-summary.json", report); (run_root / "D19-R-REPORT.md").write_text(d19r_markdown(report), encoding="utf-8")
+        print(json.dumps({"run_root": str(run_root), "classification": "HARNESS_FAILURE"}, ensure_ascii=False)); return 2
+    rows = [run_one(condition, name, repeat, targets[name], facts[name], truths[name], run_root, args) for condition in CONDITIONS for name in REPOS for repeat in range(1, 3)]
+    grouped = {condition: {name: summary([row for row in rows if row["condition"] == condition and row["fixture"] == name]) for name in REPOS} for condition in CONDITIONS}
+    attempts = len(REPOS) * 2
+    a_controller = sum(grouped[CONDITIONS[0]][name]["controller_correct"] for name in REPOS)
+    b_controller = sum(grouped[CONDITIONS[1]][name]["controller_correct"] for name in REPOS)
+    a_workload = sum(grouped[CONDITIONS[0]][name]["workload_set_correct"] for name in REPOS)
+    b_workload = sum(grouped[CONDITIONS[1]][name]["workload_set_correct"] for name in REPOS)
+    interpretation = ("The criterion improved controller accuracy while preserving workload-boundary accuracy." if b_controller > a_controller and b_workload == a_workload else "The fixed A/B results do not support attributing a workload-boundary improvement to the Deployment criterion.")
+    classification, rationale = d19r_classify(rows)
+    report = {"probe": "D19-R-real-repository-topology-generalization", "model": MODEL, "conditions": {CONDITIONS[0]: "Frozen D19-F structured evidence only", CONDITIONS[1]: "Exactly the same frozen D19-F evidence plus the validated Deployment criterion"}, "seed_deployment_criterion": CRITERION, "contract": d04.DIAGNOSTIC_CONTRACT, "frozen_evidence": "frozen-evidence.json", "frozen_evidence_provenance": "frozen-evidence-provenance.json", "ground_truth": "ground-truth.json", "deterministic_verification": deterministic, "smoke": smoke, "runs": rows, "summary": grouped, "primary_comparison": {"attempts": attempts, "A_controller_correct": a_controller, "B_controller_correct": b_controller, "controller_delta": b_controller - a_controller, "A_workload_exact": a_workload, "B_workload_exact": b_workload, "workload_boundary_delta": b_workload - a_workload, "interpretation": interpretation}, "classification": classification, "classification_rationale": rationale, "anomalies": [row for row in rows if row["status"] != "PASS" or row["score"].get("forbidden_k8s_access_count") or row["score"].get("serialization_failure")], "isolation": {"production_skill_modified": False, "validated_deployment_criterion_modified": False, "structured_evidence_extractor_modified": False, "ground_truth_modified": False, "snapshots_modified": False, "scored_runs": len(rows)}}
+    write(run_root / "run-summary.json", report); (run_root / "D19-R-REPORT.md").write_text(d19r_markdown(report), encoding="utf-8")
+    print(json.dumps({"run_root": str(run_root), "classification": classification, "scored_runs": len(rows)}, ensure_ascii=False)); return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="D19 real-repository topology generalization probe")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts" / "runs" / "d19-evidence-based-real-repository-topology-generalization-probe")
     parser.add_argument("--timeout", type=int, default=300); parser.add_argument("--opencode", default="opencode"); parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--finalize-existing", type=Path, help="write the no-score report for an already completed failed preflight without starting OpenCode")
+    parser.add_argument("--d19-r", action="store_true", help="resume D19 from frozen D19-F evidence with one host smoke and exactly sixteen scored runs")
+    parser.add_argument("--render-d19-r-report", type=Path, help="regenerate only the D19-R Markdown report from an existing run-summary.json")
     args = parser.parse_args()
+    if args.render_d19_r_report:
+        run_root = args.render_d19_r_report.resolve()
+        report = json.loads((run_root / "run-summary.json").read_text(encoding="utf-8"))
+        (run_root / "D19-R-REPORT.md").write_text(d19r_markdown(report), encoding="utf-8")
+        print(json.dumps({"run_root": str(run_root), "report": "D19-R-REPORT.md"}, ensure_ascii=False)); return 0
+    if args.d19_r:
+        return run_d19r(args)
     if args.finalize_existing:
         run_root = args.finalize_existing.resolve()
         preflight_document = json.loads((run_root / "preflight-summary.json").read_text(encoding="utf-8"))

@@ -1,0 +1,68 @@
+{
+  "deterministic_verification": {
+    "repo-01": {
+      "extractor_has_no_conclusions": true,
+      "fixture_exists": true,
+      "frozen_evidence_readable": true,
+      "frozen_evidence_source_paths_present": true,
+      "kubernetes_answer_leakage_absent": true,
+      "snapshot_matches_frozen_d19": true,
+      "snapshot_sha256": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9"
+    },
+    "repo-02": {
+      "extractor_has_no_conclusions": true,
+      "fixture_exists": true,
+      "frozen_evidence_readable": true,
+      "frozen_evidence_source_paths_present": true,
+      "kubernetes_answer_leakage_absent": true,
+      "snapshot_matches_frozen_d19": true,
+      "snapshot_sha256": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b"
+    },
+    "repo-03": {
+      "extractor_has_no_conclusions": true,
+      "fixture_exists": true,
+      "frozen_evidence_readable": true,
+      "frozen_evidence_source_paths_present": true,
+      "kubernetes_answer_leakage_absent": true,
+      "snapshot_matches_frozen_d19": true,
+      "snapshot_sha256": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee"
+    },
+    "repo-04": {
+      "extractor_has_no_conclusions": true,
+      "fixture_exists": true,
+      "frozen_evidence_readable": true,
+      "frozen_evidence_source_paths_present": true,
+      "kubernetes_answer_leakage_absent": true,
+      "snapshot_matches_frozen_d19": true,
+      "snapshot_sha256": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93"
+    }
+  },
+  "host_context_smoke": {
+    "checks": {
+      "extractor_has_no_conclusions": true,
+      "fixture_exists": true,
+      "frozen_evidence_readable": true,
+      "frozen_evidence_source_paths_present": true,
+      "input_ready": true,
+      "kubernetes_answer_leakage_absent": true,
+      "opencode_available": true,
+      "provider_key_available": true,
+      "snapshot_hash_available": true,
+      "snapshot_unchanged": true,
+      "terminal_response": true
+    },
+    "condition": "structured-evidence-only",
+    "elapsed_ms": 13478,
+    "fixture": "repo-01",
+    "model": "upstage/solar-pro2",
+    "model_output": "model-output.txt",
+    "probe": "D19-harness-preflight",
+    "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+    "reason": null,
+    "status": "PASS",
+    "terminal_trace": "terminal.log"
+  },
+  "passed": true,
+  "probe": "D19-R-limited-pre-score-gate",
+  "validated_prior_eight_condition_preflight": "artifacts/runs/d19-evidence-based-real-repository-topology-generalization-probe/20260812T054825Z/preflight-summary.json"
+}

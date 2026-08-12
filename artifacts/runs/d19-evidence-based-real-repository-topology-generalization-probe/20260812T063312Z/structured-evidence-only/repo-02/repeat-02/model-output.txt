@@ -1,0 +1,9 @@
+```yaml
+workloads:
+  - id: app
+    controller: unknown
+  - id: db
+    controller: unknown
+non_workloads: []
+external_dependencies: []
+```

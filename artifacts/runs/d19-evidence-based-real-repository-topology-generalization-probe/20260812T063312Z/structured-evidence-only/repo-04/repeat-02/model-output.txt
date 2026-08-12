@@ -1,0 +1,11 @@
+workloads:
+  - id: fastapi
+    controller: Deployment
+  - id: worker
+    controller: Deployment
+  - id: flower
+    controller: Deployment
+  - id: redis
+    controller: Deployment
+non_workloads: []
+external_dependencies: []

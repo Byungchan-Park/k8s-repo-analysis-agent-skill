@@ -1,0 +1,9 @@
+workloads:
+  - id: recommender
+    controller: unknown
+  - id: fraud_detection
+    controller: unknown
+  - id: chatbot
+    controller: unknown
+non_workloads: []
+external_dependencies: []

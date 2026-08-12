@@ -1,0 +1,12 @@
+{
+  "extractor_provenance": {
+    "extractor": "D15 generic evidence-only process extractor",
+    "sha256": "535eae63a1b21c7e370cf6e7502286676d5a41e62b8378e78bb2162039cb088e"
+  },
+  "frozen_evidence_file": "regenerated-evidence.json",
+  "frozen_evidence_sha256": "310abeb3df4691c15eac8f84b3e6044cd227707db6197a42c17f319d0f733594",
+  "same_evidence_for_A_and_B": true,
+  "source_d19f_run": "artifacts/runs/d19-f-generic-process-evidence-extraction/20260812T062224Z",
+  "validation_classification": "GENERIC_PROCESS_EVIDENCE_READY",
+  "validation_summary_sha256": "5f1565e68e2fd1585433a41bde01a97addab09106047b60ec1d91bd35aae9cac"
+}

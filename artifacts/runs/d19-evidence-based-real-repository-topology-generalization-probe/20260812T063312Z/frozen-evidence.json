@@ -1,0 +1,545 @@
+{
+  "repo-01": [
+    {
+      "kind": "executable_bootstrap",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java"
+      ],
+      "value": "com.example.multimodule.application.DemoApplication declares static main"
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "Maven artifact=gs-multi-module; spring_boot_plugin=false"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+        "application/src/main/resources/application.properties",
+        "pom.xml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-02": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": ".",
+        "service": "app"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "service": "app"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image": "postgres:11.5-alpine",
+        "service": "db"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "Dockerfile"
+      ],
+      "value": {
+        "command": "poetry run alembic upgrade head &&\npoetry run uvicorn --host=0.0.0.0 app.main:app",
+        "dockerfile": "Dockerfile",
+        "form": "shell",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "Dockerfile"
+      ],
+      "value": {
+        "command": "poetry run alembic upgrade head && poetry run uvicorn --host=0.0.0.0 app.main:app",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "target": "app.main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=app,db; images=postgres:11.5-alpine"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-03": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./recommender-service",
+        "service": "recommender"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./recommender-service",
+        "dockerfile": "recommender-service/Dockerfile",
+        "service": "recommender"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./fraud_detection_service",
+        "service": "fraud_detection"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./fraud_detection_service",
+        "dockerfile": "fraud_detection_service/Dockerfile",
+        "service": "fraud_detection"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./chatbot_service",
+        "service": "chatbot"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./chatbot_service",
+        "dockerfile": "chatbot_service/Dockerfile",
+        "service": "chatbot"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8003"
+        ],
+        "dockerfile": "chatbot_service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "chatbot_service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8003",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=recommender,fraud_detection,chatbot; images=none"
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8002"
+        ],
+        "dockerfile": "fraud_detection_service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "fraud_detection_service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8002",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "command": [
+          "uvicorn",
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8001"
+        ],
+        "dockerfile": "recommender-service/Dockerfile",
+        "form": "exec",
+        "instruction": "CMD"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "recommender-service/Dockerfile"
+      ],
+      "value": {
+        "command": "uvicorn main:app --host 0.0.0.0 --port 8001",
+        "launcher": "uvicorn",
+        "origin": "dockerfile_runtime_command",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "chatbot_service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8003)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "fraud_detection_service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8002)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "recommender-service/main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(app, host=\"0.0.0.0\", port=8001)"
+      }
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "transformers/transform.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "os.makedirs(\"models\", exist_ok=True)"
+      }
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "chatbot_service/Dockerfile",
+        "docker-compose.yml",
+        "fraud_detection_service/Dockerfile",
+        "recommender-service/Dockerfile"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-04": [
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "image": "redis:6.0",
+        "service": "redis"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": ".",
+        "service": "fastapi"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "Dockerfile"
+      ],
+      "value": {
+        "build_context": ".",
+        "dockerfile": "Dockerfile",
+        "service": "fastapi"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "build_context": "./celery_app/",
+        "service": "worker"
+      }
+    },
+    {
+      "kind": "compose_service_runtime_definition",
+      "sources": [
+        "docker-compose.yml",
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "build_context": "./celery_app/",
+        "dockerfile": "celery_app/Dockerfile",
+        "service": "worker"
+      }
+    },
+    {
+      "kind": "compose_service_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": {
+        "command": [
+          "--broker=redis://redis:6379/0"
+        ],
+        "image": "mher/flower:0.9.7",
+        "service": "flower"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "Just one-line command ```docker-compose up -d```to start up the redis, Fastapi server, flower and our worker."
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "celery -A celery_app worker --loglevel=info"
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --loglevel=info",
+        "launcher": "celery",
+        "origin": "documented_runtime_command",
+        "target": "celery_app",
+        "target_type": "python_module"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "celery -A celery_app worker --pool=solo --loglevel=info"
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --pool=solo --loglevel=info",
+        "launcher": "celery",
+        "origin": "documented_runtime_command",
+        "target": "celery_app",
+        "target_type": "python_module"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "4. Start Celery Flower to monitor. `celery -A main.celery_app flower"
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "4. Start Celery Flower to monitor. `celery -A main.celery_app flower",
+        "launcher": "celery",
+        "origin": "documented_runtime_command",
+        "target": "main.celery_app",
+        "target_type": "python_module"
+      }
+    },
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ],
+      "value": "5. Start the Fastapi web server. `poetry run python main.py"
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "README.md"
+      ],
+      "value": {
+        "command": "5. Start the Fastapi web server. `poetry run python main.py",
+        "launcher": "python",
+        "origin": "documented_runtime_command",
+        "target": "main.py",
+        "target_type": "python_script"
+      }
+    },
+    {
+      "kind": "dockerfile_runtime_command",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "command": "celery\n-A celery_app\nworker\n--loglevel INFO",
+        "dockerfile": "celery_app/Dockerfile",
+        "form": "shell",
+        "instruction": "ENTRYPOINT"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "celery_app/Dockerfile"
+      ],
+      "value": {
+        "command": "celery -A celery_app worker --loglevel INFO",
+        "launcher": "celery",
+        "origin": "dockerfile_runtime_command",
+        "target": "celery_app",
+        "target_type": "python_module"
+      }
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=redis,fastapi,worker,flower; images=redis:6.0,mher/flower:0.9.7"
+    },
+    {
+      "kind": "python_launch_guard",
+      "sources": [
+        "main.py"
+      ],
+      "value": {
+        "condition": "__name__ == \"__main__\"",
+        "launch": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)"
+      }
+    },
+    {
+      "kind": "executable_target",
+      "sources": [
+        "main.py"
+      ],
+      "value": {
+        "command": "uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, reload=True)",
+        "launcher": "uvicorn.run",
+        "origin": "python_launch_guard",
+        "target": "main:app",
+        "target_type": "asgi_application"
+      }
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "README.md",
+        "celery_app/Dockerfile",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ]
+}

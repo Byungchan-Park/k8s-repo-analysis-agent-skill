@@ -1,0 +1,80 @@
+{
+  "repo-01": [
+    {
+      "kind": "executable_bootstrap",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java"
+      ],
+      "value": "com.example.multimodule.application.DemoApplication declares static main"
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ],
+      "value": "Maven artifact=gs-multi-module; spring_boot_plugin=false"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+        "application/src/main/resources/application.properties",
+        "pom.xml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-02": [
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=app,db; images=postgres:11.5-alpine"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-03": [
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=recommender,fraud_detection,chatbot; images=none"
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ],
+  "repo-04": [
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ],
+      "value": "declared_services=redis,fastapi,worker,flower; images=\"redis:6.0\",\"mher/flower:0.9.7\""
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "README.md",
+        "docker-compose.yml",
+        "pyproject.toml"
+      ],
+      "value": "none observed in deterministic evidence"
+    }
+  ]
+}
