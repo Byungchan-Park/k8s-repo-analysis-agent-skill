@@ -1,8 +1,16 @@
 """Deterministic normalization boundary for free-form YAML responses."""
 
+import json
 import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 import yaml
+
+
+_TEMPORARY_ROOT = Path(__file__).resolve().parents[1] / "artifacts"
 
 
 _OUTER_YAML_FENCE = re.compile(
@@ -32,3 +40,70 @@ def normalize_freeform_yaml(text: str) -> tuple[str | None, str, str | None]:
     if not _yaml_document(payload):
         return None, "REJECTED", "fenced payload is not valid YAML"
     return payload, "SINGLE_OUTER_YAML_FENCE", None
+
+
+def structured_output_format() -> dict[str, object]:
+    """Return the transport schema supplied to OpenCode for structured output."""
+    fields = [
+        "application",
+        "process_candidates",
+        "workload_units",
+        "relationships",
+        "external_dependencies",
+        "model_status",
+    ]
+    return {
+        "type": "json_schema",
+        "retryCount": 0,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "deployment_model": {
+                    "type": "object",
+                    "required": fields,
+                    "additionalProperties": True,
+                }
+            },
+            "required": ["deployment_model"],
+            "additionalProperties": False,
+        },
+    }
+
+
+def render_structured_intermediate(value: dict[str, object]) -> str:
+    """Render a structured response locally, without requesting model YAML."""
+    return yaml.safe_dump(value, sort_keys=False, allow_unicode=True)
+
+
+def validate_canonical_yaml(payload: str) -> tuple[bool, str]:
+    """Validate a rendered candidate with the canonical repository validator."""
+    validator = Path(__file__).with_name("validate_deployment_model.py")
+    with tempfile.TemporaryDirectory(dir=_TEMPORARY_ROOT) as temporary_directory:
+        candidate = Path(temporary_directory) / "candidate.yaml"
+        candidate.write_text(payload, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(validator), str(candidate)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    return result.returncode == 0, result.stdout if result.returncode == 0 else result.stderr
+
+
+def score_final_payload(payload: str, fixture: str) -> dict[str, object]:
+    """Score one rendered payload with the established frozen-truth scorer."""
+    from scripts import score_ablation
+
+    with tempfile.TemporaryDirectory(dir=_TEMPORARY_ROOT) as temporary_directory:
+        run = Path(temporary_directory)
+        (run / "model-output.txt").write_text(payload, encoding="utf-8")
+        (run / "run.json").write_text(
+            json.dumps({
+                "fixture": fixture,
+                "condition": "structured-output-contract",
+                "status": "PASS",
+                "fixture_unchanged": True,
+            }),
+            encoding="utf-8",
+        )
+        return score_ablation.score(run)

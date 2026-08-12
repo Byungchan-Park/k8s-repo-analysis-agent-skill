@@ -46,6 +46,37 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
         self.assertEqual(rule, "REJECTED")
         self.assertIn("valid YAML", error)
 
+    def test_structured_request_requires_canonical_top_level_fields(self):
+        output_format = contract.structured_output_format()
+        self.assertEqual(output_format["type"], "json_schema")
+        self.assertEqual(output_format["retryCount"], 0)
+        required = output_format["schema"]["properties"]["deployment_model"]["required"]
+        self.assertEqual(required, ["application", "process_candidates", "workload_units", "relationships", "external_dependencies", "model_status"])
+
+    def test_structured_intermediate_is_rendered_as_plain_yaml(self):
+        payload = contract.render_structured_intermediate({"deployment_model": {"application": {"name": "api"}}})
+        self.assertTrue(payload.startswith("deployment_model:\n"))
+        self.assertNotIn("```", payload)
+
+    def test_validator_reports_the_existing_schema_error(self):
+        valid, error = contract.validate_canonical_yaml("deployment_model: {}\n")
+        self.assertFalse(valid)
+        self.assertIn("missing application", error)
+
+    def test_score_final_payload_reuses_fixture_aliases(self):
+        score = contract.score_final_payload(
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api\n"
+            "      workload_type: {value: Deployment}\n"
+            "    - id: queue-worker\n"
+            "      workload_type: {value: Deployment}\n"
+            "  external_dependencies: [redis]\n",
+            "api-worker",
+        )
+        self.assertTrue(score["eligible_for_accuracy_scoring"])
+        self.assertTrue(score["exact_workload_set_match"])
+
 
 if __name__ == "__main__":
     unittest.main()
