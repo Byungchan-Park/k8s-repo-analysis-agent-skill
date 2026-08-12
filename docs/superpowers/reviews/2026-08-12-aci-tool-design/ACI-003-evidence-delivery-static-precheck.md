@@ -6,15 +6,15 @@ Static precheck completed. Live scored trials were not started.
 
 ## Why live trials did not run
 
-The current runtime does not have an `opencode` binary available, so the host-execution preflight required by `EXPERIMENT-PROTOCOL.md` cannot be performed. Per the repository protocol, no scored repetition matrix should start before every condition passes condition-specific preflight.
+Initial PATH lookup missed the installed binary because OpenCode is installed at `/opt/data/.npm-global/bin/opencode`, outside the default PATH. After using that explicit executable and the existing Upstage credential, the ACI-001 OpenCode harness preflight passed for both `structured_intermediate` and `freeform_normalized` conditions.
 
-This is recorded as an execution-environment blocker, not as a model-performance result.
+The ACI-003 live scored repetition matrix is still not recorded in this report because this ticket has not yet implemented the separate read-only evidence tool condition required for the full three-way comparison.
 
 ## Conditions
 
 | Condition | Status | Evidence |
 | --- | --- | --- |
-| Automatic evidence bundle | Static precheck PASS | ACI-002 handoff example generated from `fixtures/api-worker` with service-scoped runtime/evidence attribution. |
+| Automatic evidence bundle | Static precheck PASS | ACI-002 handoff example generated from `fixtures/api-worker` with service-scoped runtime/evidence attribution. OpenCode ACI-001 harness preflight also PASS with `/opt/data/.npm-global/bin/opencode`. |
 | Read-only evidence tool | NOT RUN | ACI-004 does not authorize production MCP/tool implementation in this ticket. |
 | Filesystem baseline | NOT RUN | Requires OpenCode/Solar host-execution preflight. |
 
@@ -33,7 +33,7 @@ Do not add MCP/read-only tool solely to reduce initial prompt size. Keep automat
 
 ## Required follow-up for live evaluation
 
-1. Install/verify `opencode` in host execution.
+1. Use the explicit OpenCode executable path `/opt/data/.npm-global/bin/opencode` unless PATH is updated.
 2. Run condition-specific preflight for all three ACI-003 conditions.
 3. Run scored Solar Pro 2 repetitions with the user-approved cap: max 2 per condition.
 4. Compare outcome quality, raw validity, evidence-grounded claims, invalid tool calls, repeated reads, context size, and latency.

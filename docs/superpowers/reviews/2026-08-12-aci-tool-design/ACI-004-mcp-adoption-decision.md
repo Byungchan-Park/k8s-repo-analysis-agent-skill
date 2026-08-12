@@ -6,7 +6,7 @@ Do not implement a new MCP/read-only evidence tool in this ticket. Keep automati
 
 ## Basis
 
-ACI-003 could not complete live scored trials in this runtime because `opencode` is unavailable, so the required host-execution preflight cannot run. The static precheck still shows that the automatic evidence bundle can carry ACI-002's deterministic, workload-scoped evidence without adding a new tool surface.
+ACI-003 has a passing ACI-001 OpenCode harness preflight when invoked with the explicit executable `/opt/data/.npm-global/bin/opencode`; however, it has not completed the full three-condition scored delivery evaluation yet. The static precheck still shows that the automatic evidence bundle can carry ACI-002's deterministic, workload-scoped evidence without adding a new tool surface.
 
 ## Selected option
 
@@ -27,7 +27,7 @@ Rejected as the default. Filesystem-only exploration increases the chance of mis
 - ACI-002 added deterministic tests for root-context sibling process attribution and image-only first-party ambiguity.
 - ACI-002 implementation keeps Compose service command, inbound network, environment, state, health, and relationship evidence scoped to the workload where deterministic ownership exists.
 - ACI-003 static precheck generated an automatic evidence bundle example.
-- Live ACI-003 scored trials are blocked by missing `opencode` binary in the current runtime.
+- ACI-001 OpenCode harness preflight passed for both structured and freeform conditions with `/opt/data/.npm-global/bin/opencode`.
 
 ## Operational trade-off
 
@@ -37,7 +37,7 @@ Automatic evidence bundles may increase initial context, but they avoid prematur
 
 Before any MCP implementation:
 
-1. Install/verify OpenCode in a host-execution environment.
+1. Use the explicit OpenCode executable path `/opt/data/.npm-global/bin/opencode` unless PATH is updated.
 2. Run ACI-003 preflight for automatic bundle, read-only evidence tool, and filesystem baseline.
 3. Run max 2 scored Solar Pro 2 repetitions per condition.
 4. Show that read-only evidence tool equals or beats automatic bundle on workload/controller quality and improves operational characteristics.
