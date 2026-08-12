@@ -1,7 +1,7 @@
 # ACI-004 — Gate MCP adoption on evidence-delivery results
 
 **Priority:** P2  
-**State:** Blocked  
+**State:** Decided — keep automatic evidence bundle pending live ACI-003  
 **Type:** Architecture decision  
 **Dependency:** ACI-003
 

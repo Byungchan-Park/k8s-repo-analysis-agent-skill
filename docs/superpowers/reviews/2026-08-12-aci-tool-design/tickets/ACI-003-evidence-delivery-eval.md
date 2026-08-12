@@ -1,7 +1,7 @@
 # ACI-003 — Evaluate deterministic evidence delivery before choosing MCP
 
 **Priority:** P1  
-**State:** Proposed  
+**State:** Static precheck complete; live evaluation blocked by missing OpenCode  
 **Type:** Vertical slice / architecture experiment  
 **Dependencies:** ACI-001 and ACI-002 designs must define the tested output and
 evidence contracts; their implementations are not required unless needed by a
