@@ -1,0 +1,37 @@
+{
+  "format": {
+    "retryCount": 0,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment_model": {
+          "additionalProperties": true,
+          "required": [
+            "application",
+            "process_candidates",
+            "workload_units",
+            "relationships",
+            "external_dependencies",
+            "model_status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deployment_model"
+      ],
+      "type": "object"
+    },
+    "type": "json_schema"
+  },
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "parts": [
+    {
+      "text": "Analyze this repository for Kubernetes deployment, identify independently deployable workload units, and populate the supplied structured output object as the Deployment Model. Preserve exactly the same semantic fields and relationships represented by the canonical template below. Do not render YAML, Markdown, or explanatory text; the runtime will render the structured object as canonical YAML after the response. Use the template only to determine the required fields and their meaning:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "type": "text"
+    }
+  ]
+}

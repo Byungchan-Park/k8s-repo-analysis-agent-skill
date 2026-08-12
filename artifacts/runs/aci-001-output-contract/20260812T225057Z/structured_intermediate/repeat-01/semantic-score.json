@@ -1,0 +1,6 @@
+{
+  "eligible_for_accuracy_scoring": false,
+  "reason": "no final payload",
+  "semantic_contract_pass": false,
+  "status": "MODEL_FAILURE"
+}
