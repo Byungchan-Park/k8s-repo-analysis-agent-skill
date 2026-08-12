@@ -1,0 +1,31 @@
+{
+  "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+  "provided_facts": [
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ]
+    },
+    {
+      "kind": "executable_bootstrap",
+      "sources": [
+        "src/main/java/com/example/OrdersApplication.java"
+      ]
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "README.md",
+        "pom.xml",
+        "src/main/java/com/example/OrdersApplication.java"
+      ]
+    }
+  ],
+  "response_cited_source_paths": [],
+  "terminal_observed_source_paths": [
+    "README.md",
+    "pom.xml",
+    "src/main/java/com/example/OrdersApplication.java"
+  ]
+}

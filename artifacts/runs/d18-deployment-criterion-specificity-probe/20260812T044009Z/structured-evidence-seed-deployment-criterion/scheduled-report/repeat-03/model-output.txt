@@ -1,0 +1,7 @@
+workloads:
+  - id: report worker
+    controller: Job
+
+non_workloads: []
+
+external_dependencies: []

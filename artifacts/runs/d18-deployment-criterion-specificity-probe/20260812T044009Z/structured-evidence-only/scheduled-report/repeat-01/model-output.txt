@@ -1,0 +1,5 @@
+workloads:
+  - id: report worker
+    controller: CronJob
+non_workloads: []
+external_dependencies: []

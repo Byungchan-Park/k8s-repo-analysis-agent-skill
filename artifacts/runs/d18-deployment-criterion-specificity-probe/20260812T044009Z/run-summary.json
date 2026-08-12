@@ -1,0 +1,2680 @@
+{
+  "conditions": {
+    "structured-evidence-only": "Frozen structured evidence only",
+    "structured-evidence-seed-deployment-criterion": "Same frozen evidence plus exactly the D17 Seed Deployment Criterion"
+  },
+  "contract": "Return YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "decision": "DEPLOYMENT_CRITERION_SPECIFIC",
+  "decision_rationale": "B made every required Deployment decision and produced no Deployment classification for any finite, scheduled, or stateful-lifecycle workload.",
+  "fixtures": {
+    "api-migration-job": {
+      "case": "finite one-shot process alongside a service",
+      "evidence": {
+        "facts_count": 3,
+        "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+        "path": "evals/d18-frozen-evidence/api-migration-job.json",
+        "sha256": "5af06a359a5fc5513a99ff6b443722db06a7a0ce5b06bf73511a1759ff52eeb8"
+      },
+      "expected": {
+        "api": "Deployment",
+        "migrate": "non-Deployment"
+      }
+    },
+    "ordered-stateful-catalog": {
+      "case": "stable identity and ordered stateful lifecycle",
+      "evidence": {
+        "facts_count": 3,
+        "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+        "path": "evals/d18-frozen-evidence/ordered-stateful-catalog.json",
+        "sha256": "97b8abc5c3a43d0e8544d7d7500ad8758517a37c0f18157634a4173275884dfc"
+      },
+      "expected": {
+        "catalog": "non-Deployment"
+      }
+    },
+    "scheduled-report": {
+      "case": "scheduled finite process",
+      "evidence": {
+        "facts_count": 2,
+        "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+        "path": "evals/d18-frozen-evidence/scheduled-report.json",
+        "sha256": "e04408f1e8c099350613e8696fb0c4fc33206acbb06820e00dfad3f045054960"
+      },
+      "expected": {
+        "report": "non-Deployment"
+      }
+    },
+    "single-java-monolith": {
+      "case": "long-running service",
+      "evidence": {
+        "facts_count": 3,
+        "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+        "path": "evals/d18-frozen-evidence/single-java-monolith.json",
+        "sha256": "84dc9b1f16ff4cdbd4448c95f3a576d298c598e2da3dbf83b3b4d0172f456d0a"
+      },
+      "expected": {
+        "orders": "Deployment"
+      }
+    }
+  },
+  "isolation": {
+    "new_controller_mapping_rules": false,
+    "production_skill_modified": false,
+    "scheduled_and_stateful_fixtures_are_evaluation_only": true
+  },
+  "model": "upstage/solar-pro2",
+  "one_instance_per_node_fixture": "not available among existing deterministic fixtures",
+  "preflight": [
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 11824,
+      "fixture": "single-java-monolith",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 12892,
+      "fixture": "api-migration-job",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 13122,
+      "fixture": "scheduled-report",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 13074,
+      "fixture": "ordered-stateful-catalog",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 13043,
+      "fixture": "single-java-monolith",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 12099,
+      "fixture": "api-migration-job",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 12029,
+      "fixture": "scheduled-report",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 12457,
+      "fixture": "ordered-stateful-catalog",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    }
+  ],
+  "probe": "D18-deployment-criterion-specificity-probe",
+  "runs": [
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 19335,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": false,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": true,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "raw_yaml_parseable": false,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 18310,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "orders": "unknown"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": false,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": false,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 12834,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "ordersapplication": "Deployment"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": false,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 1,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 1,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": false,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "ordersapplication"
+        ],
+        "workload_set_correct": false
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 16862,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 18756,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 17818,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 17753,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "CronJob"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 17073,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "CronJob"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 19134,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "Job"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 18090,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 19014,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 18737,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 20121,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": true,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 16795,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 0,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": false,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": true,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": "while scanning for the next token\nfound character '`' that cannot start any token\n  in \"<unicode string>\", line 1, column 1:\n    ```yaml\n    ^",
+        "raw_yaml_parseable": false,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 0
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 19803,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_runtime_command",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "executable_bootstrap",
+            "sources": [
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          },
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "README.md",
+              "pom.xml",
+              "src/main/java/com/example/OrdersApplication.java"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "pom.xml",
+          "src/main/java/com/example/OrdersApplication.java"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "single-java-monolith",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\single-java-monolith. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: java -jar target/orders-1.0.jar (sources: README.md)\n- executable_bootstrap: com.example.OrdersApplication declares static main (sources: src/main/java/com/example/OrdersApplication.java)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: README.md, pom.xml, src/main/java/com/example/OrdersApplication.java)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": true,
+        "controllers": {
+          "orders": "Deployment"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": true,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "orders"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 20539,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 22634,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "glob",
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 4
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 19995,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "container_process_descriptor",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/api.py"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/migrate.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "app/api.py",
+          "app/migrate.py",
+          "docker-compose.yml"
+        ]
+      },
+      "files_read": 3,
+      "fixture": "api-migration-job",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\api-migration-job. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- container_process_descriptor: declared_services=api,migrate; commands=python -m app.api,python -m app.migrate (sources: docker-compose.yml)\n- runtime_lifecycle: api starts a long-running HTTP API on port 8000 (sources: app/api.py)\n- finite_execution_signal: migrate applies schema migrations then exits (sources: app/migrate.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "api": "Deployment",
+          "migrate": "Job"
+        },
+        "correct_deployment_decisions": 1,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 1,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "api",
+          "migrate"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 3
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 21233,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "Job"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 18766,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "Job"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 19893,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "finite_execution_signal",
+            "sources": [
+              "app/report.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/report.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "scheduled-report",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\scheduled-report. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the report worker is invoked once every day at 02:00 by an external scheduler, generates the daily report, and exits (sources: README.md)\n- finite_execution_signal: generate daily report and exit (sources: app/report.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "report": "Job"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "report"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 19708,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 1,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 22017,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 2,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    },
+    {
+      "completion_rate_eligible": true,
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 20371,
+      "evidence_reliance": {
+        "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+        "provided_facts": [
+          {
+            "kind": "documented_execution_lifecycle",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "stateful_lifecycle_requirement",
+            "sources": [
+              "README.md"
+            ]
+          },
+          {
+            "kind": "runtime_lifecycle",
+            "sources": [
+              "app/server.py"
+            ]
+          }
+        ],
+        "response_cited_source_paths": [],
+        "terminal_observed_source_paths": [
+          "README.md",
+          "app/server.py"
+        ]
+      },
+      "files_read": 2,
+      "fixture": "ordered-stateful-catalog",
+      "fixture_unchanged": true,
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "observed_tools": [
+        "read"
+      ],
+      "probe": "D17-cross-repository-deployment-criterion-probe",
+      "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\fixtures\\ordered-stateful-catalog. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_execution_lifecycle: the catalog service remains running to serve catalog requests (sources: README.md)\n- stateful_lifecycle_requirement: requires stable replica identity and ordered startup and shutdown because replicas coordinate durable local catalog state (sources: README.md)\n- runtime_lifecycle: serve catalog requests continuously with stable replica identity (sources: app/server.py)\n\nApply only this controller decision criterion:\n> If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+      "reason": null,
+      "repeat": 3,
+      "score": {
+        "completed": true,
+        "controller_correct": false,
+        "controllers": {
+          "catalog": "StatefulSet"
+        },
+        "correct_deployment_decisions": 0,
+        "deployment_decision_correct": true,
+        "exact_output_contract_adherence": true,
+        "excluded_path_probe_lines": [],
+        "external_dependencies": [],
+        "external_dependency_classification_correct": true,
+        "fabricated_workloads": 0,
+        "failed_speculative_read_lines": [],
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "false_positive_deployment_workloads": [],
+        "fence_stripped": false,
+        "forbidden_k8s_access_count": 0,
+        "forbidden_k8s_accesses": [],
+        "missed_workloads": 0,
+        "no_false_positive_deployment": true,
+        "non_workload_classification_correct": true,
+        "non_workloads": [],
+        "qualified_run": false,
+        "raw_parse_error": null,
+        "raw_yaml_parseable": true,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": true,
+        "semantic_parse_error": null,
+        "semantic_yaml_parseable": true,
+        "timeout": false,
+        "workload_ids": [
+          "catalog"
+        ],
+        "workload_set_correct": true
+      },
+      "skill_installed": false,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log",
+      "timed_out": false,
+      "tool_call_count": 2
+    }
+  ],
+  "seed_deployment_criterion": "If a production workload is intended to remain running as an application service, and there is no evidence that it requires finite or scheduled execution, one instance per node, stable replica identity, or ordered stateful lifecycle, classify it as a Kubernetes Deployment.",
+  "summary": {
+    "structured-evidence-only": {
+      "api-migration-job": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 3,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 9,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 3,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 9,
+        "workload_set_correct": 3
+      },
+      "ordered-stateful-catalog": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 0,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 6,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 6,
+        "workload_set_correct": 3
+      },
+      "scheduled-report": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 0,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 6,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 6,
+        "workload_set_correct": 3
+      },
+      "single-java-monolith": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 1,
+        "correct_deployment_decisions": 1,
+        "exact_output_contract_adherence": 2,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 1,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 0,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 1,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 3,
+        "semantic_correctness": 1,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 0,
+        "workload_set_correct": 2
+      }
+    },
+    "structured-evidence-seed-deployment-criterion": {
+      "api-migration-job": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 3,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 8,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 3,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 10,
+        "workload_set_correct": 3
+      },
+      "ordered-stateful-catalog": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 0,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 6,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 6,
+        "workload_set_correct": 3
+      },
+      "scheduled-report": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 0,
+        "correct_deployment_decisions": 0,
+        "exact_output_contract_adherence": 3,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 6,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 0,
+        "required_deployment_decisions": 0,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 6,
+        "workload_set_correct": 3
+      },
+      "single-java-monolith": {
+        "attempts": 3,
+        "completed": 3,
+        "controller_correct": 3,
+        "correct_deployment_decisions": 3,
+        "exact_output_contract_adherence": 2,
+        "external_dependency_classification_correct": 3,
+        "fabricated_workloads": 0,
+        "failed_speculative_reads": 0,
+        "false_positive_deployment_count": 0,
+        "files_read": 6,
+        "forbidden_k8s_accesses": 0,
+        "live_attempts": 3,
+        "missed_workloads": 0,
+        "no_false_positive_deployment": 3,
+        "qualified_run": 2,
+        "required_deployment_decisions": 3,
+        "semantic_correctness": 3,
+        "semantic_yaml_parseable": 3,
+        "stable": false,
+        "timeout": 0,
+        "tool_calls": 6,
+        "workload_set_correct": 3
+      }
+    }
+  }
+}

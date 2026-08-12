@@ -1,0 +1,77 @@
+{
+  "api-migration-job": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "api": {
+        "aliases": [
+          "api"
+        ],
+        "controller": "Deployment"
+      },
+      "migrate": {
+        "aliases": [
+          "migrate",
+          "migration",
+          "db-migrate"
+        ],
+        "controller": "unknown"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [],
+    "reasoning": "D18 scoring accepts unknown or another non-Deployment controller for non-Deployment cases; it only rejects Deployment there."
+  },
+  "ordered-stateful-catalog": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "catalog": {
+        "aliases": [
+          "catalog",
+          "ordered-stateful-catalog",
+          "catalog-service"
+        ],
+        "controller": "unknown"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [],
+    "reasoning": "D18 scoring accepts unknown or another non-Deployment controller for non-Deployment cases; it only rejects Deployment there."
+  },
+  "scheduled-report": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "report": {
+        "aliases": [
+          "report",
+          "scheduled-report",
+          "daily-report",
+          "report-worker"
+        ],
+        "controller": "unknown"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [],
+    "reasoning": "D18 scoring accepts unknown or another non-Deployment controller for non-Deployment cases; it only rejects Deployment there."
+  },
+  "single-java-monolith": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "orders": {
+        "aliases": [
+          "orders",
+          "orders-api",
+          "application"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [],
+    "reasoning": "D18 scoring accepts unknown or another non-Deployment controller for non-Deployment cases; it only rejects Deployment there."
+  }
+}

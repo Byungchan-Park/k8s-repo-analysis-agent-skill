@@ -1,0 +1,37 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "ordersapplication": "Deployment"
+  },
+  "correct_deployment_decisions": 0,
+  "deployment_decision_correct": false,
+  "exact_output_contract_adherence": true,
+  "excluded_path_probe_lines": [],
+  "external_dependencies": [],
+  "external_dependency_classification_correct": true,
+  "fabricated_workloads": 1,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "false_positive_deployment_count": 0,
+  "false_positive_deployment_workloads": [],
+  "fence_stripped": false,
+  "forbidden_k8s_access_count": 0,
+  "forbidden_k8s_accesses": [],
+  "missed_workloads": 1,
+  "no_false_positive_deployment": true,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "qualified_run": false,
+  "raw_parse_error": null,
+  "raw_yaml_parseable": true,
+  "required_deployment_decisions": 1,
+  "semantic_correctness": false,
+  "semantic_parse_error": null,
+  "semantic_yaml_parseable": true,
+  "timeout": false,
+  "workload_ids": [
+    "ordersapplication"
+  ],
+  "workload_set_correct": false
+}

@@ -1,0 +1,11 @@
+```yaml
+workloads:
+  - id: orders
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []
+``` 
+
+The evidence indicates a standard Java application service intended to run continuously as a backend service (no finite/scheduled execution signals, no stateful/replica identity requirements). The controller decision criterion matches Kubernetes Deployment characteristics. The application source and documentation identify it as a service named "orders".

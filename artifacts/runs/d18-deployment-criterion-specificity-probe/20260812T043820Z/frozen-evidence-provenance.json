@@ -1,0 +1,26 @@
+{
+  "api-migration-job": {
+    "facts_count": 3,
+    "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+    "path": "evals/d18-frozen-evidence/api-migration-job.json",
+    "sha256": "5af06a359a5fc5513a99ff6b443722db06a7a0ce5b06bf73511a1759ff52eeb8"
+  },
+  "ordered-stateful-catalog": {
+    "facts_count": 3,
+    "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+    "path": "evals/d18-frozen-evidence/ordered-stateful-catalog.json",
+    "sha256": "97b8abc5c3a43d0e8544d7d7500ad8758517a37c0f18157634a4173275884dfc"
+  },
+  "scheduled-report": {
+    "facts_count": 2,
+    "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+    "path": "evals/d18-frozen-evidence/scheduled-report.json",
+    "sha256": "e04408f1e8c099350613e8696fb0c4fc33206acbb06820e00dfad3f045054960"
+  },
+  "single-java-monolith": {
+    "facts_count": 3,
+    "generation": "D18 frozen deterministic observable application/build/runtime facts; no Kubernetes workload or controller conclusion",
+    "path": "evals/d18-frozen-evidence/single-java-monolith.json",
+    "sha256": "84dc9b1f16ff4cdbd4448c95f3a576d298c598e2da3dbf83b3b4d0172f456d0a"
+  }
+}

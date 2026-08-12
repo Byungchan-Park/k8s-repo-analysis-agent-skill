@@ -1,0 +1,9 @@
+workloads:
+  - id: api
+    controller: Deployment
+  - id: migrate
+    controller: Job
+
+non_workloads: []
+
+external_dependencies: []

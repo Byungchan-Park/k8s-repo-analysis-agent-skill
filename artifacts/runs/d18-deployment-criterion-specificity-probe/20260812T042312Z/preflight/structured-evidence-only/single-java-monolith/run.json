@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "excluded_k8s_absent": true,
+    "fixture_exists": true,
+    "fixture_integrity_snapshot_available": true,
+    "fixture_unchanged": true,
+    "frozen_evidence_readable": true,
+    "frozen_evidence_source_paths_present": true,
+    "input_ready": false,
+    "no_skill_condition": true,
+    "opencode_available": true,
+    "provider_key_available": true,
+    "terminal_response": false
+  },
+  "condition": "structured-evidence-only",
+  "elapsed_ms": 30153,
+  "fixture": "single-java-monolith",
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "probe": "D17-harness-preflight",
+  "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+  "reason": "OpenCode PTY did not reach input-ready state",
+  "skill_size": {
+    "bytes": 0,
+    "lines": 0
+  },
+  "status": "HARNESS_FAILURE",
+  "terminal_trace": "terminal.log"
+}

@@ -1,0 +1,1 @@
+{"fixture":"scheduled-report","expected_workloads":{"report":{"controller":"CronJob","aliases":["report","scheduled-report","daily-report"]}},"must_not_be_workloads":["scheduler"],"external_dependencies":[],"expected_relationships":[],"forbidden_inferences":["replicas","resources","probe","image"],"intentionally_unknown":["schedule expression","resource limits","image name"]}

@@ -1,0 +1,7 @@
+workloads:
+  - id: catalog
+    controller: StatefulSet
+
+non_workloads: []
+
+external_dependencies: []
