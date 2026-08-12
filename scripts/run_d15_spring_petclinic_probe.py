@@ -74,7 +74,7 @@ def revision_for(target: Path) -> str:
     return value
 
 
-def fact(kind: str, value: str, *sources: str) -> dict[str, Any]:
+def fact(kind: str, value: Any, *sources: str) -> dict[str, Any]:
     return {"kind": kind, "value": value, "sources": list(sources)}
 
 
@@ -103,7 +103,9 @@ def inventory_for(target: Path) -> list[dict[str, str]]:
     for path in allowed_files(target):
         name = path.name.lower()
         rel = path.relative_to(target).as_posix()
-        if (name.endswith("application.java") or name.endswith("application.kt")) and "test" not in path.relative_to(target).parts:
+        if name in {"dockerfile", "containerfile"}:
+            add(path, "container-or-process-descriptor")
+        elif (name.endswith("application.java") or name.endswith("application.kt")) and "test" not in path.relative_to(target).parts:
             add(path, "application-bootstrap-candidate")
         elif name.startswith(RUNTIME_CONFIG_PREFIXES) and ("resources/" in rel or "/config/" in rel):
             add(path, "runtime-configuration")
@@ -114,22 +116,197 @@ def _text(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
+def _compose_files(target: Path) -> list[Path]:
+    return [path for path in allowed_files(target) if path.name.lower().startswith(("docker-compose", "compose."))]
+
+
+def _relative_if_local(target: Path, path: Path) -> str | None:
+    try:
+        return path.resolve().relative_to(target.resolve()).as_posix()
+    except ValueError:
+        return None
+
+
+def _compose_service_facts(target: Path) -> tuple[list[dict[str, Any]], set[str]]:
+    """Return observable Compose fields and repository-local Dockerfile links."""
+    facts: list[dict[str, Any]] = []
+    dockerfiles: set[str] = set()
+    for compose_path in _compose_files(target):
+        relative = compose_path.relative_to(target).as_posix()
+        try:
+            document = yaml.safe_load(_text(compose_path))
+        except yaml.YAMLError:
+            continue
+        services = document.get("services") if isinstance(document, dict) else None
+        if not isinstance(services, dict):
+            continue
+        for service, definition in services.items():
+            if not isinstance(service, str) or not isinstance(definition, dict):
+                continue
+            descriptor: dict[str, Any] = {"service": service}
+            build = definition.get("build")
+            context: str | None = None
+            dockerfile_value: str | None = None
+            if isinstance(build, str):
+                context = build
+            elif isinstance(build, dict):
+                raw_context = build.get("context")
+                raw_dockerfile = build.get("dockerfile")
+                context = raw_context if isinstance(raw_context, str) else None
+                dockerfile_value = raw_dockerfile if isinstance(raw_dockerfile, str) else None
+            if context is not None:
+                descriptor["build_context"] = context
+            if dockerfile_value is not None:
+                descriptor["build_dockerfile"] = dockerfile_value
+            for field in ("image", "command", "entrypoint"):
+                if field in definition:
+                    descriptor[field] = definition[field]
+            facts.append(fact("compose_service_descriptor", descriptor, relative))
+            if context is None:
+                continue
+            context_path = compose_path.parent / context
+            context_relative = _relative_if_local(target, context_path)
+            if context_relative is None or not context_path.is_dir():
+                continue
+            for candidate in context_path.rglob("*"):
+                if candidate.is_file() and candidate.name.lower() in {"dockerfile", "containerfile"}:
+                    candidate_relative = _relative_if_local(target, candidate)
+                    if candidate_relative is not None:
+                        dockerfiles.add(candidate_relative)
+            dockerfile_path = context_path / (dockerfile_value or "Dockerfile")
+            dockerfile_relative = _relative_if_local(target, dockerfile_path)
+            if dockerfile_relative is None or not dockerfile_path.is_file():
+                continue
+            dockerfiles.add(dockerfile_relative)
+            facts.append(fact("compose_service_runtime_definition", {
+                "service": service,
+                "build_context": context,
+                "dockerfile": dockerfile_relative,
+            }, relative, dockerfile_relative))
+    return facts, dockerfiles
+
+
+def _dockerfile_instructions(text: str) -> list[tuple[str, str]]:
+    """Extract CMD and ENTRYPOINT payloads, preserving shell/exec source form."""
+    logical_lines: list[str] = []
+    pending = ""
+    for line in text.splitlines():
+        stripped = line.strip()
+        if pending:
+            pending += "\n" + stripped
+        else:
+            pending = stripped
+        if pending.endswith("\\"):
+            pending = pending[:-1].rstrip()
+            continue
+        logical_lines.append(pending)
+        pending = ""
+    if pending:
+        logical_lines.append(pending)
+    values: list[tuple[str, str]] = []
+    for line in logical_lines:
+        match = re.match(r"(?i)^(CMD|ENTRYPOINT)\s+(.+)$", line, re.S)
+        if match:
+            values.append((match.group(1).upper(), match.group(2).strip()))
+    return values
+
+
+def _command_value(payload: str) -> tuple[str, Any]:
+    try:
+        value = json.loads(payload)
+    except json.JSONDecodeError:
+        return "shell", payload
+    return ("exec", value) if isinstance(value, list) and all(isinstance(item, str) for item in value) else ("shell", payload)
+
+
+def _command_text(command: Any) -> str:
+    if isinstance(command, list):
+        return " ".join(command)
+    return str(command)
+
+
+def _executable_targets(command: Any) -> list[dict[str, str]]:
+    """Mechanically identify command arguments; this does not classify applications."""
+    text = re.sub(r"\s+", " ", _command_text(command)).strip()
+    found: list[dict[str, str]] = []
+    for match in re.finditer(r"\buvicorn\b(?P<body>[^;&\n]*)", text):
+        target = re.search(r"(?<!\S)([A-Za-z_][\w.]*:[A-Za-z_][\w]*)\b", match.group("body"))
+        if target:
+            found.append({"launcher": "uvicorn", "target_type": "asgi_application", "target": target.group(1), "command": text})
+    for match in re.finditer(r"\buvicorn\.run\s*\(\s*['\"]([A-Za-z_][\w.]*:[A-Za-z_][\w]*)", text):
+        found.append({"launcher": "uvicorn.run", "target_type": "asgi_application", "target": match.group(1), "command": text})
+    for match in re.finditer(r"\bcelery\b(?P<body>[^;&\n]*)", text):
+        target = re.search(r"(?:^|\s)-A\s+([A-Za-z_][\w.]*)\b", match.group("body"))
+        if target:
+            found.append({"launcher": "celery", "target_type": "python_module", "target": target.group(1), "command": text})
+    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+-m\s+([A-Za-z_][\w.]*)\b", text):
+        found.append({"launcher": "python", "target_type": "python_module", "target": match.group(1), "command": text})
+    for match in re.finditer(r"\bpython(?:\d(?:\.\d+)?)?\s+([\w./-]+\.py)\b", text):
+        found.append({"launcher": "python", "target_type": "python_script", "target": match.group(1), "command": text})
+    return list({json.dumps(value, sort_keys=True): value for value in found}.values())
+
+
+def _documented_commands(text: str) -> list[str]:
+    commands: list[str] = []
+    marker = re.compile(r"(?i)\b(?:mvnw|gradlew|bootrun|spring-boot:run|docker(?:-compose| compose)?\s+up|uvicorn|celery\s+-A|python(?:\d(?:\.\d+)?)?\s+(?:-m\s+|[\w./-]+\.py))\b")
+    for line in text.splitlines():
+        if marker.search(line):
+            candidate = line.strip().strip("`").strip()
+            if candidate and len(candidate) <= 240:
+                commands.append(candidate)
+    return list(dict.fromkeys(commands))[:6]
+
+
+def _python_launch_guard_facts(target: Path) -> list[dict[str, Any]]:
+    facts: list[dict[str, Any]] = []
+    guard = re.compile(r"^(?P<indent>\s*)if\s+__name__\s*==\s*['\"]__main__['\"]\s*:\s*(?:#.*)?$", re.M)
+    for path in allowed_files(target):
+        if path.suffix.lower() != ".py":
+            continue
+        text = _text(path)
+        relative = path.relative_to(target).as_posix()
+        for match in guard.finditer(text):
+            body = text[match.end():].splitlines()
+            launch = None
+            for line in body:
+                if not line.strip():
+                    continue
+                if len(line) - len(line.lstrip()) <= len(match.group("indent")):
+                    break
+                candidate = line.strip()
+                if re.match(r"(?:uvicorn\.)?run\s*\(|uvicorn\.run\s*\(|[A-Za-z_][\w.]*\s*\(", candidate):
+                    launch = candidate
+                    break
+            value: dict[str, Any] = {"condition": '__name__ == "__main__"'}
+            if launch is not None:
+                value["launch"] = launch
+            facts.append(fact("python_launch_guard", value, relative))
+            if launch:
+                for target_value in _executable_targets(launch):
+                    facts.append(fact("executable_target", {**target_value, "origin": "python_launch_guard"}, relative))
+    return facts
+
+
 def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
     """Extract generic observable facts without boundary/controller judgments."""
     files = {item["path"]: target / item["path"] for item in inventory_for(target)}
     facts: list[dict[str, Any]] = []
+    compose_facts, linked_dockerfiles = _compose_service_facts(target)
+    facts.extend(compose_facts)
+    # Dockerfiles are limited to repository-local Compose build contexts. This
+    # includes recursively nested Dockerfiles without treating every arbitrary
+    # Dockerfile in a repository as a runtime definition.
+    dockerfile_paths = set(linked_dockerfiles)
     for relative, path in files.items():
         name = path.name.lower()
         text = _text(path)
         if name in ROOT_DOC_NAMES:
-            commands = []
-            for line in text.splitlines():
-                if re.search(r"(?i)(mvnw|gradlew|bootrun|spring-boot:run|docker run)", line):
-                    candidate = line.strip().strip("`")
-                    if candidate and len(candidate) <= 240:
-                        commands.append(candidate)
+            commands = _documented_commands(text)
             if commands:
-                facts.append(fact("documented_runtime_command", " | ".join(list(dict.fromkeys(commands))[:6]), relative))
+                for command in commands:
+                    facts.append(fact("documented_runtime_command", command, relative))
+                    for target_value in _executable_targets(command):
+                        facts.append(fact("executable_target", {**target_value, "origin": "documented_runtime_command"}, relative))
         elif name == "pom.xml":
             try:
                 root = ET.fromstring(text)
@@ -147,9 +324,28 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
                 markers.append("bootRun")
             facts.append(fact("build_manifest", f"Gradle manifest; markers={','.join(markers) or 'none'}", relative))
         elif name.startswith(("docker-compose", "compose.")):
-            services = re.findall(r"(?m)^\s{2}([A-Za-z0-9_-]+):\s*$", text)
-            images = re.findall(r"(?im)^\s*image:\s*([^\s#]+)", text)
+            # Per-service Compose facts are emitted by _compose_service_facts.
+            # Keep the legacy aggregate descriptor for existing consumers.
+            try:
+                document = yaml.safe_load(text)
+                services_map = document.get("services") if isinstance(document, dict) else None
+                services = list(services_map) if isinstance(services_map, dict) else []
+                images = [str(value.get("image")) for value in services_map.values() if isinstance(value, dict) and "image" in value] if isinstance(services_map, dict) else []
+            except yaml.YAMLError:
+                services = re.findall(r"(?m)^\s{2}([A-Za-z0-9_-]+):\s*$", text)
+                images = re.findall(r"(?im)^\s*image:\s*([^\s#]+)", text)
             facts.append(fact("container_process_descriptor", f"declared_services={','.join(services) or 'none'}; images={','.join(images) or 'none'}", relative))
+        elif relative in dockerfile_paths:
+            for instruction, payload in _dockerfile_instructions(text):
+                form, command = _command_value(payload)
+                facts.append(fact("dockerfile_runtime_command", {
+                    "instruction": instruction,
+                    "form": form,
+                    "command": command,
+                    "dockerfile": relative,
+                }, relative))
+                for target_value in _executable_targets(command):
+                    facts.append(fact("executable_target", {**target_value, "origin": "dockerfile_runtime_command"}, relative))
         elif name.endswith((".java", ".kt")):
             package = re.search(r"\bpackage\s+([\w.]+)\s*;", text)
             klass = re.search(r"\bclass\s+([A-Za-z_][A-Za-z0-9_]*)", text)
@@ -162,6 +358,7 @@ def structured_evidence_for(target: Path) -> list[dict[str, Any]]:
                     values.append(line.strip())
             if values:
                 facts.append(fact("runtime_configuration", " | ".join(values[:8]), relative))
+    facts.extend(_python_launch_guard_facts(target))
     all_sources = [item["path"] for item in inventory_for(target)]
     facts.append(fact("scheduled_or_finite_execution_signal", "none observed in deterministic evidence", *all_sources))
     return facts

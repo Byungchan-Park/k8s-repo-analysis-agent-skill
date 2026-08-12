@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """D19: frozen real-repository workload-boundary generalization probe.
 
-The deterministic extractor is deliberately the *unchanged* D15 extractor.
+The deterministic extractor is the D15 evidence-only extractor, including the
+D19 generic Compose/Dockerfile/process extension.
 This probe prepares neutral, sanitized snapshots before it writes evaluator
 truth or starts OpenCode.  Solar receives only a snapshot root and the frozen
 observable facts; evaluator-only repository identity and truth remain outside
@@ -113,10 +114,11 @@ def content_leaks(target: Path) -> list[str]:
 
 
 def extractor_facts(target: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Call the unmodified D15 deterministic structured-evidence extractor."""
+    """Call the D15 deterministic evidence-only structured-evidence extractor."""
     facts = d15.structured_evidence_for(target)
-    source = inspect.getsource(d15.inventory_for) + inspect.getsource(d15.structured_evidence_for)
-    return facts, {"extractor": "D15 unchanged deterministic structured-evidence extractor", "sha256": hashlib.sha256(source.encode()).hexdigest(), "facts_count": len(facts)}
+    functions = (d15.inventory_for, d15._compose_service_facts, d15._dockerfile_instructions, d15._executable_targets, d15._python_launch_guard_facts, d15.structured_evidence_for)
+    source = "".join(inspect.getsource(function) for function in functions)
+    return facts, {"extractor": "D15 generic evidence-only process extractor", "sha256": hashlib.sha256(source.encode()).hexdigest(), "facts_count": len(facts)}
 
 
 def truth(name: str) -> dict[str, Any]:
@@ -286,11 +288,11 @@ def main() -> int:
     targets, actions, facts, provenance, truths, audits = {}, {}, {}, {}, {}, {}
     for name in REPOS:
         target, acts = sanitize(name); targets[name], actions[name] = target, acts; facts[name], provenance[name] = extractor_facts(target); truths[name] = truth(name)
-        # A gap is recorded before model runs when the unchanged extractor has
-        # no observable executable/bootstrap/start-command fact.  A bare
+        # A gap is recorded before model runs when the evidence-only extractor
+        # has no observable executable/bootstrap/start-command fact. A bare
         # Compose service-name list is intentionally not treated as enough:
         # it names containers but does not establish their process semantics.
-        process_fact_kinds = {"executable_bootstrap", "documented_runtime_command", "production_start_command", "framework_bootstrap_main_class"}
+        process_fact_kinds = {"executable_bootstrap", "documented_runtime_command", "dockerfile_runtime_command", "executable_target", "python_launch_guard", "production_start_command", "framework_bootstrap_main_class"}
         gap = not any(f.get("kind") in process_fact_kinds for f in facts[name])
         audits[name] = {"original_github_url": REPOS[name]["url"], "pinned_commit_sha": REPOS[name]["sha"], "solar_visible_root": name, "sanitization_actions": acts, "declared_sanitization_rules": DECLARED_SANITIZATION[name], "sanitized_snapshot_sha256": hashlib.sha256(json.dumps(base.snapshot(target), sort_keys=True).encode()).hexdigest(), "intentionally_excluded": DECLARED_SANITIZATION[name], "frozen_evidence": facts[name], "evidence_provenance": provenance[name], "ground_truth_evidence_sources": truths[name]["production_start_evidence"], "leakage_findings": content_leaks(target), "answer_bearing_topology_label_exposed": False, "kubernetes_controller_leakage_detected": bool(content_leaks(target)), "extractor_encoded_workload_or_controller_conclusion": False, "extractor_gap": gap}
     write(run_root / "ground-truth.json", truths); write(run_root / "repository-qualification.json", {n: {"pinned_commit_sha": REPOS[n]["sha"], "qualification_evidence": truths[n]["production_start_evidence"], "expected_workload_count": len(truths[n]["expected_workloads"])} for n in REPOS}); write(run_root / "sanitization-audit.json", audits); write(run_root / "frozen-evidence-provenance.json", provenance); write(run_root / "frozen-evidence.json", facts)
@@ -300,7 +302,7 @@ def main() -> int:
         print(json.dumps({"run_root": str(run_root), "preflight_passed": passed}, ensure_ascii=False)); return 0 if passed else 2
     rows = [run_one(c, n, r, targets[n], facts[n], truths[n], run_root, args) for c in CONDITIONS for n in REPOS for r in range(1, 3)]
     grouped = {c: {n: summary([x for x in rows if x["condition"] == c and x["fixture"] == n]) for n in REPOS} for c in CONDITIONS}; classification, rationale = classify(rows, audits)
-    report = {"probe": "D19-evidence-based-real-repository-topology-generalization", "model": MODEL, "conditions": {CONDITIONS[0]: "Frozen structured evidence only", CONDITIONS[1]: "Same frozen evidence plus exactly the validated D17 Deployment criterion"}, "seed_deployment_criterion": CRITERION, "contract": d04.DIAGNOSTIC_CONTRACT, "ground_truth": "ground-truth.json", "repository_qualification": "repository-qualification.json", "sanitization_audit": "sanitization-audit.json", "frozen_evidence_provenance": "frozen-evidence-provenance.json", "preflight": preflight, "runs": rows, "summary": grouped, "extractor_gaps": [n for n, a in audits.items() if a["extractor_gap"]], "classification": classification, "classification_rationale": rationale, "isolation": {"production_skill_modified": False, "validated_deployment_criterion_modified": False, "structured_evidence_extractor_modified": False, "scored_runs": 16}}
+    report = {"probe": "D19-evidence-based-real-repository-topology-generalization", "model": MODEL, "conditions": {CONDITIONS[0]: "Frozen structured evidence only", CONDITIONS[1]: "Same frozen evidence plus exactly the validated D17 Deployment criterion"}, "seed_deployment_criterion": CRITERION, "contract": d04.DIAGNOSTIC_CONTRACT, "ground_truth": "ground-truth.json", "repository_qualification": "repository-qualification.json", "sanitization_audit": "sanitization-audit.json", "frozen_evidence_provenance": "frozen-evidence-provenance.json", "preflight": preflight, "runs": rows, "summary": grouped, "extractor_gaps": [n for n, a in audits.items() if a["extractor_gap"]], "classification": classification, "classification_rationale": rationale, "isolation": {"production_skill_modified": False, "validated_deployment_criterion_modified": False, "structured_evidence_extractor_modified": True, "scored_runs": 16}}
     write(run_root / "run-summary.json", report); (run_root / "D19-REPORT.md").write_text(markdown(report), encoding="utf-8")
     print(json.dumps({"run_root": str(run_root), "classification": classification, "summary": grouped}, ensure_ascii=False)); return 0
 

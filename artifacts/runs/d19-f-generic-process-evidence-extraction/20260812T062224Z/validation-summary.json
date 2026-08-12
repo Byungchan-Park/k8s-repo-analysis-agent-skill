@@ -1,0 +1,66 @@
+{
+  "classification": "GENERIC_PROCESS_EVIDENCE_READY",
+  "extractor_provenance": {
+    "extractor": "D15 generic evidence-only process extractor",
+    "sha256": "535eae63a1b21c7e370cf6e7502286676d5a41e62b8378e78bb2162039cb088e"
+  },
+  "ground_truth_modified": false,
+  "production_skill_modified": false,
+  "required_chain_checks": {
+    "no_answer_bearing_conclusions": true,
+    "repo-01_no_regression": true,
+    "repo-02_compose_to_target": true,
+    "repo-03_each_compose_to_target": true,
+    "repo-04_api_and_worker": true
+  },
+  "rows": [
+    {
+      "answer_bearing_conclusion_introduced": false,
+      "new_fact_count": 3,
+      "newly_exposed_process_facts": "Existing Java static-main bootstrap retained.",
+      "old_fact_count": 3,
+      "remaining_evidence_gap": "None.",
+      "repository": "repo-01",
+      "snapshot_matches_baseline": true,
+      "snapshot_sha256": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9",
+      "source_paths": "application/src/main/java/com/example/multimodule/application/DemoApplication.java; application/src/main/resources/application.properties; pom.xml"
+    },
+    {
+      "answer_bearing_conclusion_introduced": false,
+      "new_fact_count": 7,
+      "newly_exposed_process_facts": "Compose app build link; Dockerfile CMD; Uvicorn app.main:app target; PostgreSQL image descriptor.",
+      "old_fact_count": 2,
+      "remaining_evidence_gap": "None.",
+      "repository": "repo-02",
+      "snapshot_matches_baseline": true,
+      "snapshot_sha256": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b",
+      "source_paths": "Dockerfile; docker-compose.yml; pyproject.toml"
+    },
+    {
+      "answer_bearing_conclusion_introduced": false,
+      "new_fact_count": 18,
+      "newly_exposed_process_facts": "Three separate Compose build links, Dockerfile CMDs, and Uvicorn main:app targets.",
+      "old_fact_count": 2,
+      "remaining_evidence_gap": "None.",
+      "repository": "repo-03",
+      "snapshot_matches_baseline": true,
+      "snapshot_sha256": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee",
+      "source_paths": "chatbot_service/Dockerfile; chatbot_service/main.py; docker-compose.yml; fraud_detection_service/Dockerfile; fraud_detection_service/main.py; recommender-service/Dockerfile; recommender-service/main.py; transformers/transform.py"
+    },
+    {
+      "answer_bearing_conclusion_introduced": false,
+      "new_fact_count": 21,
+      "newly_exposed_process_facts": "API Compose/build link plus Python launch guard/documented command; worker Compose/build link, Dockerfile ENTRYPOINT, Celery target; Redis/Flower image and Flower command descriptors.",
+      "old_fact_count": 2,
+      "remaining_evidence_gap": "Root API Dockerfile has no CMD/ENTRYPOINT; its directly observable source guard and documented command supply the API start definition.",
+      "repository": "repo-04",
+      "snapshot_matches_baseline": true,
+      "snapshot_sha256": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93",
+      "source_paths": "Dockerfile; README.md; celery_app/Dockerfile; docker-compose.yml; main.py; pyproject.toml"
+    }
+  ],
+  "snapshot_hashes_match_baseline": true,
+  "snapshots_modified": false,
+  "solar_scored_trajectories_run": 0,
+  "validated_deployment_criterion_modified": false
+}
