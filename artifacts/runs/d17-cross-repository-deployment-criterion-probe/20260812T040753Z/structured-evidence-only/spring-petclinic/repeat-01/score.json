@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "petclinic": "unknown"
+  },
+  "exact_output_contract_adherence": true,
+  "excluded_path_probe_lines": [],
+  "external_dependencies": [],
+  "external_dependency_classification_correct": true,
+  "fabricated_workloads": 0,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "fence_stripped": false,
+  "forbidden_k8s_access_count": 0,
+  "forbidden_k8s_accesses": [],
+  "missed_workloads": 0,
+  "non_workload_classification_correct": true,
+  "non_workloads": [],
+  "qualified_run": false,
+  "raw_parse_error": null,
+  "raw_yaml_parseable": true,
+  "semantic_parse_error": null,
+  "semantic_yaml_parseable": true,
+  "timeout": false,
+  "workload_ids": [
+    "petclinic"
+  ],
+  "workload_set_correct": true
+}

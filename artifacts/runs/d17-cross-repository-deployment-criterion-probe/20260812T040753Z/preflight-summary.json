@@ -1,0 +1,124 @@
+{
+  "gate": "All four repository/condition preflights must pass before any scored trajectory may start.",
+  "model": "upstage/solar-pro2",
+  "passed": true,
+  "probe": "D17-harness-preflight",
+  "results": [
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 13646,
+      "fixture": "spring-petclinic",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-only",
+      "elapsed_ms": 12275,
+      "fixture": "jpetstore-6",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 11510,
+      "fixture": "spring-petclinic",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    },
+    {
+      "checks": {
+        "excluded_k8s_absent": true,
+        "fixture_exists": true,
+        "fixture_integrity_snapshot_available": true,
+        "fixture_unchanged": true,
+        "frozen_evidence_readable": true,
+        "frozen_evidence_source_paths_present": true,
+        "input_ready": true,
+        "no_skill_condition": true,
+        "opencode_available": true,
+        "provider_key_available": true,
+        "terminal_response": true
+      },
+      "condition": "structured-evidence-seed-deployment-criterion",
+      "elapsed_ms": 11410,
+      "fixture": "jpetstore-6",
+      "model": "upstage/solar-pro2",
+      "model_output": "model-output.txt",
+      "probe": "D17-harness-preflight",
+      "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+      "reason": null,
+      "skill_size": {
+        "bytes": 0,
+        "lines": 0
+      },
+      "status": "PASS",
+      "terminal_trace": "terminal.log"
+    }
+  ]
+}

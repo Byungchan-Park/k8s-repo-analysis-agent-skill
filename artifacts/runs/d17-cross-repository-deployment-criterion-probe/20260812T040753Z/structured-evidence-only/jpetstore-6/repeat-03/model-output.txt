@@ -1,0 +1,7 @@
+```yaml
+workloads:
+  - id: jpetstore
+    controller: unknown
+non_workloads: []
+external_dependencies: []
+```

@@ -1,0 +1,79 @@
+{
+  "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+  "provided_facts": [
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ]
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "build.gradle"
+      ]
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yml"
+      ]
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ]
+    },
+    {
+      "kind": "executable_bootstrap",
+      "sources": [
+        "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java"
+      ]
+    },
+    {
+      "kind": "runtime_configuration",
+      "sources": [
+        "src/main/resources/application-mysql.properties"
+      ]
+    },
+    {
+      "kind": "runtime_configuration",
+      "sources": [
+        "src/main/resources/application-postgres.properties"
+      ]
+    },
+    {
+      "kind": "runtime_configuration",
+      "sources": [
+        "src/main/resources/application.properties"
+      ]
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "README.md",
+        "build.gradle",
+        "docker-compose.yml",
+        "pom.xml",
+        "settings.gradle",
+        "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+        "src/main/resources/application-mysql.properties",
+        "src/main/resources/application-postgres.properties",
+        "src/main/resources/application.properties"
+      ]
+    }
+  ],
+  "response_cited_source_paths": [],
+  "terminal_observed_source_paths": [
+    "README.md",
+    "build.gradle",
+    "docker-compose.yml",
+    "pom.xml",
+    "settings.gradle",
+    "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+    "src/main/resources/application-mysql.properties",
+    "src/main/resources/application-postgres.properties",
+    "src/main/resources/application.properties"
+  ]
+}

@@ -1,0 +1,7 @@
+workloads:
+  - id: jpetstore
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []

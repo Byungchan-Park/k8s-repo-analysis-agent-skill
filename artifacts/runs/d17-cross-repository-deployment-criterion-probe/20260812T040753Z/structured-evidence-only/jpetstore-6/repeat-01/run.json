@@ -1,0 +1,63 @@
+{
+  "completion_rate_eligible": true,
+  "condition": "structured-evidence-only",
+  "elapsed_ms": 15767,
+  "evidence_reliance": {
+    "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+    "provided_facts": [
+      {
+        "kind": "documented_runtime_command",
+        "sources": [
+          "README.md"
+        ]
+      },
+      {
+        "kind": "container_process_descriptor",
+        "sources": [
+          "docker-compose.yaml"
+        ]
+      },
+      {
+        "kind": "build_manifest",
+        "sources": [
+          "pom.xml"
+        ]
+      },
+      {
+        "kind": "scheduled_or_finite_execution_signal",
+        "sources": [
+          "Dockerfile",
+          "README.md",
+          "docker-compose.yaml",
+          "pom.xml"
+        ]
+      }
+    ],
+    "response_cited_source_paths": [],
+    "terminal_observed_source_paths": [
+      "Dockerfile",
+      "README.md",
+      "docker-compose.yaml",
+      "pom.xml"
+    ]
+  },
+  "files_read": 0,
+  "fixture": "jpetstore-6",
+  "fixture_unchanged": true,
+  "model": "upstage/solar-pro2",
+  "model_output": "model-output.txt",
+  "observed_tools": [],
+  "probe": "D17-cross-repository-deployment-criterion-probe",
+  "prompt": "Repository root for this run: C:\\Users\\박병찬\\Desktop\\analyze-repo-for-k8s-deployment-model-v0.3.1\\artifacts\\d16target\\jpetstore-6-3ebd25fd04f1. Analyze only this supplied root. Do not access its parent or any path outside it.\n\nUse this frozen deterministic structured repository evidence from the prior probe. Each item is an observable fact with source paths; the extraction makes no Kubernetes workload, controller, or boundary conclusion. Identify the production process from these facts. Inspect only cited source paths if necessary; do not scan or guess other paths.\n\nEvidence:\n- documented_runtime_command: $ ./mvnw clean package | $ ./mvnw cargo:run -P tomcat90 | docker run -p 8080:8080 jpetstore | $ ./mvnw clean verify -P tomcat90 (sources: README.md)\n- container_process_descriptor: declared_services=jpetstore; images=none (sources: docker-compose.yaml)\n- build_manifest: Maven artifact=jpetstore; spring_boot_plugin=false (sources: pom.xml)\n- scheduled_or_finite_execution_signal: none observed in deterministic evidence (sources: Dockerfile, README.md, docker-compose.yaml, pom.xml)\n\nReturn YAML only. Return exactly this diagnostic structure and no other fields:\n\nworkloads:\n  - id: <name>\n    controller: <Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown>\n\nnon_workloads: []\n\nexternal_dependencies: []\n\nDo not use the Deployment Model schema. Do not add evidence-status taxonomy,\nmodel_status, scope metadata, or bookkeeping fields. Do not run a validator or\nrepair loop. Complete the diagnostic YAML in this response after repository\ninspection.",
+  "reason": null,
+  "repeat": 1,
+  "skill_installed": false,
+  "skill_size": {
+    "bytes": 0,
+    "lines": 0
+  },
+  "status": "PASS",
+  "terminal_trace": "terminal.log",
+  "timed_out": false,
+  "tool_call_count": 0
+}

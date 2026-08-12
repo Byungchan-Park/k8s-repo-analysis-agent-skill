@@ -1,0 +1,7 @@
+workloads:
+  - id: spring-petclinic
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []

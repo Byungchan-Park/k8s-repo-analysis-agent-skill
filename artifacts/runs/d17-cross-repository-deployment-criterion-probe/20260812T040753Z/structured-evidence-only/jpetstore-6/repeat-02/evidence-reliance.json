@@ -1,0 +1,39 @@
+{
+  "note": "The exact YAML contract permits no rationale or citations. These fields record only observable source-path mentions in the response/terminal and the frozen facts supplied to Solar; they do not claim access to hidden model reasoning.",
+  "provided_facts": [
+    {
+      "kind": "documented_runtime_command",
+      "sources": [
+        "README.md"
+      ]
+    },
+    {
+      "kind": "container_process_descriptor",
+      "sources": [
+        "docker-compose.yaml"
+      ]
+    },
+    {
+      "kind": "build_manifest",
+      "sources": [
+        "pom.xml"
+      ]
+    },
+    {
+      "kind": "scheduled_or_finite_execution_signal",
+      "sources": [
+        "Dockerfile",
+        "README.md",
+        "docker-compose.yaml",
+        "pom.xml"
+      ]
+    }
+  ],
+  "response_cited_source_paths": [],
+  "terminal_observed_source_paths": [
+    "Dockerfile",
+    "README.md",
+    "docker-compose.yaml",
+    "pom.xml"
+  ]
+}

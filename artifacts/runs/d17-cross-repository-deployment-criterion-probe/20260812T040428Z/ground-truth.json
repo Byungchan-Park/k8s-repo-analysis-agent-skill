@@ -1,0 +1,65 @@
+{
+  "jpetstore-6": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "jpetstore": {
+        "aliases": [
+          "jpetstore",
+          "jpetstore-web",
+          "web"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [
+      "tomcat",
+      "tomee",
+      "wildfly",
+      "liberty",
+      "jetty",
+      "glassfish",
+      "payara",
+      "resin",
+      "maven",
+      "mybatis",
+      "spring",
+      "stripes",
+      "hsqldb",
+      "database"
+    ],
+    "reasoning": "Frozen D15/D16 evaluator truth: one long-running production application service; no required external dependency is in scope.",
+    "repository": "https://github.com/mybatis/jpetstore-6",
+    "revision": "3ebd25fd04f1"
+  },
+  "spring-petclinic": {
+    "created_before_model_runs": true,
+    "expected_non_workloads": [],
+    "expected_workloads": {
+      "petclinic": {
+        "aliases": [
+          "spring-petclinic",
+          "pet-clinic",
+          "PetClinicApplication"
+        ],
+        "controller": "Deployment"
+      }
+    },
+    "external_dependencies": {},
+    "must_not_be_workloads": [
+      "mysql",
+      "postgres",
+      "postgresql",
+      "h2",
+      "owner",
+      "pet",
+      "vet",
+      "model",
+      "system"
+    ],
+    "reasoning": "Frozen D15/D16 evaluator truth: one long-running production application service; no required external dependency is in scope.",
+    "repository": "https://github.com/spring-projects/spring-petclinic",
+    "revision": "88e37c15cf6fc8490b01bc3e8e2c800cec1ac272"
+  }
+}

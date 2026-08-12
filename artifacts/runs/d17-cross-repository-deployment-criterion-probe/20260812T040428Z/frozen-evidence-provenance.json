@@ -1,0 +1,14 @@
+{
+  "jpetstore-6": {
+    "facts_count": 4,
+    "generation": "exact D15 generic deterministic extraction of observable non-Kubernetes repository facts; no workload, boundary, or controller conclusions",
+    "path": "artifacts/runs/d16-jpetstore-real-repository-transfer-probe/20260812T034721Z/evidence-summary.json",
+    "sha256": "12690f199c6012b126e99a07eb8701da6dbcfb279ec0a9a3d042333d8a1f105d"
+  },
+  "spring-petclinic": {
+    "facts_count": 9,
+    "generation": "generic deterministic extraction of observable non-Kubernetes repository facts; no workload, boundary, or controller conclusions",
+    "path": "artifacts/runs/d15-spring-petclinic-real-repository-probe/20260812T025132Z/evidence-summary.json",
+    "sha256": "b26c3c4b63dba228e0e4e6a685e3fad0f10591303fc543562f70349073a11bf4"
+  }
+}
