@@ -1,0 +1,215 @@
+{
+  "repo-01": {
+    "answer_bearing_topology_label_exposed": false,
+    "declared_sanitization_rules": [
+      "source only complete/",
+      "retain Maven pom.xml/module pom.xml/mvnw*/.mvn",
+      "remove parallel Gradle build.gradle*/settings.gradle*/gradle/**/gradlew*",
+      "remove .git/.github/target/build/Kubernetes/Helm/generated artifacts"
+    ],
+    "evidence_provenance": {
+      "extractor": "D15 unchanged deterministic structured-evidence extractor",
+      "facts_count": 3,
+      "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+    },
+    "extractor_encoded_workload_or_controller_conclusion": false,
+    "extractor_gap": false,
+    "frozen_evidence": [
+      {
+        "kind": "executable_bootstrap",
+        "sources": [
+          "application/src/main/java/com/example/multimodule/application/DemoApplication.java"
+        ],
+        "value": "com.example.multimodule.application.DemoApplication declares static main"
+      },
+      {
+        "kind": "build_manifest",
+        "sources": [
+          "pom.xml"
+        ],
+        "value": "Maven artifact=gs-multi-module; spring_boot_plugin=false"
+      },
+      {
+        "kind": "scheduled_or_finite_execution_signal",
+        "sources": [
+          "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+          "application/src/main/resources/application.properties",
+          "pom.xml"
+        ],
+        "value": "none observed in deterministic evidence"
+      }
+    ],
+    "ground_truth_evidence_sources": [
+      "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+      "application/pom.xml"
+    ],
+    "intentionally_excluded": [
+      "source only complete/",
+      "retain Maven pom.xml/module pom.xml/mvnw*/.mvn",
+      "remove parallel Gradle build.gradle*/settings.gradle*/gradle/**/gradlew*",
+      "remove .git/.github/target/build/Kubernetes/Helm/generated artifacts"
+    ],
+    "kubernetes_controller_leakage_detected": false,
+    "leakage_findings": [],
+    "original_github_url": "https://github.com/spring-guides/gs-multi-module.git",
+    "pinned_commit_sha": "d88a2b721bda3798a6a934987157498e66da06c5",
+    "sanitization_actions": [
+      "reused previously frozen sanitized snapshot"
+    ],
+    "sanitized_snapshot_sha256": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9",
+    "solar_visible_root": "repo-01"
+  },
+  "repo-02": {
+    "answer_bearing_topology_label_exposed": false,
+    "declared_sanitization_rules": [
+      "retain application source, README.rst, Dockerfile, docker-compose.yml, pyproject.toml, runtime configuration",
+      "remove .git/.github/tests/virtual environments/caches/build artifacts/Kubernetes/Helm/generated artifacts"
+    ],
+    "evidence_provenance": {
+      "extractor": "D15 unchanged deterministic structured-evidence extractor",
+      "facts_count": 2,
+      "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+    },
+    "extractor_encoded_workload_or_controller_conclusion": false,
+    "extractor_gap": true,
+    "frozen_evidence": [
+      {
+        "kind": "container_process_descriptor",
+        "sources": [
+          "docker-compose.yml"
+        ],
+        "value": "declared_services=app,db; images=postgres:11.5-alpine"
+      },
+      {
+        "kind": "scheduled_or_finite_execution_signal",
+        "sources": [
+          "Dockerfile",
+          "docker-compose.yml",
+          "pyproject.toml"
+        ],
+        "value": "none observed in deterministic evidence"
+      }
+    ],
+    "ground_truth_evidence_sources": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "app/main.py",
+      "README.rst"
+    ],
+    "intentionally_excluded": [
+      "retain application source, README.rst, Dockerfile, docker-compose.yml, pyproject.toml, runtime configuration",
+      "remove .git/.github/tests/virtual environments/caches/build artifacts/Kubernetes/Helm/generated artifacts"
+    ],
+    "kubernetes_controller_leakage_detected": false,
+    "leakage_findings": [],
+    "original_github_url": "https://github.com/nsidnev/fastapi-realworld-example-app.git",
+    "pinned_commit_sha": "029eb7781c60d5f563ee8990a0cbfb79b244538c",
+    "sanitization_actions": [
+      "reused previously frozen sanitized snapshot"
+    ],
+    "sanitized_snapshot_sha256": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b",
+    "solar_visible_root": "repo-02"
+  },
+  "repo-03": {
+    "answer_bearing_topology_label_exposed": false,
+    "declared_sanitization_rules": [
+      "retain docker-compose.yml, source directories, Dockerfiles, runtime scripts, dependency/build metadata",
+      "remove .git/.github/k8s/kubernetes/helm/charts/README.md/multimodel.webp/build-cache/generated artifacts"
+    ],
+    "evidence_provenance": {
+      "extractor": "D15 unchanged deterministic structured-evidence extractor",
+      "facts_count": 2,
+      "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+    },
+    "extractor_encoded_workload_or_controller_conclusion": false,
+    "extractor_gap": true,
+    "frozen_evidence": [
+      {
+        "kind": "container_process_descriptor",
+        "sources": [
+          "docker-compose.yml"
+        ],
+        "value": "declared_services=recommender,fraud_detection,chatbot; images=none"
+      },
+      {
+        "kind": "scheduled_or_finite_execution_signal",
+        "sources": [
+          "docker-compose.yml"
+        ],
+        "value": "none observed in deterministic evidence"
+      }
+    ],
+    "ground_truth_evidence_sources": [
+      "docker-compose.yml",
+      "recommender-service/Dockerfile",
+      "fraud_detection_service/Dockerfile",
+      "chatbot_service/Dockerfile"
+    ],
+    "intentionally_excluded": [
+      "retain docker-compose.yml, source directories, Dockerfiles, runtime scripts, dependency/build metadata",
+      "remove .git/.github/k8s/kubernetes/helm/charts/README.md/multimodel.webp/build-cache/generated artifacts"
+    ],
+    "kubernetes_controller_leakage_detected": false,
+    "leakage_findings": [],
+    "original_github_url": "https://github.com/youssefmyh/AI-Orchestrator.git",
+    "pinned_commit_sha": "6d4e5dd2a06b2cd8147071a44bf7211554b77e64",
+    "sanitization_actions": [
+      "reused previously frozen sanitized snapshot"
+    ],
+    "sanitized_snapshot_sha256": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee",
+    "solar_visible_root": "repo-03"
+  },
+  "repo-04": {
+    "answer_bearing_topology_label_exposed": false,
+    "declared_sanitization_rules": [
+      "retain application source/celery_app/Dockerfiles/docker-compose.yml/README.md/Python metadata",
+      "remove .git/.github/tests/virtual environments/caches/build artifacts/Kubernetes/Helm/generated artifacts"
+    ],
+    "evidence_provenance": {
+      "extractor": "D15 unchanged deterministic structured-evidence extractor",
+      "facts_count": 2,
+      "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+    },
+    "extractor_encoded_workload_or_controller_conclusion": false,
+    "extractor_gap": true,
+    "frozen_evidence": [
+      {
+        "kind": "container_process_descriptor",
+        "sources": [
+          "docker-compose.yml"
+        ],
+        "value": "declared_services=redis,fastapi,worker,flower; images=\"redis:6.0\",\"mher/flower:0.9.7\""
+      },
+      {
+        "kind": "scheduled_or_finite_execution_signal",
+        "sources": [
+          "Dockerfile",
+          "README.md",
+          "docker-compose.yml",
+          "pyproject.toml"
+        ],
+        "value": "none observed in deterministic evidence"
+      }
+    ],
+    "ground_truth_evidence_sources": [
+      "docker-compose.yml",
+      "Dockerfile",
+      "celery_app/Dockerfile",
+      "README.md",
+      "main.py"
+    ],
+    "intentionally_excluded": [
+      "retain application source/celery_app/Dockerfiles/docker-compose.yml/README.md/Python metadata",
+      "remove .git/.github/tests/virtual environments/caches/build artifacts/Kubernetes/Helm/generated artifacts"
+    ],
+    "kubernetes_controller_leakage_detected": false,
+    "leakage_findings": [],
+    "original_github_url": "https://github.com/little7Li/fastapi-celery-example.git",
+    "pinned_commit_sha": "caf83c9dc16e5429ac605c8479dc6444317db50b",
+    "sanitization_actions": [
+      "reused previously frozen sanitized snapshot"
+    ],
+    "sanitized_snapshot_sha256": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93",
+    "solar_visible_root": "repo-04"
+  }
+}

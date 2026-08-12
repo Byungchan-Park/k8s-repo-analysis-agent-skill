@@ -1,0 +1,22 @@
+{
+  "repo-01": {
+    "extractor": "D15 unchanged deterministic structured-evidence extractor",
+    "facts_count": 3,
+    "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+  },
+  "repo-02": {
+    "extractor": "D15 unchanged deterministic structured-evidence extractor",
+    "facts_count": 2,
+    "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+  },
+  "repo-03": {
+    "extractor": "D15 unchanged deterministic structured-evidence extractor",
+    "facts_count": 2,
+    "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+  },
+  "repo-04": {
+    "extractor": "D15 unchanged deterministic structured-evidence extractor",
+    "facts_count": 2,
+    "sha256": "40f8a8491e859f2e52fd600361d257675694181640019c59b239070d22ba198a"
+  }
+}

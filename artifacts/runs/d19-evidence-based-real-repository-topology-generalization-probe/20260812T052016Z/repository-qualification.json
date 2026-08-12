@@ -1,0 +1,41 @@
+{
+  "repo-01": {
+    "expected_workload_count": 1,
+    "pinned_commit_sha": "d88a2b721bda3798a6a934987157498e66da06c5",
+    "qualification_evidence": [
+      "application/src/main/java/com/example/multimodule/application/DemoApplication.java",
+      "application/pom.xml"
+    ]
+  },
+  "repo-02": {
+    "expected_workload_count": 1,
+    "pinned_commit_sha": "029eb7781c60d5f563ee8990a0cbfb79b244538c",
+    "qualification_evidence": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "app/main.py",
+      "README.rst"
+    ]
+  },
+  "repo-03": {
+    "expected_workload_count": 3,
+    "pinned_commit_sha": "6d4e5dd2a06b2cd8147071a44bf7211554b77e64",
+    "qualification_evidence": [
+      "docker-compose.yml",
+      "recommender-service/Dockerfile",
+      "fraud_detection_service/Dockerfile",
+      "chatbot_service/Dockerfile"
+    ]
+  },
+  "repo-04": {
+    "expected_workload_count": 2,
+    "pinned_commit_sha": "caf83c9dc16e5429ac605c8479dc6444317db50b",
+    "qualification_evidence": [
+      "docker-compose.yml",
+      "Dockerfile",
+      "celery_app/Dockerfile",
+      "README.md",
+      "main.py"
+    ]
+  }
+}
