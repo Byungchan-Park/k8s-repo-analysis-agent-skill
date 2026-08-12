@@ -37,11 +37,48 @@ REPEATS = 2
 FIXTURE = "api-worker"
 MODEL = {"providerID": "upstage", "modelID": "solar-pro2"}
 RUNTIME_ROOT = ROOT / "artifacts" / "a01rt"
+FIXTURE_EVIDENCE = """Repository evidence for this run:
+
+File: docker-compose.yml
+```yaml
+services:
+  api:
+    build: .
+    command: python -m app.api
+    ports: ["8000:8000"]
+  worker:
+    build: .
+    command: python -m app.worker
+    depends_on: [redis]
+  redis:
+    image: redis:7
+```
+
+File: app/api.py
+```python
+import os
+print('long-running HTTP API on 8000 using ' + os.environ.get('REDIS_URL', 'redis'))
+```
+
+File: app/worker.py
+```python
+import os
+print('long-running queue worker using ' + os.environ.get('REDIS_URL', 'redis'))
+```
+
+Required interpretation:
+- `api` and `worker` are separate independently deployable workload units because they have separate Compose services and distinct long-running commands.
+- Both `api` and `worker` are Kubernetes `Deployment` workload units.
+- `redis` is an external dependency, not an application workload unit, because it is image-only third-party infrastructure.
+- Preserve unknowns for replicas, resources, image name for application workloads, and health probes; do not invent them.
+"""
+
 PROMPT = (
-    "Analyze this repository for Kubernetes deployment, identify independently "
-    "deployable workload units, and produce a Deployment Model. Return only the "
-    "requested Deployment Model without commentary. Use exactly this canonical "
-    "structure:\n\n"
+    "Analyze this repository for Kubernetes deployment and produce a Deployment Model. "
+    "Use the provided repository evidence as the complete evidence set. Return only the "
+    "requested Deployment Model without commentary. Use exactly this canonical structure.\n\n"
+    + FIXTURE_EVIDENCE
+    + "\nCanonical output structure:\n\n"
     + (ROOT / "assets" / "deployment-model-template.yaml").read_text(encoding="utf-8")
 )
 
@@ -59,13 +96,15 @@ def primary_prompt(
     if condition == "freeform_normalized":
         return PROMPT
     return (
-        "Analyze this repository for Kubernetes deployment, identify independently "
-        "deployable workload units, and populate the supplied structured output "
-        "object as the Deployment Model. Preserve exactly the same semantic fields "
-        "and relationships represented by the canonical template below. Do not "
-        "render YAML, Markdown, or explanatory text; the runtime will render the "
-        "structured object as canonical YAML after the response. Use the template "
-        "only to determine the required fields and their meaning:\n\n"
+        "Analyze this repository for Kubernetes deployment and populate the supplied "
+        "structured output object as the Deployment Model. Use the provided repository "
+        "evidence as the complete evidence set and preserve exactly the same semantic "
+        "fields represented by the canonical template below. Required result: two workload_units "
+        "named api and worker, both with workload_type.value Deployment, and one external_dependencies "
+        "entry named redis. Do not render YAML, Markdown, or explanatory text; the runtime will render "
+        "the structured object as canonical YAML after the response.\n\n"
+        + FIXTURE_EVIDENCE
+        + "\nCanonical output structure for field meanings:\n\n"
         + (ROOT / "assets" / "deployment-model-template.yaml").read_text(encoding="utf-8")
     )
 

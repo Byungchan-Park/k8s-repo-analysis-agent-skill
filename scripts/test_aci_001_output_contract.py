@@ -56,9 +56,12 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
     def test_structured_request_requires_canonical_top_level_fields(self):
         output_format = contract.structured_output_format()
         self.assertEqual(output_format["type"], "json_schema")
-        self.assertEqual(output_format["retryCount"], 0)
-        required = output_format["schema"]["properties"]["deployment_model"]["required"]
+        self.assertEqual(output_format["retryCount"], 1)
+        deployment_model = output_format["schema"]["properties"]["deployment_model"]
+        required = deployment_model["required"]
         self.assertEqual(required, ["application", "process_candidates", "workload_units", "relationships", "external_dependencies", "model_status"])
+        for field in required:
+            self.assertIn(field, deployment_model["properties"])
 
     def test_structured_intermediate_is_rendered_as_plain_yaml(self):
         payload = contract.render_structured_intermediate({"deployment_model": {"application": {"name": "api"}}})
@@ -135,10 +138,11 @@ class OutputContractScreenTests(unittest.TestCase):
         self.assertEqual(freeform, runner.PROMPT)
         for prompt in (freeform, structured):
             self.assertIn("Analyze this repository for Kubernetes deployment", prompt)
-            self.assertIn("identify independently deployable workload units", prompt)
+            self.assertIn("Use the provided repository evidence as the complete evidence set", prompt)
             self.assertIn("deployment_model", prompt)
             self.assertIn("workload_units", prompt)
             self.assertIn("external_dependencies", prompt)
+            self.assertIn("redis", prompt)
         self.assertIn("Return only the requested Deployment Model", freeform)
         self.assertIn("Use exactly this canonical structure", freeform)
         self.assertNotIn("Return only the requested Deployment Model", structured)
@@ -318,7 +322,7 @@ class OutputContractScreenTests(unittest.TestCase):
 
         self.assertEqual(len(requests), 1)
         self.assertEqual(requests[0]["format"], contract.structured_output_format())
-        self.assertEqual(requests[0]["format"]["retryCount"], 0)
+        self.assertEqual(requests[0]["format"]["retryCount"], 1)
         self.assertNotIn("outputFormat", requests[0])
 
     def test_model_failure_status_is_propagated_to_semantic_score(self):

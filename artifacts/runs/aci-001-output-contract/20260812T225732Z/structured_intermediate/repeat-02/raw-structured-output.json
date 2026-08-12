@@ -1,0 +1,141 @@
+{
+  "deployment_model": {
+    "application": {
+      "name": "k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture"
+    },
+    "external_dependencies": [
+      {
+        "id": "redis",
+        "name": "redis",
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:10-11"
+          ],
+          "rationale": "Image-only third-party infrastructure",
+          "status": "observed",
+          "value": "unknown"
+        }
+      }
+    ],
+    "model_status": "complete_with_unknowns",
+    "process_candidates": [
+      {
+        "disposition": "accepted",
+        "id": "api",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:3-5"
+          ],
+          "rationale": "Service command in docker-compose",
+          "status": "observed",
+          "value": "python -m app.api"
+        }
+      },
+      {
+        "disposition": "accepted",
+        "id": "worker",
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-8"
+          ],
+          "rationale": "Service command in docker-compose",
+          "status": "observed",
+          "value": "python -m app.worker"
+        }
+      }
+    ],
+    "relationships": [],
+    "workload_units": [
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:1-5"
+          ],
+          "rationale": "Separate Compose service with distinct long-running command",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "api",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "name": "api",
+              "ports": [
+                {
+                  "evidence": [
+                    "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:4"
+                  ],
+                  "name": "http",
+                  "port": 8000,
+                  "rationale": "Compose port mapping",
+                  "status": "observed",
+                  "target": 8000
+                }
+              ],
+              "runtime": null,
+              "start": null
+            }
+          ]
+        },
+        "process_ids": [
+          "api"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "health"
+        ],
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/api.py:1-2"
+          ],
+          "rationale": "Long-running process with no state requirements",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      },
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-8"
+          ],
+          "rationale": "Separate Compose service with distinct long-running command",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "worker",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "name": "worker",
+              "ports": [],
+              "runtime": null,
+              "start": null
+            }
+          ]
+        },
+        "process_ids": [
+          "worker"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "health"
+        ],
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/worker.py:1-2"
+          ],
+          "rationale": "Long-running process with no state requirements",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+deployment_model:
+  application:
+    name: "app"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Compose service 'api' has this command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Compose service 'worker' has this command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+  workload_units:
+    - id: "api"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Compose service 'api' is a separate independently deployable unit"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running process with no state requirements or special placement"
+        evidence: ["app/api.py", "docker-compose.yml"]
+      pod:
+        containers:
+          - name: "api"
+            build: "."
+            runtime: "python -m app.api"
+            start: "python -m app.api"
+            ports: [8000]
+            config: ["REDIS_URL=redis"]
+            secrets: []
+            storage: []
+            health: null
+      exposure: ["8000:8000"]
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+    - id: "worker"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Compose service 'worker' is a separate independently deployable unit"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running process with no state requirements or special placement"
+        evidence: ["app/worker.py", "docker-compose.yml"]
+      pod:
+        containers:
+          - name: "worker"
+            build: "."
+            runtime: "python -m app.worker"
+            start: "python -m app.worker"
+            ports: []
+            config: ["REDIS_URL=redis"]
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+  relationships: []
+  external_dependencies:
+    - id: "redis"
+      name: "redis"
+      type: "Service"
+      version: "7"
+      status: "observed"
+      evidence: ["docker-compose.yml"]
+  model_status: "complete_with_unknowns"

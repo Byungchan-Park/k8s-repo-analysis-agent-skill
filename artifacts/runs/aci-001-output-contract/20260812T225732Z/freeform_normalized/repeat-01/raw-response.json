@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.0003025,
+    "finish": "stop",
+    "id": "msg_ff832a650001ZIf9PEix3MaJR7",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff832a3f7001L6wNg13i5YzQuZ",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007cd5c68ffe9q0rBHiCdopmag",
+    "time": {
+      "completed": 1786575502791,
+      "created": 1786575496784
+    },
+    "tokens": {
+      "cache": {
+        "read": 5376,
+        "write": 0
+      },
+      "input": 612,
+      "output": 598,
+      "reasoning": 0,
+      "total": 6586
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff832ae76001g8gSJR3xLkY1aQ",
+      "messageID": "msg_ff832a650001ZIf9PEix3MaJR7",
+      "sessionID": "ses_007cd5c68ffe9q0rBHiCdopmag",
+      "snapshot": "2085bcf8b0f5da1dfa346d2df5a611f5fd173c8e",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff832ae7a001ZJvdI6xH5SDD7U",
+      "messageID": "msg_ff832a650001ZIf9PEix3MaJR7",
+      "sessionID": "ses_007cd5c68ffe9q0rBHiCdopmag",
+      "text": "deployment_model:\n  application:\n    name: \"app\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.api\"\n        rationale: \"Compose service 'api' has this command\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.worker\"\n        rationale: \"Compose service 'worker' has this command\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n  workload_units:\n    - id: \"api\"\n      process_ids: [\"api\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Compose service 'api' is a separate independently deployable unit\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running process with no state requirements or special placement\"\n        evidence: [\"app/api.py\", \"docker-compose.yml\"]\n      pod:\n        containers:\n          - name: \"api\"\n            build: \".\"\n            runtime: \"python -m app.api\"\n            start: \"python -m app.api\"\n            ports: [8000]\n            config: [\"REDIS_URL=redis\"]\n            secrets: []\n            storage: []\n            health: null\n      exposure: [\"8000:8000\"]\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health_probes\"]\n    - id: \"worker\"\n      process_ids: [\"worker\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Compose service 'worker' is a separate independently deployable unit\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running process with no state requirements or special placement\"\n        evidence: [\"app/worker.py\", \"docker-compose.yml\"]\n      pod:\n        containers:\n          - name: \"worker\"\n            build: \".\"\n            runtime: \"python -m app.worker\"\n            start: \"python -m app.worker\"\n            ports: []\n            config: [\"REDIS_URL=redis\"]\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health_probes\"]\n  relationships: []\n  external_dependencies:\n    - id: \"redis\"\n      name: \"redis\"\n      type: \"Service\"\n      version: \"7\"\n      status: \"observed\"\n      evidence: [\"docker-compose.yml\"]\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786575502717,
+        "start": 1786575498874
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.0003025,
+      "id": "prt_ff832bda20010Ki44ApIUQoQ2e",
+      "messageID": "msg_ff832a650001ZIf9PEix3MaJR7",
+      "reason": "stop",
+      "sessionID": "ses_007cd5c68ffe9q0rBHiCdopmag",
+      "snapshot": "2085bcf8b0f5da1dfa346d2df5a611f5fd173c8e",
+      "tokens": {
+        "cache": {
+          "read": 5376,
+          "write": 0
+        },
+        "input": 612,
+        "output": 598,
+        "reasoning": 0,
+        "total": 6586
+      },
+      "type": "step-finish"
+    }
+  ]
+}

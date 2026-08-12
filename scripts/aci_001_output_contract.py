@@ -44,22 +44,24 @@ def normalize_freeform_yaml(text: str) -> tuple[str | None, str, str | None]:
 
 def structured_output_format() -> dict[str, object]:
     """Return the transport schema supplied to OpenCode for structured output."""
-    fields = [
-        "application",
-        "process_candidates",
-        "workload_units",
-        "relationships",
-        "external_dependencies",
-        "model_status",
-    ]
+    field_properties: dict[str, object] = {
+        "application": {"type": "object", "additionalProperties": True},
+        "process_candidates": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "workload_units": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "relationships": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "external_dependencies": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "model_status": {"type": "string"},
+    }
+    fields = list(field_properties)
     return {
         "type": "json_schema",
-        "retryCount": 0,
+        "retryCount": 1,
         "schema": {
             "type": "object",
             "properties": {
                 "deployment_model": {
                     "type": "object",
+                    "properties": field_properties,
                     "required": fields,
                     "additionalProperties": True,
                 }
