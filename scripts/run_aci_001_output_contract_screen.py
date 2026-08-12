@@ -309,7 +309,7 @@ def _session_prompt(
         "parts": [{"type": "text", "text": prompt}],
     }
     if condition == "structured_intermediate":
-        request["outputFormat"] = structured_output_format()
+        request["format"] = structured_output_format()
     if on_prompt_attempt is not None:
         on_prompt_attempt()
     response = _request(

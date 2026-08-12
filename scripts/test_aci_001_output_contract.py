@@ -217,6 +217,28 @@ class OutputContractScreenTests(unittest.TestCase):
                 )
         self.assertEqual(attempts, ["sent"])
 
+    def test_structured_session_request_uses_server_format_field(self):
+        requests = []
+
+        def observe_request(_base_url, method, path, payload, _timeout):
+            if method == "POST" and path == "/session":
+                return {"id": "session-1"}
+            requests.append(payload)
+            return {"info": {"finish": "stop", "structured_output": {"deployment_model": {}}}}
+
+        with patch.object(runner, "_request", side_effect=observe_request):
+            runner._session_prompt(
+                "http://127.0.0.1:1",
+                "structured_intermediate",
+                "prompt",
+                1,
+            )
+
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(requests[0]["format"], contract.structured_output_format())
+        self.assertEqual(requests[0]["format"]["retryCount"], 0)
+        self.assertNotIn("outputFormat", requests[0])
+
     def test_model_failure_status_is_propagated_to_semantic_score(self):
         score = contract.score_final_payload(
             "deployment_model: {}\n",
