@@ -50,6 +50,58 @@ def snapshot_sha(target: Path) -> str:
     return hashlib.sha256(json.dumps(base.snapshot(target), sort_keys=True).encode()).hexdigest()
 
 
+def provider_config(args: argparse.Namespace) -> dict[str, Any]:
+    """Build the isolated OpenAI-compatible provider configuration."""
+    return {
+        "$schema": "https://opencode.ai/config.json",
+        "model": f"{args.provider}/{args.model}",
+        "provider": {
+            args.provider: {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": args.provider,
+                "options": {"baseURL": args.base_url, "apiKey": f"{{env:{args.api_key_env}}}"},
+                "models": {args.model: {"name": args.model}},
+            }
+        },
+        "permission": {"edit": "deny", "bash": {"*": "deny"}, "webfetch": "deny", "websearch": "deny", "task": "deny", "external_directory": {"*": "allow"}},
+    }
+
+
+def provider_key(args: argparse.Namespace) -> str | None:
+    return args.api_key or os.environ.get(args.api_key_env)
+
+
+def launch(target: Path, runtime: Path, args: argparse.Namespace) -> tuple[Any, d04.TerminalPump, str, Path]:
+    """Launch OpenCode with an isolated, per-run provider configuration."""
+    from winpty import PtyProcess
+
+    config_dir, config_path = runtime / "config", runtime / "opencode.json"
+    config = provider_config(args)
+    config["permission"]["external_directory"] = {f"{(config_dir / 'skills').resolve().as_posix()}/**": "allow"}
+    write(config_path, config)
+    home = runtime / "home"
+    for directory in (home, home / "tmp", home / "AppData" / "Roaming", home / "AppData" / "Local"):
+        directory.mkdir(parents=True, exist_ok=True)
+    allowed = ("PATH", "PATHEXT", "SYSTEMROOT", "ComSpec", "LANG", "LC_ALL", "TERM", "COLORTERM", "NO_COLOR")
+    env = {key: os.environ[key] for key in allowed if os.environ.get(key)}
+    env[args.api_key_env] = provider_key(args) or ""
+    env.setdefault("TERM", "xterm-256color")
+    env.setdefault("COLORTERM", "truecolor")
+    env.update({"HOME": str(home), "USERPROFILE": str(home), "OPENCODE_CONFIG": str(config_path), "OPENCODE_CONFIG_DIR": str(config_dir), "XDG_CONFIG_HOME": str(home / ".config"), "XDG_DATA_HOME": str(home / ".local" / "share"), "XDG_STATE_HOME": str(home / ".local" / "state"), "XDG_CACHE_HOME": str(home / ".cache"), "APPDATA": str(home / "AppData" / "Roaming"), "LOCALAPPDATA": str(home / "AppData" / "Local"), "TEMP": str(home / "tmp"), "TMP": str(home / "tmp"), "PYWINPTY_BLOCK": "0", "OPENCODE_DISABLE_AUTOUPDATE": "1"})
+    pty = PtyProcess.spawn([args.opencode, str(target), "--mini", "--auto", "--model", MODEL], cwd=str(target), env=env, dimensions=(50, 180))
+    pump, terminal, deadline = d04.TerminalPump(pty), "", time.monotonic() + min(90, args.timeout)
+    while time.monotonic() < deadline:
+        terminal = pump.append_to(terminal)
+        if "Ask anything" in terminal:
+            return pty, pump, terminal, home
+        time.sleep(0.1)
+    try:
+        pty.terminate(force=True)
+    except OSError:
+        pass
+    raise RuntimeError("OpenCode PTY did not reach input-ready state")
+
+
 def runtime_path(label: str) -> Path:
     path = ROOT / "artifacts" / "d21rt" / f"{label}-{time.time_ns()}"
     path.mkdir(parents=True, exist_ok=True)
@@ -99,12 +151,12 @@ def host_smoke(target: Path, facts: list[dict[str, Any]], run_root: Path, args: 
     directory = run_root / "smoke" / "repo-01"
     directory.mkdir(parents=True, exist_ok=True)
     before, terminal, response, error, started, pty = base.snapshot(target), "", "", "", time.monotonic(), None
-    checks = {"fixture_exists": target.is_dir(), "evidence_readable": bool(facts), "opencode_available": bool(shutil.which(args.opencode)), "provider_key_available": bool(os.environ.get("UPSTAGE_API_KEY")), "input_ready": False, "terminal_response": False, "snapshot_unchanged": False}
+    checks = {"fixture_exists": target.is_dir(), "evidence_readable": bool(facts), "opencode_available": bool(shutil.which(args.opencode)), "provider_key_available": bool(provider_key(args)), "input_ready": False, "terminal_response": False, "snapshot_unchanged": False}
     row: dict[str, Any] = {"probe": "D21-R-host-readiness-smoke", "fixture": "repo-01", "model": MODEL, "prompt": PREFLIGHT_PROMPT, "checks": checks, "status": "HARNESS_FAILURE"}
     try:
         if not all(checks[key] for key in ("fixture_exists", "evidence_readable", "opencode_available", "provider_key_available")):
             raise RuntimeError("fixture, evidence, OpenCode, or provider prerequisite failed")
-        pty, pump, terminal, home = d19.launch(target, runtime_path("pre-01"), args)
+        pty, pump, terminal, home = launch(target, runtime_path("pre-01"), args)
         checks["input_ready"] = True
         known = {item["id"] for item in d04.completed_assistants(home)}
         pty.write(PREFLIGHT_PROMPT + "\r")
@@ -169,9 +221,9 @@ def run_one(name: str, repeat: int, target: Path, facts: list[dict[str, Any]], t
     try:
         if not shutil.which(args.opencode):
             raise RuntimeError(f"OpenCode executable not found: {args.opencode}")
-        if not os.environ.get("UPSTAGE_API_KEY"):
-            raise RuntimeError("UPSTAGE_API_KEY is not set")
-        pty, pump, terminal, home = d19.launch(target, runtime_path(f"{name[-2:]}-r{repeat}"), args)
+        if not provider_key(args):
+            raise RuntimeError(f"{args.api_key_env} is not set")
+        pty, pump, terminal, home = launch(target, runtime_path(f"{name[-2:]}-r{repeat}"), args)
         known = {item["id"] for item in d04.completed_assistants(home)}
         pty.write(row["prompt"] + "\r")
         terminal, observed, timed = d04.wait_for_response(pump, home, known, terminal, args.timeout)
@@ -288,13 +340,21 @@ def render_existing(run_root: Path) -> int:
 
 
 def main() -> int:
+    global MODEL
     parser = argparse.ArgumentParser(description="D21-R final topology regression")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts" / "runs" / "d21-r-final-real-repository-topology-regression")
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--opencode", default="opencode")
+    parser.add_argument("--provider", default="upstage")
+    parser.add_argument("--model", default="solar-pro2")
+    parser.add_argument("--base-url", default="https://api.upstage.ai/v1")
+    parser.add_argument("--api-key-env", default="UPSTAGE_API_KEY")
+    parser.add_argument("--api-key", help="per-run provider key; used only in the isolated runtime environment")
+    parser.add_argument("--root-report", type=Path, default=ROOT / "D21-R-REPORT.md")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--render-existing", type=Path, help="offline-only re-score of an existing D21-R run root")
     args = parser.parse_args()
+    MODEL = f"{args.provider}/{args.model}"
     if args.render_existing:
         return render_existing(args.render_existing.resolve())
     run_root = args.output_dir.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -314,6 +374,7 @@ def main() -> int:
     write(run_root / "frozen-evidence-provenance.json", provenance)
     write(run_root / "ground-truth.json", truths)
     write(run_root / "deterministic-verification.json", verification)
+    write(run_root / "provider-config.json", {"provider": args.provider, "model": args.model, "base_url": args.base_url, "api_key_env": args.api_key_env})
     write(run_root / "prior-host-preflight.json", json.loads(PRIOR_PREFLIGHT.read_text(encoding="utf-8")))
     if not verification["all_passed"]:
         report = {"probe": "D21-R-final-real-repository-topology-regression", "model": MODEL, "classification": "HARNESS_FAILURE", "classification_rationale": "Pre-run deterministic evidence, snapshot, ground-truth, criterion, or leakage verification failed.", "deterministic_verification": verification, "runs": [], "summary": {}, "isolation": {"production_skill_modified": False, "structured_evidence_extractor_modified": False, "seed_workload_boundary_criterion_modified": False, "validated_deployment_criterion_modified": False, "snapshots_modified": False, "ground_truth_modified": False, "scored_runs": 0}}
@@ -334,7 +395,7 @@ def main() -> int:
     report = {"probe": "D21-R-final-real-repository-topology-regression", "model": MODEL, "condition": "Frozen D21-F structured evidence plus exactly the Seed Workload Boundary Criterion and validated Deployment criterion", "seed_workload_boundary_criterion": WORKLOAD_BOUNDARY_CRITERION, "validated_deployment_criterion": DEPLOYMENT_CRITERION, "contract": d04.DIAGNOSTIC_CONTRACT, "frozen_evidence": "frozen-evidence.json", "frozen_evidence_provenance": "frozen-evidence-provenance.json", "deterministic_verification": verification, "smoke": smoke, "runs": rows, "summary": per_repo, "aggregate": aggregate, "classification": classification, "classification_rationale": rationale, "isolation": {"production_skill_modified": False, "structured_evidence_extractor_modified": False, "seed_workload_boundary_criterion_modified": False, "validated_deployment_criterion_modified": False, "snapshots_modified": False, "ground_truth_modified": False, "scored_runs": len(rows)}}
     write(run_root / "run-summary.json", report)
     (run_root / "D21-R-REPORT.md").write_text(markdown(report), encoding="utf-8")
-    (ROOT / "D21-R-REPORT.md").write_text(markdown(report), encoding="utf-8")
+    args.root_report.write_text(markdown(report), encoding="utf-8")
     print(json.dumps({"run_root": str(run_root), "classification": classification, "scored_runs": len(rows)}, ensure_ascii=False))
     return 0
 

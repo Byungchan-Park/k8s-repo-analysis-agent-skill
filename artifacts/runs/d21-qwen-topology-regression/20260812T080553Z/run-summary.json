@@ -1,0 +1,84 @@
+{
+  "classification": "HARNESS_FAILURE",
+  "classification_rationale": "The required host-context readiness smoke failed; no scored run was started.",
+  "deterministic_verification": {
+    "all_passed": true,
+    "d21_f_evidence_hash_matches_validation": true,
+    "d21_f_validation_ready": true,
+    "deployment_criterion_unchanged": true,
+    "ground_truth_hash": "e019c5d940d4f0784c5bc1006fce4cd00889bf86eaa3f61c2ad2a6a24a4b48ad",
+    "ground_truth_matches_d19_baseline": true,
+    "repositories": {
+      "repo-01": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "0638ee8e99f296807a63c08c7b42689497491a78e71598bbfbae972dd3eb6ff9",
+        "source_paths_present": true
+      },
+      "repo-02": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "55cfb337d7304b439b2313277aae9cc45d975d9c6301ef45fce3739c1835be6b",
+        "source_paths_present": true
+      },
+      "repo-03": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "63a3bff897191f039e3f20fb9bc2e0761f435a0163ef9ad4bd5f1e8c0ad883ee",
+        "source_paths_present": true
+      },
+      "repo-04": {
+        "evidence_readable": true,
+        "extractor_has_no_workload_or_controller_conclusions": true,
+        "snapshot_hash_matches_d19_audit": true,
+        "snapshot_hash_matches_d21_f": true,
+        "snapshot_leakage_absent": true,
+        "snapshot_sha256": "5e2ed076aa19bb05d6d523ac6ece9ebfd5b9db8df076f6fe3fee918c2e71bf93",
+        "source_paths_present": true
+      }
+    },
+    "workload_boundary_criterion_unchanged": true
+  },
+  "isolation": {
+    "ground_truth_modified": false,
+    "production_skill_modified": false,
+    "scored_runs": 0,
+    "seed_workload_boundary_criterion_modified": false,
+    "snapshots_modified": false,
+    "structured_evidence_extractor_modified": false,
+    "validated_deployment_criterion_modified": false
+  },
+  "model": "local-qwen/qwen-35b-a3b",
+  "probe": "D21-R-final-real-repository-topology-regression",
+  "runs": [],
+  "smoke": {
+    "checks": {
+      "evidence_readable": true,
+      "fixture_exists": true,
+      "input_ready": true,
+      "opencode_available": true,
+      "provider_key_available": true,
+      "snapshot_unchanged": true,
+      "terminal_response": false
+    },
+    "elapsed_ms": 66657,
+    "fixture": "repo-01",
+    "model": "local-qwen/qwen-35b-a3b",
+    "model_output": "model-output.txt",
+    "probe": "D21-R-host-readiness-smoke",
+    "prompt": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return one short acknowledgement and then stop.",
+    "reason": "OpenCode did not persist a terminal preflight response",
+    "status": "HARNESS_FAILURE",
+    "terminal_trace": "terminal.log"
+  },
+  "summary": {}
+}

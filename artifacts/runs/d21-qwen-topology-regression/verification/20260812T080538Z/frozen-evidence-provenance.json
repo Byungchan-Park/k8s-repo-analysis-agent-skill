@@ -1,0 +1,9 @@
+{
+  "copied_frozen_evidence_sha256": "30192770ed203322f80e68d376e3d458d4f07af2fc4dfba38f396d38df297490",
+  "frozen_before_first_run": true,
+  "frozen_evidence_file": "regenerated-evidence.json",
+  "frozen_evidence_sha256": "30192770ed203322f80e68d376e3d458d4f07af2fc4dfba38f396d38df297490",
+  "source_d21_f_run": "artifacts/runs/d21-f-generic-identity-runtime-ownership-evidence/20260812T074413Z",
+  "validation_classification": "IDENTITY_AND_OWNERSHIP_EVIDENCE_READY",
+  "validation_summary_sha256": "fdddad0bd14cbfecc09283ea185e7ffd93e2b3f914a3149ab6b2df52f91e692a"
+}
