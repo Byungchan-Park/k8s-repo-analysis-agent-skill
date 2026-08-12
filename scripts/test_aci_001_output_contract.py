@@ -153,6 +153,27 @@ class OutputContractScreenTests(unittest.TestCase):
         )
         self.assertIn("object", error)
 
+    def test_structured_preflight_accepts_current_info_structured_object(self):
+        response = {
+            "info": {
+                "finish": "tool-calls",
+                "structured": {"deployment_model": {}},
+            },
+            "parts": [{"type": "tool", "state": {"input": {"deployment_model": {}}}}],
+        }
+        self.assertIsNone(
+            runner.preflight_response_error(
+                "structured_intermediate", response, fixture_intact=True
+            )
+        )
+
+    def test_structured_object_selector_retains_legacy_field(self):
+        payload = {"deployment_model": {}}
+        self.assertIs(runner.structured_response_object({"structured": payload}), payload)
+        self.assertIs(
+            runner.structured_response_object({"structured_output": payload}), payload
+        )
+
     def test_structured_preflight_prompt_requests_the_transport_schema_object(self):
         prompt = runner.preflight_prompt("structured_intermediate")
         self.assertIn("Do not inspect the repository or use tools.", prompt)

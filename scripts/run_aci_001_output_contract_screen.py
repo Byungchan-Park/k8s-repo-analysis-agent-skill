@@ -335,6 +335,17 @@ def _freeform_text(response: dict[str, object]) -> str:
     )
 
 
+def structured_response_object(info: object) -> dict[str, object] | None:
+    """Select the provider structured object from OpenCode's terminal info."""
+    if not isinstance(info, dict):
+        return None
+    current = info.get("structured")
+    if isinstance(current, dict):
+        return current
+    legacy = info.get("structured_output")
+    return legacy if isinstance(legacy, dict) else None
+
+
 def preflight_response_error(condition: str, response: dict[str, object], *, fixture_intact: bool) -> str | None:
     """Return why a preflight response is not a successful terminal result."""
     if not fixture_intact:
@@ -352,8 +363,8 @@ def preflight_response_error(condition: str, response: dict[str, object], *, fix
     if condition == "structured_intermediate":
         if info.get("structured_output_error"):
             return f"structured output error: {info['structured_output_error']}"
-        if not isinstance(info.get("structured_output"), dict):
-            return "info.structured_output is not an object"
+        if structured_response_object(info) is None:
+            return "info.structured or info.structured_output is not an object"
     elif not _freeform_text(response).strip():
         return "free-form preflight returned no textual terminal response"
     return None
@@ -444,7 +455,7 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
         write_json(directory / "raw-response.json", response)
         info = response["info"]
         if condition == "structured_intermediate":
-            raw = info.get("structured_output") if isinstance(info, dict) else None
+            raw = structured_response_object(info)
             finalization = finalize_structured(raw, directory)
         else:
             finalization = finalize_freeform(_freeform_text(response), directory)
