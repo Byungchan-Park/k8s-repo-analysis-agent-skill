@@ -1,0 +1,45 @@
+deployment_model:
+  application:
+    name: aci-001-eval
+  process_candidates:
+  - id: process-1
+    disposition: accepted
+    start_definition:
+      status: unknown
+      value: null
+      rationale: No Kubernetes manifests found in repository
+      evidence: []
+    rejection_reason: null
+  workload_units:
+  - id: workload-1
+    process_ids:
+    - process-1
+    boundary:
+      status: inferred
+      rationale: No observed boundaries, single process unit assumed
+      evidence: []
+    workload_type:
+      status: inferred
+      value: unknown
+      rationale: No deployment type information available
+      evidence: []
+    pod:
+      containers:
+      - name: default
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - deployment type
+    - workload boundaries
+    - process count
+    - exposure
+  relationships: []
+  external_dependencies: []
+  model_status: needs_boundary_evidence

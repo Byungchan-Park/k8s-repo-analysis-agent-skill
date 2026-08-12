@@ -83,6 +83,48 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
         )
         self.assertTrue(score["eligible_for_accuracy_scoring"])
         self.assertTrue(score["exact_workload_set_match"])
+        self.assertTrue(score["exact_external_dependency_set_match"])
+
+    def test_score_final_payload_detects_extra_external_dependency(self):
+        score = contract.score_final_payload(
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api\n"
+            "      workload_type: {value: Deployment}\n"
+            "    - id: queue-worker\n"
+            "      workload_type: {value: Deployment}\n"
+            "  external_dependencies: [redis, postgres]\n",
+            "api-worker",
+        )
+        self.assertFalse(score["exact_external_dependency_set_match"])
+
+    def test_score_final_payload_can_use_a_frozen_truth_file(self):
+        with TemporaryDirectory() as temporary_directory:
+            truth_path = Path(temporary_directory) / "api-worker.json"
+            truth_path.write_text(
+                json.dumps(
+                    {
+                        "expected_workloads": {
+                            "api": {"aliases": [], "controller": "Deployment"}
+                        },
+                        "external_dependencies": [],
+                        "forbidden_inferences": [],
+                        "must_not_be_workloads": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            score = contract.score_final_payload(
+                "deployment_model:\n"
+                "  workload_units:\n"
+                "    - id: api\n"
+                "      workload_type: {value: Deployment}\n"
+                "  external_dependencies: []\n",
+                "api-worker",
+                truth_path=truth_path,
+            )
+        self.assertTrue(score["exact_workload_set_match"])
+        self.assertTrue(score["exact_external_dependency_set_match"])
 
 
 class OutputContractScreenTests(unittest.TestCase):
@@ -287,6 +329,89 @@ class OutputContractScreenTests(unittest.TestCase):
         )
         self.assertEqual(score["status"], "MODEL_FAILURE")
         self.assertFalse(score["eligible_for_accuracy_scoring"])
+
+    def test_primary_marks_schema_valid_semantic_regression_as_model_failure(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            args = argparse.Namespace(run_root=root, opencode="opencode", timeout=1)
+            semantic_regression = {
+                "status": "PASS",
+                "eligible_for_accuracy_scoring": True,
+                "exact_workload_set_match": False,
+                "controller_type_accuracy": 0.0,
+                "external_dependency_classification_accuracy": 0.0,
+                "exact_external_dependency_set_match": False,
+            }
+            with (
+                patch.object(runner, "RUNTIME_ROOT", root / "runtime"),
+                patch.object(
+                    runner,
+                    "_fixture_integrity",
+                    side_effect=[(True, {"phase": "before"}), (True, {"phase": "after"})],
+                ),
+                patch.object(runner, "_start_server", return_value=(None, "http://unused")),
+                patch.object(
+                    runner,
+                    "_session_prompt",
+                    return_value=(
+                        {"parts": [{"type": "text", "text": "prompt"}]},
+                        {
+                            "info": {"finish": "stop"},
+                            "parts": [{"type": "text", "text": "deployment_model: {}\n"}],
+                        },
+                    ),
+                ),
+                patch.object(runner, "validate_canonical_yaml", return_value=(True, "VALID")),
+                patch.object(runner, "score_final_payload", return_value=semantic_regression),
+            ):
+                result = runner.run_primary("freeform_normalized", 1, root / "frozen", args)
+            score_record = json.loads(
+                (root / "freeform_normalized" / "repeat-01" / "semantic-score.json").read_text(encoding="utf-8")
+            )
+        self.assertEqual(result["status"], "MODEL_FAILURE")
+        self.assertIn("semantic", result["reason"])
+        self.assertEqual(score_record["status"], "MODEL_FAILURE")
+        self.assertFalse(score_record["eligible_for_accuracy_scoring"])
+
+    def test_rescore_saved_run_reclassifies_semantic_regressions_without_provider_calls(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            for condition in runner.CONDITIONS:
+                preflight = root / "preflight" / condition
+                preflight.mkdir(parents=True)
+                (preflight / "result.json").write_text(
+                    json.dumps({"condition": condition, "status": "PASS"}), encoding="utf-8"
+                )
+                for repeat in range(1, runner.REPEATS + 1):
+                    output = root / condition / f"repeat-{repeat:02d}"
+                    output.mkdir(parents=True)
+                    (output / "final-output.yaml").write_text("deployment_model: {}\n", encoding="utf-8")
+                    (output / "run.json").write_text(
+                        json.dumps({"condition": condition, "repeat": repeat, "status": "PASS"}),
+                        encoding="utf-8",
+                    )
+
+            def semantic_regression(*_args, **_kwargs):
+                return {
+                    "status": "PASS",
+                    "eligible_for_accuracy_scoring": True,
+                    "exact_workload_set_match": False,
+                    "controller_type_accuracy": 0.0,
+                    "exact_external_dependency_set_match": False,
+                }
+
+            with (
+                patch.object(runner, "validate_canonical_yaml", return_value=(True, "VALID")),
+                patch.object(runner, "score_final_payload", side_effect=semantic_regression),
+            ):
+                report = runner.rescore_saved_run(root)
+            row = json.loads(
+                (root / "structured_intermediate" / "repeat-01" / "run.json").read_text(encoding="utf-8")
+            )
+        self.assertEqual(report["classification"], "MODEL_FAILURE")
+        self.assertEqual(report["scored_primary_trajectories"], 4)
+        self.assertEqual(row["original_runtime_status"], "PASS")
+        self.assertEqual(row["status"], "MODEL_FAILURE")
 
     def test_missing_provider_key_is_unavailable(self):
         with TemporaryDirectory() as temporary_directory:

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "parts": [
+    {
+      "text": "This is a harness preflight. Return one short acknowledgement and stop.",
+      "type": "text"
+    }
+  ]
+}

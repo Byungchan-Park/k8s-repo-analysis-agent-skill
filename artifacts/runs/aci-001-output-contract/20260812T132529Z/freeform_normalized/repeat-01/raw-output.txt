@@ -1,0 +1,16 @@
+deployment_model:
+  application:
+    name: "fixture"
+  process_candidates:
+    - id: "no-candidates-identified"
+      disposition: "rejected"
+      start_definition:
+        status: "insufficient_evidence"
+        value: null
+        rationale: "No Kubernetes manifests or deployment files found in the repository. No process candidates can be identified without configuration evidence."
+        evidence: []
+      rejection_reason: "No deployment files or manifest evidence found in the repository to support any process candidate"
+  workload_units: []
+  relationships: []
+  external_dependencies: []
+  model_status: "insufficient_evidence"

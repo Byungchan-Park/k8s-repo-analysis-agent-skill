@@ -1,0 +1,40 @@
+deployment_model:
+  application:
+    name: "fixture"
+  process_candidates:
+    - id: "web-app"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: null
+        rationale: "No deployment artifacts found, inferring a single process from repository name and structure"
+        evidence: []
+      rejection_reason: null
+  workload_units:
+    - id: "web-app"
+      process_ids: ["web-app"]
+      boundary:
+        status: "inferred"
+        rationale: "No clear boundaries between components, defaulting to a single unit"
+        evidence: []
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Default type for stateless applications with no stateful requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "app"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["No manifest files found to determine actual configuration"]
+  relationships: []
+  external_dependencies: []
+  model_status: "needs_boundary_evidence"

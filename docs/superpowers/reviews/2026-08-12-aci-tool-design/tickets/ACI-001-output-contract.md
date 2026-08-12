@@ -1,7 +1,7 @@
 # ACI-001 — Enforce the machine-readable output contract
 
 **Priority:** P0  
-**State:** Proposed  
+**State:** Screen complete — no output-path candidate selected
 **Type:** Vertical slice  
 **Dependencies:** None
 
@@ -58,6 +58,44 @@ without the separately required evidence.
 
 The experiment definition is
 `docs/superpowers/specs/2026-08-12-aci-001-output-contract-e2e-design.md`.
+
+## Screen result — 2026-08-12
+
+Host-executed condition preflights passed for both output transports. The
+scored run is retained at
+`artifacts/runs/aci-001-output-contract/20260812T132529Z/`. It contains
+exactly four scored primary trajectories (two per condition), one prompt
+request per trajectory, `retryCount: 0` for structured output, and no repair
+or correction prompt.
+
+| Condition | Schema-valid final payloads | Semantically exact trajectories | Result |
+| --- | ---: | ---: | --- |
+| `structured_intermediate` | 2 / 2 | 0 / 2 | Reject |
+| `freeform_normalized` | 1 / 2 | 0 / 2 | Reject |
+
+The initial row status mistakenly treated canonical YAML validity as task
+success. The runner now requires exact workload set, controller
+classification, and external-dependency set matches. The retained responses
+were deterministically rescored with zero provider calls; the raw response and
+its initial status remain preserved as `original_runtime_status`.
+
+No primary trace contains a repository-read or repository-search tool event.
+That is a diagnostic observation, not a prescribed tool sequence: it shows
+that this screen did not establish a semantically successful baseline from
+which to isolate output serialization.
+
+## Decision
+
+Do not promote either output path. The result is a model-failure screen, not a
+harness failure, but it is **inconclusive for choosing a serialization
+strategy** because neither candidate preserved the actual Deployment Model.
+It does not support a decision about MCP adoption, a different coding harness,
+Pi, or general repository-shape behavior.
+
+Before repeating this ablation, establish a representative task/baseline that
+can produce a semantically correct Deployment Model while retaining traces as
+diagnostics for evidence acquisition. Do not turn a single observed tool
+sequence into a fixed orchestration rule.
 
 ## Acceptance criteria
 

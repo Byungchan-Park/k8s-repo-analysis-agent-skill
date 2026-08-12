@@ -149,6 +149,10 @@ def _fixture_integrity(frozen: Path) -> tuple[bool, dict[str, object]]:
     return current == expected, current
 
 
+def _frozen_truth_path(frozen: Path) -> Path:
+    return frozen.parent / "ground-truth" / f"{FIXTURE}.json"
+
+
 def finalize_freeform(raw: str, output: Path) -> dict[str, object]:
     """Persist raw free-form output before applying the deterministic boundary."""
     output.mkdir(parents=True, exist_ok=True)
@@ -172,6 +176,46 @@ def finalize_structured(raw: object, output: Path) -> dict[str, object]:
     payload = render_structured_intermediate(raw)
     (output / "final-output.yaml").write_text(payload, encoding="utf-8")
     return {"normalization_rule": "STRUCTURED_JSON_TO_YAML", "normalization_error": None, "final_payload_available": True}
+
+
+def semantic_contract_passes(score: dict[str, object]) -> bool:
+    """Require the frozen-truth outcome, not only a schema-valid payload."""
+    return (
+        score.get("eligible_for_accuracy_scoring") is True
+        and score.get("exact_workload_set_match") is True
+        and score.get("controller_type_accuracy") == 1.0
+        and score.get("exact_external_dependency_set_match") is True
+    )
+
+
+def semantic_contract_failure_reason(score: dict[str, object]) -> str:
+    failed = []
+    if score.get("exact_workload_set_match") is not True:
+        failed.append("workload set")
+    if score.get("controller_type_accuracy") != 1.0:
+        failed.append("controller classification")
+    if score.get("exact_external_dependency_set_match") is not True:
+        failed.append("external dependency classification")
+    return "semantic score did not preserve frozen truth: " + ", ".join(failed)
+
+
+def apply_semantic_outcome_gate(valid: bool, score: dict[str, object]) -> tuple[str, str | None]:
+    """Return the task outcome after schema and frozen-truth checks."""
+    semantic_pass = valid and semantic_contract_passes(score)
+    score["semantic_contract_pass"] = semantic_pass
+    if semantic_pass:
+        return "PASS", None
+    reason = (
+        semantic_contract_failure_reason(score)
+        if valid
+        else "canonical payload validation failed"
+    )
+    score.update(
+        status="MODEL_FAILURE",
+        eligible_for_accuracy_scoring=False,
+        outcome_reason=reason,
+    )
+    return "MODEL_FAILURE", reason
 
 
 def summarize(results: list[dict[str, object]], preflights: list[dict[str, object]]) -> dict[str, object]:
@@ -488,12 +532,24 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
             payload = payload_path.read_text(encoding="utf-8")
             valid, validation_output = validate_canonical_yaml(payload)
             validation = {"valid": valid, "output": validation_output}
-            outcome_status = "PASS" if valid else "MODEL_FAILURE"
-            score = score_final_payload(payload, FIXTURE, status=outcome_status)
+            score = score_final_payload(
+                payload,
+                FIXTURE,
+                status="PASS" if valid else "MODEL_FAILURE",
+                truth_path=_frozen_truth_path(frozen),
+            )
+            outcome_status, reason = apply_semantic_outcome_gate(valid, score)
+            if reason is not None:
+                row["reason"] = reason
             row["status"] = outcome_status
         else:
             validation = {"valid": False, "output": finalization.get("normalization_error")}
-            score = {"status": "MODEL_FAILURE", "eligible_for_accuracy_scoring": False, "reason": "no final payload"}
+            score = {
+                "status": "MODEL_FAILURE",
+                "eligible_for_accuracy_scoring": False,
+                "semantic_contract_pass": False,
+                "reason": "no final payload",
+            }
             row["status"] = "MODEL_FAILURE"
         row["finalization"] = finalization
     except Exception as error:
@@ -513,13 +569,83 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
     return row
 
 
+def rescore_saved_run(run_root: Path) -> dict[str, object]:
+    """Reapply the outcome gate to saved primary artifacts without provider calls."""
+    run_root = Path(run_root)
+    preflights = [
+        json.loads((run_root / "preflight" / condition / "result.json").read_text(encoding="utf-8"))
+        for condition in CONDITIONS
+    ]
+    results: list[dict[str, object]] = []
+    for condition in CONDITIONS:
+        for repeat in range(1, REPEATS + 1):
+            directory = run_root / condition / f"repeat-{repeat:02d}"
+            row = json.loads((directory / "run.json").read_text(encoding="utf-8"))
+            original_status = row.get("status")
+            if original_status in {"HARNESS_FAILURE", "UNAVAILABLE"}:
+                results.append(row)
+                continue
+            payload_path = directory / "final-output.yaml"
+            if payload_path.is_file():
+                payload = payload_path.read_text(encoding="utf-8")
+                valid, validation_output = validate_canonical_yaml(payload)
+                validation = {"valid": valid, "output": validation_output}
+                score = score_final_payload(
+                    payload,
+                    FIXTURE,
+                    status="PASS" if valid else "MODEL_FAILURE",
+                    truth_path=run_root / "frozen-input" / "ground-truth" / f"{FIXTURE}.json",
+                )
+                status, reason = apply_semantic_outcome_gate(valid, score)
+            else:
+                validation = {"valid": False, "output": "no final payload"}
+                score = {
+                    "status": "MODEL_FAILURE",
+                    "eligible_for_accuracy_scoring": False,
+                    "semantic_contract_pass": False,
+                    "reason": "no final payload",
+                }
+                status, reason = "MODEL_FAILURE", "no final payload"
+            row.setdefault("original_runtime_status", original_status)
+            row["status"] = status
+            row["post_run_rescore"] = {
+                "method": "schema_and_frozen_truth_outcome_gate",
+                "provider_calls": 0,
+            }
+            if reason is None:
+                row.pop("reason", None)
+            else:
+                row["reason"] = reason
+            write_json(directory / "validation.json", validation)
+            write_json(directory / "semantic-score.json", score)
+            write_json(directory / "run.json", row)
+            results.append(row)
+    report = summarize(results, preflights)
+    report["post_run_rescore"] = {
+        "method": "schema_and_frozen_truth_outcome_gate",
+        "provider_calls": 0,
+    }
+    write_json(run_root / "run-summary.json", report)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight-only", action="store_true")
+    parser.add_argument(
+        "--rescore-run",
+        type=Path,
+        metavar="RUN_ROOT",
+        help="reapply the deterministic outcome gate to a saved run without provider calls",
+    )
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts" / "runs" / "aci-001-output-contract")
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--opencode", default="opencode")
     args = parser.parse_args(argv)
+    if args.rescore_run is not None:
+        report = rescore_saved_run(args.rescore_run)
+        print(json.dumps({"run_root": str(args.rescore_run), **report}, ensure_ascii=False))
+        return 0 if report["classification"] != "HARNESS_FAILURE" else 2
     args.run_root = args.output_dir.resolve() / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     freeze_input(args.run_root)
     frozen = args.run_root / "frozen-input" / "fixture"

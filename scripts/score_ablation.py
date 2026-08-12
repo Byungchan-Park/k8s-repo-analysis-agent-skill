@@ -81,10 +81,12 @@ def count_forbidden(text: str, terms: list[str]) -> int:
     return sum(bool(re.search(re.escape(term.lower()), lowered)) for term in terms)
 
 
-def score(run: Path) -> dict[str, Any]:
+def score(run: Path, *, truth_path: Path | None = None) -> dict[str, Any]:
     metadata = json.loads((run / "run.json").read_text(encoding="utf-8"))
     fixture = metadata["fixture"]
-    truth = json.loads((EVALS / "ground-truth" / f"{fixture}.json").read_text(encoding="utf-8"))
+    if truth_path is None:
+        truth_path = EVALS / "ground-truth" / f"{fixture}.json"
+    truth = json.loads(Path(truth_path).read_text(encoding="utf-8"))
     text = (run / "model-output.txt").read_text(encoding="utf-8")
     model, parse_error = load_model(text)
     expected = set(truth["expected_workloads"])
@@ -113,6 +115,7 @@ def score(run: Path) -> dict[str, Any]:
         "exact_workload_set_match": actual == expected, "controller_type_accuracy": controller_accuracy,
         "fabricated_workload_count": len(actual - expected), "missed_workload_count": len(expected - actual),
         "external_dependency_classification_accuracy": external_accuracy,
+        "exact_external_dependency_set_match": external == expected_external,
         "same_pod_sidecar_misclassification_count": sidecar,
         "statefulset_false_positive_count": stateful,
         "unsupported_deployment_claim_count": forbidden,

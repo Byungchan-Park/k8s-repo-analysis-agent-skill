@@ -1,0 +1,335 @@
+{
+  "classification": "MODEL_FAILURE",
+  "model_denominators": {
+    "freeform_normalized": 2,
+    "structured_intermediate": 2
+  },
+  "post_run_rescore": {
+    "method": "schema_and_frozen_truth_outcome_gate",
+    "provider_calls": 0
+  },
+  "preflights": [
+    {
+      "checks": {
+        "fixture_integrity": true,
+        "fixture_integrity_after_response": true,
+        "input_ready": true,
+        "opencode_available": true,
+        "provider_credential_available": true,
+        "structured_output": true,
+        "terminal_response": true
+      },
+      "condition": "structured_intermediate",
+      "fixture_hash_after_response": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "prompt_requests": 1,
+      "reason": null,
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "fixture_integrity": true,
+        "fixture_integrity_after_response": true,
+        "input_ready": true,
+        "opencode_available": true,
+        "provider_credential_available": true,
+        "structured_output": true,
+        "terminal_response": true
+      },
+      "condition": "freeform_normalized",
+      "fixture_hash_after_response": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "prompt_requests": 1,
+      "reason": null,
+      "status": "PASS"
+    }
+  ],
+  "provider_call_cap": null,
+  "results": [
+    {
+      "condition": "structured_intermediate",
+      "finalization": {
+        "final_payload_available": true,
+        "normalization_error": null,
+        "normalization_rule": "STRUCTURED_JSON_TO_YAML"
+      },
+      "fixture": "api-worker",
+      "fixture_hash_after": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "original_runtime_status": "PASS",
+      "post_run_rescore": {
+        "method": "schema_and_frozen_truth_outcome_gate",
+        "provider_calls": 0
+      },
+      "prompt_requests": 1,
+      "reason": "semantic score did not preserve frozen truth: workload set, controller classification, external dependency classification",
+      "repeat": 1,
+      "status": "MODEL_FAILURE"
+    },
+    {
+      "condition": "structured_intermediate",
+      "finalization": {
+        "final_payload_available": true,
+        "normalization_error": null,
+        "normalization_rule": "STRUCTURED_JSON_TO_YAML"
+      },
+      "fixture": "api-worker",
+      "fixture_hash_after": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "original_runtime_status": "PASS",
+      "post_run_rescore": {
+        "method": "schema_and_frozen_truth_outcome_gate",
+        "provider_calls": 0
+      },
+      "prompt_requests": 1,
+      "reason": "semantic score did not preserve frozen truth: workload set, controller classification, external dependency classification",
+      "repeat": 2,
+      "status": "MODEL_FAILURE"
+    },
+    {
+      "condition": "freeform_normalized",
+      "finalization": {
+        "final_payload_available": true,
+        "normalization_error": null,
+        "normalization_rule": "RAW_VALID_YAML"
+      },
+      "fixture": "api-worker",
+      "fixture_hash_after": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "original_runtime_status": "MODEL_FAILURE",
+      "post_run_rescore": {
+        "method": "schema_and_frozen_truth_outcome_gate",
+        "provider_calls": 0
+      },
+      "prompt_requests": 1,
+      "reason": "canonical payload validation failed",
+      "repeat": 1,
+      "status": "MODEL_FAILURE"
+    },
+    {
+      "condition": "freeform_normalized",
+      "finalization": {
+        "final_payload_available": true,
+        "normalization_error": null,
+        "normalization_rule": "RAW_VALID_YAML"
+      },
+      "fixture": "api-worker",
+      "fixture_hash_after": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "fixture_hash_before": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "original_runtime_status": "PASS",
+      "post_run_rescore": {
+        "method": "schema_and_frozen_truth_outcome_gate",
+        "provider_calls": 0
+      },
+      "prompt_requests": 1,
+      "reason": "semantic score did not preserve frozen truth: workload set, controller classification, external dependency classification",
+      "repeat": 2,
+      "status": "MODEL_FAILURE"
+    }
+  ],
+  "scored_primary_trajectories": 4
+}

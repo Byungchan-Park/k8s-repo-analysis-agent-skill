@@ -1,0 +1,71 @@
+{
+  "classification": "HARNESS_FAILURE",
+  "model_denominators": null,
+  "preflights": [
+    {
+      "checks": {
+        "fixture_integrity": true,
+        "input_ready": false,
+        "opencode_available": false,
+        "provider_credential_available": true,
+        "structured_output": false,
+        "terminal_response": false
+      },
+      "condition": "structured_intermediate",
+      "fixture_hash": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "reason": "OpenCode executable not found: does-not-exist",
+      "status": "HARNESS_FAILURE"
+    },
+    {
+      "checks": {
+        "fixture_integrity": true,
+        "input_ready": false,
+        "opencode_available": false,
+        "provider_credential_available": true,
+        "structured_output": true,
+        "terminal_response": false
+      },
+      "condition": "freeform_normalized",
+      "fixture_hash": {
+        "frozen_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "frozen_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        },
+        "source_fixture_sha256": {
+          "app/api.py": "4664b07dcbd08c25cdbc169aa1d763b7d499b6d54f9c0747917cd9a3d5684e75",
+          "app/worker.py": "649c9004f5431dfa57c2366ecba3822ed98963f52a9796c3a00cdc67444bdd82",
+          "docker-compose.yml": "c4e5479b2b1c1876aa7577a22e53166be2e693a1fec3d2a98f31dce1187caa9a"
+        },
+        "source_truth_sha256": {
+          "api-worker.json": "99454b4b8bec6bb7e16682b5bbe5417a72f567a3757f986da10971738184cdb2"
+        }
+      },
+      "reason": "OpenCode executable not found: does-not-exist",
+      "status": "HARNESS_FAILURE"
+    }
+  ],
+  "provider_call_cap": null,
+  "results": [],
+  "scored_primary_trajectories": 0
+}

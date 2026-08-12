@@ -1,0 +1,64 @@
+{
+  "deployment_model": {
+    "application": {
+      "name": "aci-001-eval"
+    },
+    "external_dependencies": [],
+    "model_status": "needs_boundary_evidence",
+    "process_candidates": [
+      {
+        "disposition": "accepted",
+        "id": "process-1",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [],
+          "rationale": "No Kubernetes manifests found in repository",
+          "status": "unknown",
+          "value": null
+        }
+      }
+    ],
+    "relationships": [],
+    "workload_units": [
+      {
+        "boundary": {
+          "evidence": [],
+          "rationale": "No observed boundaries, single process unit assumed",
+          "status": "inferred"
+        },
+        "exposure": [],
+        "id": "workload-1",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "default",
+              "ports": [],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "process-1"
+        ],
+        "unknowns": [
+          "deployment type",
+          "workload boundaries",
+          "process count",
+          "exposure"
+        ],
+        "workload_type": {
+          "evidence": [],
+          "rationale": "No deployment type information available",
+          "status": "inferred",
+          "value": "unknown"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 7.15e-05,
+    "finish": "stop",
+    "id": "msg_ff6282f34001Ecc9P0bdg13l1d",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff627decc001X4U6Yl7APCXes1",
+    "path": {
+      "cwd": "C:\\Users\\박병찬\\Desktop\\aci-001-eval\\artifacts\\runs\\aci-001-output-contract\\20260812T132529Z\\frozen-input\\fixture",
+      "root": "C:\\Users\\박병찬\\Desktop\\aci-001-eval"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_009d821f1ffeYKinzNGmqLU04G",
+    "time": {
+      "completed": 1786541261053,
+      "created": 1786541256500
+    },
+    "tokens": {
+      "cache": {
+        "read": 6320,
+        "write": 0
+      },
+      "input": 26,
+      "output": 260,
+      "reasoning": 0,
+      "total": 6606
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff62835e8001EwNxlrGalAP59j",
+      "messageID": "msg_ff6282f34001Ecc9P0bdg13l1d",
+      "sessionID": "ses_009d821f1ffeYKinzNGmqLU04G",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff62835eb001nVKsUdPeX9IyM9",
+      "messageID": "msg_ff6282f34001Ecc9P0bdg13l1d",
+      "sessionID": "ses_009d821f1ffeYKinzNGmqLU04G",
+      "text": "deployment_model:\n  application:\n    name: \"fixture\"\n  process_candidates:\n    - id: \"web-app\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"inferred\"\n        value: null\n        rationale: \"No deployment artifacts found, inferring a single process from repository name and structure\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"web-app\"\n      process_ids: [\"web-app\"]\n      boundary:\n        status: \"inferred\"\n        rationale: \"No clear boundaries between components, defaulting to a single unit\"\n        evidence: []\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Default type for stateless applications with no stateful requirements\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"app\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"No manifest files found to determine actual configuration\"]\n  relationships: []\n  external_dependencies: []\n  model_status: \"needs_boundary_evidence\"",
+      "time": {
+        "end": 1786541259806,
+        "start": 1786541258219
+      },
+      "type": "text"
+    },
+    {
+      "cost": 7.15e-05,
+      "id": "prt_ff6283eb5001u165BCJ384XDZ7",
+      "messageID": "msg_ff6282f34001Ecc9P0bdg13l1d",
+      "reason": "stop",
+      "sessionID": "ses_009d821f1ffeYKinzNGmqLU04G",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "tokens": {
+        "cache": {
+          "read": 6320,
+          "write": 0
+        },
+        "input": 26,
+        "output": 260,
+        "reasoning": 0,
+        "total": 6606
+      },
+      "type": "step-finish"
+    }
+  ]
+}

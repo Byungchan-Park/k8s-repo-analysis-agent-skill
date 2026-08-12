@@ -1,0 +1,208 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.00017475,
+    "finish": "tool-calls",
+    "id": "msg_ff626db390012N1wTDWsPZ0iJD",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff626d92600176qzDhafu5hr4T",
+    "path": {
+      "cwd": "C:\\Users\\박병찬\\Desktop\\aci-001-eval\\artifacts\\runs\\aci-001-output-contract\\20260812T132529Z\\frozen-input\\fixture",
+      "root": "C:\\Users\\박병찬\\Desktop\\aci-001-eval"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_009d92765ffefqCHswp4N7igx1",
+    "structured": {
+      "deployment_model": {
+        "application": {
+          "name": "aci-001-eval"
+        },
+        "external_dependencies": [],
+        "model_status": "needs_boundary_evidence",
+        "process_candidates": [
+          {
+            "disposition": "accepted",
+            "id": "process-1",
+            "rejection_reason": null,
+            "start_definition": {
+              "evidence": [],
+              "rationale": "No Kubernetes manifests found in repository",
+              "status": "unknown",
+              "value": null
+            }
+          }
+        ],
+        "relationships": [],
+        "workload_units": [
+          {
+            "boundary": {
+              "evidence": [],
+              "rationale": "No observed boundaries, single process unit assumed",
+              "status": "inferred"
+            },
+            "exposure": [],
+            "id": "workload-1",
+            "pod": {
+              "containers": [
+                {
+                  "build": null,
+                  "config": [],
+                  "health": null,
+                  "name": "default",
+                  "ports": [],
+                  "runtime": null,
+                  "secrets": [],
+                  "start": null,
+                  "storage": []
+                }
+              ]
+            },
+            "process_ids": [
+              "process-1"
+            ],
+            "unknowns": [
+              "deployment type",
+              "workload boundaries",
+              "process count",
+              "exposure"
+            ],
+            "workload_type": {
+              "evidence": [],
+              "rationale": "No deployment type information available",
+              "status": "inferred",
+              "value": "unknown"
+            }
+          }
+        ]
+      }
+    },
+    "time": {
+      "completed": 1786541181392,
+      "created": 1786541169465
+    },
+    "tokens": {
+      "cache": {
+        "read": 5632,
+        "write": 0
+      },
+      "input": 405,
+      "output": 294,
+      "reasoning": 0,
+      "total": 6331
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff626fc4d001lKf7OXWaJVMttD",
+      "messageID": "msg_ff626db390012N1wTDWsPZ0iJD",
+      "sessionID": "ses_009d92765ffefqCHswp4N7igx1",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "type": "step-start"
+    },
+    {
+      "callID": "uvxvi646k5",
+      "id": "prt_ff626fc990013hdKctYFgJMmjv",
+      "messageID": "msg_ff626db390012N1wTDWsPZ0iJD",
+      "sessionID": "ses_009d92765ffefqCHswp4N7igx1",
+      "state": {
+        "input": {
+          "deployment_model": {
+            "application": {
+              "name": "aci-001-eval"
+            },
+            "external_dependencies": [],
+            "model_status": "needs_boundary_evidence",
+            "process_candidates": [
+              {
+                "disposition": "accepted",
+                "id": "process-1",
+                "rejection_reason": null,
+                "start_definition": {
+                  "evidence": [],
+                  "rationale": "No Kubernetes manifests found in repository",
+                  "status": "unknown",
+                  "value": null
+                }
+              }
+            ],
+            "relationships": [],
+            "workload_units": [
+              {
+                "boundary": {
+                  "evidence": [],
+                  "rationale": "No observed boundaries, single process unit assumed",
+                  "status": "inferred"
+                },
+                "exposure": [],
+                "id": "workload-1",
+                "pod": {
+                  "containers": [
+                    {
+                      "build": null,
+                      "config": [],
+                      "health": null,
+                      "name": "default",
+                      "ports": [],
+                      "runtime": null,
+                      "secrets": [],
+                      "start": null,
+                      "storage": []
+                    }
+                  ]
+                },
+                "process_ids": [
+                  "process-1"
+                ],
+                "unknowns": [
+                  "deployment type",
+                  "workload boundaries",
+                  "process count",
+                  "exposure"
+                ],
+                "workload_type": {
+                  "evidence": [],
+                  "rationale": "No deployment type information available",
+                  "status": "inferred",
+                  "value": "unknown"
+                }
+              }
+            ]
+          }
+        },
+        "metadata": {
+          "valid": true
+        },
+        "output": "Structured output captured successfully.",
+        "status": "completed",
+        "time": {
+          "end": 1786541179803,
+          "start": 1786541179793
+        },
+        "title": "Structured Output"
+      },
+      "tool": "StructuredOutput",
+      "type": "tool"
+    },
+    {
+      "cost": 0.00017475,
+      "id": "prt_ff62706f6001TBWbgut7eKBPMj",
+      "messageID": "msg_ff626db390012N1wTDWsPZ0iJD",
+      "reason": "tool-calls",
+      "sessionID": "ses_009d92765ffefqCHswp4N7igx1",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "tokens": {
+        "cache": {
+          "read": 5632,
+          "write": 0
+        },
+        "input": 405,
+        "output": 294,
+        "reasoning": 0,
+        "total": 6331
+      },
+      "type": "step-finish"
+    }
+  ]
+}

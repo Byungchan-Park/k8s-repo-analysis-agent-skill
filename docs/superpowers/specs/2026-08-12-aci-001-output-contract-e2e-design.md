@@ -114,6 +114,19 @@ failures. Harness failures are excluded from model-performance denominators.
 Even a provisional result is not a general architecture decision. Confirm it
 against at least one contrasting repository shape before production promotion.
 
+## Observed screen limitation — 2026-08-12
+
+The completed `api-worker` screen did not meet the semantic-success premise
+needed to isolate output serialization: neither condition produced an exact
+Deployment Model in its two primary trajectories. The retained primary traces
+contain no repository-read or repository-search tool event. This is evidence
+that the screen cannot attribute the failures to the final-output transport;
+it is not evidence that every future agent must follow one fixed read sequence.
+
+Accordingly, no output path is selected from this screen. A repeat must first
+establish a representative semantically successful baseline, then compare the
+two output transports without adding repair or changing the agent loop.
+
 ## Harness contingency
 
 An alternative coding harness CLI may be evaluated only after the

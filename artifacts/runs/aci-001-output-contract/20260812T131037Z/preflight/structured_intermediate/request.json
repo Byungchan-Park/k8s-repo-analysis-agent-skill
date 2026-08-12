@@ -1,0 +1,37 @@
+{
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "outputFormat": {
+    "retryCount": 0,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment_model": {
+          "additionalProperties": true,
+          "required": [
+            "application",
+            "process_candidates",
+            "workload_units",
+            "relationships",
+            "external_dependencies",
+            "model_status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deployment_model"
+      ],
+      "type": "object"
+    },
+    "type": "json_schema"
+  },
+  "parts": [
+    {
+      "text": "This is a harness preflight. Return one short acknowledgement and stop.",
+      "type": "text"
+    }
+  ]
+}

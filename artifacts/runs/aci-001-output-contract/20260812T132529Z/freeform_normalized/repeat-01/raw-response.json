@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 7.475e-05,
+    "finish": "stop",
+    "id": "msg_ff627c42a0011kmvIbJO2AJRxU",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff6279849001BCzsloHroZE7zZ",
+    "path": {
+      "cwd": "C:\\Users\\박병찬\\Desktop\\aci-001-eval\\artifacts\\runs\\aci-001-output-contract\\20260812T132529Z\\frozen-input\\fixture",
+      "root": "C:\\Users\\박병찬\\Desktop\\aci-001-eval"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_009d86866ffeVp0qhjUmplVdyp",
+    "time": {
+      "completed": 1786541232699,
+      "created": 1786541229099
+    },
+    "tokens": {
+      "cache": {
+        "read": 5776,
+        "write": 0
+      },
+      "input": 164,
+      "output": 135,
+      "reasoning": 0,
+      "total": 6075
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff627c9cd00132e4lG3n4K1Eq3",
+      "messageID": "msg_ff627c42a0011kmvIbJO2AJRxU",
+      "sessionID": "ses_009d86866ffeVp0qhjUmplVdyp",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff627c9d1001C12kR7mNmheO67",
+      "messageID": "msg_ff627c42a0011kmvIbJO2AJRxU",
+      "sessionID": "ses_009d86866ffeVp0qhjUmplVdyp",
+      "text": "deployment_model:\n  application:\n    name: \"fixture\"\n  process_candidates:\n    - id: \"no-candidates-identified\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"insufficient_evidence\"\n        value: null\n        rationale: \"No Kubernetes manifests or deployment files found in the repository. No process candidates can be identified without configuration evidence.\"\n        evidence: []\n      rejection_reason: \"No deployment files or manifest evidence found in the repository to support any process candidate\"\n  workload_units: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"insufficient_evidence\"",
+      "time": {
+        "end": 1786541231391,
+        "start": 1786541230545
+      },
+      "type": "text"
+    },
+    {
+      "cost": 7.475e-05,
+      "id": "prt_ff627cfe10012XnNcdXXEtEBiE",
+      "messageID": "msg_ff627c42a0011kmvIbJO2AJRxU",
+      "reason": "stop",
+      "sessionID": "ses_009d86866ffeVp0qhjUmplVdyp",
+      "snapshot": "c0095acdc099856a6b05655888ee14def1964dc7",
+      "tokens": {
+        "cache": {
+          "read": 5776,
+          "write": 0
+        },
+        "input": 164,
+        "output": 135,
+        "reasoning": 0,
+        "total": 6075
+      },
+      "type": "step-finish"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+deployment_model:
+  application:
+    name: fixture
+  process_candidates:
+  - id: app
+    disposition: accepted
+    start_definition:
+      status: inferred
+      value: null
+      rationale: The app directory contains application code (api.py, worker.py) and
+        a docker-compose.yml file, but no explicit process definition is found. The
+        process is inferred from the structure and the presence of a docker-compose
+        file which likely defines the process.
+      evidence:
+      - /app/api.py
+      - /app/worker.py
+      - /docker-compose.yml
+    rejection_reason: null
+  workload_units:
+  - id: app
+    process_ids:
+    - app
+    boundary:
+      status: inferred
+      rationale: The app directory and its contents (api.py, worker.py) are likely
+        a single independently deployable unit, as they are part of the same service
+        and are managed by a single docker-compose file.
+      evidence:
+      - /app/api.py
+      - /app/worker.py
+      - /docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: The application is a stateless service, and the most common Kubernetes
+        workload type for such services is a Deployment. The presence of a docker-compose
+        file suggests a stateless service that can be containerized and deployed as
+        a Deployment.
+      evidence:
+      - /docker-compose.yml
+    pod:
+      containers:
+      - name: app
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - The exact container image, ports, and other configuration details are not provided,
+      so the container's build, runtime, and other properties are unknown.
+  relationships: []
+  external_dependencies: []
+  model_status: complete_with_unknowns
