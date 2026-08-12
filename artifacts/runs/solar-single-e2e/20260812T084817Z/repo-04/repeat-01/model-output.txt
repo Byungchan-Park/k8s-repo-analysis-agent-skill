@@ -1,0 +1,13 @@
+workloads:
+  - id: fastapi
+    controller: Deployment
+  - id: worker
+    controller: Deployment
+  - id: flower
+    controller: Deployment
+non_workloads: []
+external_dependencies:
+  - id: redis
+    controller: unknown
+
+The `fastapi`, `worker`, and `flower` services are classified as repository-owned application workloads based on evidence showing they have local build contexts and runtime definitions tied to repository files (docker-compose.yml, Dockerfile, celery_app/Dockerfile, main.py). The `redis` service is an external dependency since it uses a third-party image without local implementation or build definitions. All identified workloads lack finite execution signals or stateful lifecycle requirements, meeting criteria for Kubernetes Deployment classification.
