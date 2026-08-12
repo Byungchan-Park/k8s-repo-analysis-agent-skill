@@ -1,0 +1,126 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work
+  external_dependencies:
+  - id: redis
+    process_ids: []
+    disposition: accepted
+    start_definition:
+      status: not_applicable
+      value: null
+      rationale: redis is an external dependency (third-party image-only infrastructure)
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+  model_status: complete_with_unknowns
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.api
+      rationale: Service command from docker-compose.yml
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: null
+  - id: worker
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.worker
+      rationale: Service command from docker-compose.yml
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: null
+  - id: redis
+    disposition: rejected
+    start_definition:
+      status: not_applicable
+      value: null
+      rationale: redis is an external dependency (third-party image-only infrastructure)
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: External dependency
+  relationships:
+  - source: api
+    target: redis
+    type: depends_on
+    evidence:
+    - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+  - source: worker
+    target: redis
+    type: depends_on
+    evidence:
+    - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: inferred
+      rationale: api and worker are separate Compose services with distinct long-running
+        commands
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Represented as a Compose service with a long-running process
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports:
+        - name: http
+          port: 8000
+          protocol: TCP
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure:
+    - name: http
+      port: 8000
+      type: http
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - health
+  - id: worker
+    process_ids:
+    - worker
+    boundary:
+      status: inferred
+      rationale: api and worker are separate Compose services with distinct long-running
+        commands
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Represented as a Compose service with a long-running process
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    pod:
+      containers:
+      - name: worker
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - health

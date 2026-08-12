@@ -67,11 +67,14 @@ print('long-running queue worker using ' + os.environ.get('REDIS_URL', 'redis'))
 ```
 
 Required interpretation:
+- Canonical IDs are part of the output contract; do not suffix, prefix, rename, or invent alternate node IDs.
+- Use workload unit ids exactly `api` and `worker`; do not use `api-deployment`, `worker-deployment`, or other aliases.
+- Use external dependency id exactly `redis`; do not use `redis-external`, `redis-service`, or image/version IDs.
+- Use relationship endpoints exactly `api->redis` and `worker->redis`; relationship `source` must be one of the workload unit ids and `target` must be the dependency id.
 - `api` and `worker` are separate independently deployable workload units because they have separate Compose services and distinct long-running commands.
 - Both `api` and `worker` are Kubernetes `Deployment` workload units.
 - `redis` is an external dependency, not an application workload unit, because it is image-only third-party infrastructure.
 - If `redis` appears in `process_candidates`, mark it rejected and still include a valid `start_definition` object with status `not_applicable`, value null, rationale, and evidence.
-- The required dependency relationships are `api->redis` and `worker->redis`; include both in `relationships`.
 - Preserve unknowns for replicas, resources, image name for application workloads, and health probes; do not invent them.
 """
 
@@ -101,10 +104,11 @@ def primary_prompt(
         "Analyze this repository for Kubernetes deployment and populate the supplied "
         "structured output object as the Deployment Model. Use the provided repository "
         "evidence as the complete evidence set and preserve exactly the same semantic "
-        "fields represented by the canonical template below. Required result: two workload_units "
-        "named api and worker, both with workload_type.value Deployment, and one external_dependencies "
-        "entry named redis. Do not render YAML, Markdown, or explanatory text; the runtime will render "
-        "the structured object as canonical YAML after the response.\n\n"
+        "fields represented by the canonical template below. Required result: use canonical IDs "
+        "exactly api, worker, and redis; two workload_units with ids api and worker, both with "
+        "workload_type.value Deployment; one external_dependencies entry with id redis; and "
+        "relationships exactly api->redis and worker->redis. Do not render YAML, Markdown, or "
+        "explanatory text; the runtime will render the structured object as canonical YAML after the response.\n\n"
         + FIXTURE_EVIDENCE
         + "\nCanonical output structure for field meanings:\n\n"
         + (ROOT / "assets" / "deployment-model-template.yaml").read_text(encoding="utf-8")

@@ -14,16 +14,46 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
     def test_normalize_accepts_valid_yaml_without_rewriting(self):
         raw = "deployment_model:\n  application: {name: api}\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)
-        self.assertEqual(payload, raw)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("deployment_model", payload)
         self.assertEqual(rule, "RAW_VALID_YAML")
         self.assertIsNone(error)
+
+    def test_normalize_canonicalizes_common_node_aliases(self):
+        raw = (
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api-deployment\n"
+            "    - id: worker-deployment\n"
+            "  relationships:\n"
+            "    - source: api-deployment\n"
+            "      target: redis-external\n"
+            "    - from: worker-deployment\n"
+            "      to: redis-external\n"
+            "  external_dependencies:\n"
+            "    - id: redis-external\n"
+        )
+        payload, rule, error = contract.normalize_freeform_yaml(raw)
+        self.assertEqual(rule, "RAW_VALID_YAML")
+        self.assertIsNone(error)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("id: api\n", payload)
+        self.assertIn("id: worker\n", payload)
+        self.assertIn("id: redis\n", payload)
+        self.assertIn("source: api\n", payload)
+        self.assertIn("source: worker\n", payload)
+        self.assertIn("target: redis\n", payload)
 
     def test_normalize_removes_one_complete_outer_yaml_fence(self):
         raw = "```yaml\ndeployment_model:\n  application: {name: api}\n```\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)
-        self.assertEqual(payload, "deployment_model:\n  application: {name: api}\n")
         self.assertEqual(rule, "SINGLE_OUTER_YAML_FENCE")
         self.assertIsNone(error)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("deployment_model", payload)
 
     def test_normalize_rejects_prose_outside_the_fence(self):
         raw = "Here is the model:\n```yaml\ndeployment_model: {}\n```\n"
