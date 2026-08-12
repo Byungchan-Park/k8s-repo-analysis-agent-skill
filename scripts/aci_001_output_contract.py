@@ -90,7 +90,7 @@ def validate_canonical_yaml(payload: str) -> tuple[bool, str]:
     return result.returncode == 0, result.stdout if result.returncode == 0 else result.stderr
 
 
-def score_final_payload(payload: str, fixture: str) -> dict[str, object]:
+def score_final_payload(payload: str, fixture: str, *, status: str = "PASS") -> dict[str, object]:
     """Score one rendered payload with the established frozen-truth scorer."""
     from scripts import score_ablation
 
@@ -101,7 +101,7 @@ def score_final_payload(payload: str, fixture: str) -> dict[str, object]:
             json.dumps({
                 "fixture": fixture,
                 "condition": "structured-output-contract",
-                "status": "PASS",
+                "status": status,
                 "fixture_unchanged": True,
             }),
             encoding="utf-8",

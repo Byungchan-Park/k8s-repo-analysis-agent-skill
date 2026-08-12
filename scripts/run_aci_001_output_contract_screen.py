@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Callable, Literal
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -85,7 +85,13 @@ def freeze_input(run_root: Path) -> dict[str, object]:
         "frozen_fixture_sha256": snapshot(frozen_fixture),
         "frozen_truth_sha256": snapshot(frozen_truth),
     }
+    record["initial_snapshot_match"] = (
+        record["source_fixture_sha256"] == record["frozen_fixture_sha256"]
+        and record["source_truth_sha256"] == record["frozen_truth_sha256"]
+    )
     write_json(frozen_root / "snapshot.json", record)
+    if not record["initial_snapshot_match"]:
+        raise RuntimeError("frozen input does not match its source")
     return record
 
 
@@ -130,11 +136,19 @@ def finalize_structured(raw: object, output: Path) -> dict[str, object]:
 
 
 def summarize(results: list[dict[str, object]], preflights: list[dict[str, object]]) -> dict[str, object]:
-    failed_preflight = any(item.get("status") != "PASS" for item in preflights)
+    preflight_statuses = {item.get("status") for item in preflights}
+    failed_preflight = preflight_statuses != {"PASS"}
+    if "HARNESS_FAILURE" in preflight_statuses or any(status not in {"PASS", "UNAVAILABLE"} for status in preflight_statuses):
+        classification = "HARNESS_FAILURE"
+    elif "UNAVAILABLE" in preflight_statuses:
+        classification = "UNAVAILABLE"
+    else:
+        classification = "COMPLETE"
+    eligible = [item for item in results if item.get("status") not in {"HARNESS_FAILURE", "UNAVAILABLE"}]
     report: dict[str, object] = {
-        "classification": "HARNESS_FAILURE" if failed_preflight else "COMPLETE",
+        "classification": classification,
         "preflights": preflights,
-        "scored_primary_trajectories": 0 if failed_preflight else len(results),
+        "scored_primary_trajectories": 0 if failed_preflight else len(eligible),
         "provider_call_cap": None,
     }
     if failed_preflight:
@@ -143,12 +157,14 @@ def summarize(results: list[dict[str, object]], preflights: list[dict[str, objec
         return report
     report["results"] = results
     report["model_denominators"] = {
-        condition: sum(item.get("condition") == condition for item in results)
+        condition: sum(item.get("condition") == condition for item in eligible)
         for condition in CONDITIONS
     }
     if any(item.get("status") == "HARNESS_FAILURE" for item in results):
         report["classification"] = "HARNESS_FAILURE"
-    elif any(item.get("status") != "PASS" for item in results):
+    elif any(item.get("status") == "UNAVAILABLE" for item in results):
+        report["classification"] = "UNAVAILABLE"
+    elif any(item.get("status") != "PASS" for item in eligible):
         report["classification"] = "MODEL_FAILURE"
     return report
 
@@ -262,7 +278,14 @@ def _stop_server(process: subprocess.Popen[str] | None) -> None:
         handle.close()
 
 
-def _session_prompt(base_url: str, condition: str, prompt: str, timeout: float) -> tuple[dict[str, object], object]:
+def _session_prompt(
+    base_url: str,
+    condition: str,
+    prompt: str,
+    timeout: float,
+    *,
+    on_prompt_attempt: Callable[[], None] | None = None,
+) -> tuple[dict[str, object], object]:
     session = _request(base_url, "POST", "/session", {}, timeout)
     if not isinstance(session, dict) or not isinstance(session.get("id"), str):
         raise RuntimeError(f"session API returned no session id: {session!r}")
@@ -272,6 +295,8 @@ def _session_prompt(base_url: str, condition: str, prompt: str, timeout: float) 
     }
     if condition == "structured_intermediate":
         request["outputFormat"] = structured_output_format()
+    if on_prompt_attempt is not None:
+        on_prompt_attempt()
     response = _request(
         base_url,
         "POST",
@@ -295,6 +320,30 @@ def _freeform_text(response: dict[str, object]) -> str:
     )
 
 
+def preflight_response_error(condition: str, response: dict[str, object], *, fixture_intact: bool) -> str | None:
+    """Return why a preflight response is not a successful terminal result."""
+    if not fixture_intact:
+        return "source or frozen fixture changed during preflight response"
+    if response.get("error"):
+        return f"session.prompt returned an error: {response['error']}"
+    info = response.get("info")
+    if not isinstance(info, dict):
+        return "session.prompt returned no terminal message info"
+    if info.get("error"):
+        return f"session.prompt info.error: {info['error']}"
+    successful_finishes = {"stop", "tool-calls"} if condition == "structured_intermediate" else {"stop"}
+    if info.get("finish") not in successful_finishes:
+        return f"session.prompt did not reach a successful terminal state: {info.get('finish')!r}"
+    if condition == "structured_intermediate":
+        if info.get("structured_output_error"):
+            return f"structured output error: {info['structured_output_error']}"
+        if not isinstance(info.get("structured_output"), dict):
+            return "info.structured_output is not an object"
+    elif not _freeform_text(response).strip():
+        return "free-form preflight returned no textual terminal response"
+    return None
+
+
 def preflight(
     condition: Literal["structured_intermediate", "freeform_normalized"],
     frozen: Path,
@@ -315,27 +364,37 @@ def preflight(
         "terminal_response": False,
         "structured_output": condition != "structured_intermediate",
     }
-    result: dict[str, object] = {"condition": condition, "status": "HARNESS_FAILURE", "checks": checks, "fixture_hash": hashes}
+    result: dict[str, object] = {"condition": condition, "status": "HARNESS_FAILURE", "checks": checks, "fixture_hash_before": hashes, "prompt_requests": 0}
     try:
         if not intact:
             raise RuntimeError("source or frozen fixture changed after freeze")
         if not checks["opencode_available"]:
             raise FileNotFoundError(f"OpenCode executable not found: {args.opencode}")
         if not checks["provider_credential_available"]:
-            raise RuntimeError("UPSTAGE_API_KEY is not set")
+            result.update(status="UNAVAILABLE", reason="UPSTAGE_API_KEY is not set")
+            return result
         process, base_url = _start_server(frozen, directory, runtime, args)
         checks["input_ready"] = True
-        request, response = _session_prompt(base_url, condition, "This is a harness preflight. Return one short acknowledgement and stop.", float(args.timeout))
+        try:
+            request, response = _session_prompt(
+                base_url,
+                condition,
+                "This is a harness preflight. Return one short acknowledgement and stop.",
+                float(args.timeout),
+                on_prompt_attempt=lambda: result.update(prompt_requests=int(result["prompt_requests"]) + 1),
+            )
+        finally:
+            after_intact, after_hashes = _fixture_integrity(frozen)
+            checks["fixture_integrity_after_response"] = after_intact
+            result["fixture_hash_after_response"] = after_hashes
         write_json(directory / "request.json", request)
         write_json(directory / "raw-response.json", response)
+        response_error = preflight_response_error(condition, response, fixture_intact=after_intact)
+        if response_error is not None:
+            raise RuntimeError(response_error)
         checks["terminal_response"] = True
         if condition == "structured_intermediate":
-            info = response["info"]
-            structured = info.get("structured_output") if isinstance(info, dict) else None
-            structured_error = info.get("structured_output_error") if isinstance(info, dict) else "missing info"
-            checks["structured_output"] = structured is not None and not structured_error
-            if not checks["structured_output"]:
-                raise RuntimeError(f"structured output unavailable: {structured_error or 'missing info.structured_output'}")
+            checks["structured_output"] = True
         result.update(status="PASS", reason=None)
     except Exception as error:
         result["reason"] = str(error)
@@ -357,8 +416,13 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
         if not before_ok:
             raise RuntimeError("source or frozen fixture changed before trajectory")
         process, base_url = _start_server(frozen, directory, runtime, args)
-        request, response = _session_prompt(base_url, condition, PROMPT, float(args.timeout))
-        row["prompt_requests"] = 1
+        request, response = _session_prompt(
+            base_url,
+            condition,
+            PROMPT,
+            float(args.timeout),
+            on_prompt_attempt=lambda: row.update(prompt_requests=int(row["prompt_requests"]) + 1),
+        )
         write_json(directory / "request.json", request)
         write_json(directory / "raw-response.json", response)
         info = response["info"]
@@ -372,11 +436,12 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
             payload = payload_path.read_text(encoding="utf-8")
             valid, validation_output = validate_canonical_yaml(payload)
             validation = {"valid": valid, "output": validation_output}
-            score = score_final_payload(payload, FIXTURE)
-            row["status"] = "PASS" if valid else "MODEL_FAILURE"
+            outcome_status = "PASS" if valid else "MODEL_FAILURE"
+            score = score_final_payload(payload, FIXTURE, status=outcome_status)
+            row["status"] = outcome_status
         else:
             validation = {"valid": False, "output": finalization.get("normalization_error")}
-            score = {"eligible_for_accuracy_scoring": False, "reason": "no final payload"}
+            score = {"status": "MODEL_FAILURE", "eligible_for_accuracy_scoring": False, "reason": "no final payload"}
             row["status"] = "MODEL_FAILURE"
         write_json(directory / "validation.json", validation)
         write_json(directory / "semantic-score.json", score)
@@ -384,7 +449,7 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
     except Exception as error:
         row["reason"] = str(error)
         write_json(directory / "validation.json", {"valid": False, "harness_error": str(error)})
-        write_json(directory / "semantic-score.json", {"eligible_for_accuracy_scoring": False, "harness_error": str(error)})
+        write_json(directory / "semantic-score.json", {"status": row["status"], "eligible_for_accuracy_scoring": False, "harness_error": str(error)})
     finally:
         _stop_server(process)
     after_ok, after_hash = _fixture_integrity(frozen)

@@ -1,6 +1,9 @@
+import argparse
+import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from scripts import aci_001_output_contract as contract
 from scripts import run_aci_001_output_contract_screen as runner
@@ -112,6 +115,141 @@ class OutputContractScreenTests(unittest.TestCase):
             self.assertTrue((output / "raw-output.txt").is_file())
             self.assertTrue((output / "final-output.yaml").is_file())
             self.assertEqual(result["normalization_rule"], "SINGLE_OUTER_YAML_FENCE")
+
+    def test_unavailable_preflight_has_distinct_blocked_classification(self):
+        report = runner.summarize(
+            [],
+            [{"condition": "structured_intermediate", "status": "UNAVAILABLE"}],
+        )
+        self.assertEqual(report["classification"], "UNAVAILABLE")
+        self.assertEqual(report["scored_primary_trajectories"], 0)
+        self.assertIsNone(report["model_denominators"])
+
+    def test_harness_and_unavailable_results_are_excluded_from_denominators(self):
+        report = runner.summarize(
+            [
+                {"condition": "structured_intermediate", "status": "PASS"},
+                {"condition": "structured_intermediate", "status": "HARNESS_FAILURE"},
+                {"condition": "freeform_normalized", "status": "UNAVAILABLE"},
+                {"condition": "freeform_normalized", "status": "MODEL_FAILURE"},
+            ],
+            [
+                {"condition": "structured_intermediate", "status": "PASS"},
+                {"condition": "freeform_normalized", "status": "PASS"},
+            ],
+        )
+        self.assertEqual(report["scored_primary_trajectories"], 2)
+        self.assertEqual(
+            report["model_denominators"],
+            {"structured_intermediate": 1, "freeform_normalized": 1},
+        )
+
+    def test_structured_preflight_requires_an_object_payload(self):
+        error = runner.preflight_response_error(
+            "structured_intermediate",
+            {"info": {"finish": "stop", "structured_output": "not-an-object"}, "parts": []},
+            fixture_intact=True,
+        )
+        self.assertIn("object", error)
+
+    def test_freeform_preflight_requires_successful_terminal_text(self):
+        cases = [
+            ({"info": {"finish": "stop", "error": "provider failed"}, "parts": [{"type": "text", "text": "ignored"}]}, "error"),
+            ({"info": {}, "parts": [{"type": "text", "text": "not terminal"}]}, "terminal"),
+            ({"info": {"finish": "error"}, "parts": [{"type": "text", "text": "failed"}]}, "terminal"),
+            ({"info": {"finish": "tool-calls"}, "parts": [{"type": "text", "text": "intermediate"}]}, "terminal"),
+            ({"info": {"finish": "stop"}, "parts": []}, "text"),
+        ]
+        for response, expected in cases:
+            with self.subTest(expected=expected, response=response):
+                error = runner.preflight_response_error(
+                    "freeform_normalized",
+                    response,
+                    fixture_intact=True,
+                )
+                self.assertIsNotNone(error)
+                self.assertIn(expected, error)
+
+    def test_preflight_response_rejects_post_call_fixture_mutation(self):
+        error = runner.preflight_response_error(
+            "freeform_normalized",
+            {"info": {"finish": "stop"}, "parts": [{"type": "text", "text": "ok"}]},
+            fixture_intact=False,
+        )
+        self.assertIn("fixture", error)
+
+    def test_freeze_input_proves_initial_copy_matches_source(self):
+        with TemporaryDirectory() as temporary_directory:
+            record = runner.freeze_input(Path(temporary_directory))
+        self.assertTrue(record["initial_snapshot_match"])
+
+    def test_prompt_attempt_is_recorded_before_http_failure(self):
+        attempts = []
+        with patch.object(
+            runner,
+            "_request",
+            side_effect=[{"id": "session-1"}, RuntimeError("HTTP timeout")],
+        ):
+            with self.assertRaisesRegex(RuntimeError, "timeout"):
+                runner._session_prompt(
+                    "http://127.0.0.1:1",
+                    "freeform_normalized",
+                    "prompt",
+                    1,
+                    on_prompt_attempt=lambda: attempts.append("sent"),
+                )
+        self.assertEqual(attempts, ["sent"])
+
+    def test_model_failure_status_is_propagated_to_semantic_score(self):
+        score = contract.score_final_payload(
+            "deployment_model: {}\n",
+            "api-worker",
+            status="MODEL_FAILURE",
+        )
+        self.assertEqual(score["status"], "MODEL_FAILURE")
+        self.assertFalse(score["eligible_for_accuracy_scoring"])
+
+    def test_missing_provider_key_is_unavailable(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            runner.freeze_input(root)
+            args = argparse.Namespace(run_root=root, opencode="opencode", timeout=1)
+            with (
+                patch.object(runner, "RUNTIME_ROOT", root / "runtime"),
+                patch.object(runner.shutil, "which", return_value="opencode.exe"),
+                patch.dict(os.environ, {"UPSTAGE_API_KEY": ""}),
+            ):
+                result = runner.preflight(
+                    "freeform_normalized",
+                    root / "frozen-input" / "fixture",
+                    args,
+                )
+        self.assertEqual(result["status"], "UNAVAILABLE")
+
+    def test_preflight_rechecks_fixture_after_session_call(self):
+        with TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            runner.freeze_input(root)
+            frozen = root / "frozen-input" / "fixture"
+            args = argparse.Namespace(run_root=root, opencode="opencode", timeout=1)
+
+            def mutate_then_respond(*_args, **_kwargs):
+                (frozen / "app" / "api.py").write_text("mutated", encoding="utf-8")
+                return (
+                    {"parts": [{"type": "text", "text": "preflight"}]},
+                    {"info": {"finish": "stop"}, "parts": [{"type": "text", "text": "ok"}]},
+                )
+
+            with (
+                patch.object(runner, "RUNTIME_ROOT", root / "runtime"),
+                patch.object(runner.shutil, "which", return_value="opencode.exe"),
+                patch.object(runner, "_start_server", return_value=(None, "http://unused")),
+                patch.object(runner, "_session_prompt", side_effect=mutate_then_respond),
+                patch.dict(os.environ, {"UPSTAGE_API_KEY": "present"}),
+            ):
+                result = runner.preflight("freeform_normalized", frozen, args)
+        self.assertEqual(result["status"], "HARNESS_FAILURE")
+        self.assertFalse(result["checks"]["fixture_integrity_after_response"])
 
 
 if __name__ == "__main__":
