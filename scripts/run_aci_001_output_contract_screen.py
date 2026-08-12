@@ -46,6 +46,30 @@ PROMPT = (
 )
 
 
+def primary_prompt(
+    condition: Literal["structured_intermediate", "freeform_normalized"]
+) -> str:
+    """Return the condition-specific primary task contract.
+
+    Both conditions receive the same repository-analysis objective and template
+    fields.  Only the transport representation differs: freeform emits the
+    canonical YAML, while structured output populates the provider object and
+    lets the runtime render YAML deterministically.
+    """
+    if condition == "freeform_normalized":
+        return PROMPT
+    return (
+        "Analyze this repository for Kubernetes deployment, identify independently "
+        "deployable workload units, and populate the supplied structured output "
+        "object as the Deployment Model. Preserve exactly the same semantic fields "
+        "and relationships represented by the canonical template below. Do not "
+        "render YAML, Markdown, or explanatory text; the runtime will render the "
+        "structured object as canonical YAML after the response. Use the template "
+        "only to determine the required fields and their meaning:\n\n"
+        + (ROOT / "assets" / "deployment-model-template.yaml").read_text(encoding="utf-8")
+    )
+
+
 def preflight_prompt(condition: Literal["structured_intermediate", "freeform_normalized"]) -> str:
     """Return the condition-specific, non-semantic harness preflight prompt."""
     if condition == "structured_intermediate":
@@ -447,7 +471,7 @@ def run_primary(condition: str, repeat: int, frozen: Path, args: argparse.Namesp
         request, response = _session_prompt(
             base_url,
             condition,
-            PROMPT,
+            primary_prompt(condition),
             float(args.timeout),
             on_prompt_attempt=lambda: row.update(prompt_requests=int(row["prompt_requests"]) + 1),
         )

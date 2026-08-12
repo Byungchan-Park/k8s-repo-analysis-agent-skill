@@ -86,6 +86,25 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
 
 
 class OutputContractScreenTests(unittest.TestCase):
+    def test_primary_prompts_keep_objective_and_separate_transport_contracts(self):
+        freeform = runner.primary_prompt("freeform_normalized")
+        structured = runner.primary_prompt("structured_intermediate")
+
+        self.assertEqual(freeform, runner.PROMPT)
+        for prompt in (freeform, structured):
+            self.assertIn("Analyze this repository for Kubernetes deployment", prompt)
+            self.assertIn("identify independently deployable workload units", prompt)
+            self.assertIn("deployment_model", prompt)
+            self.assertIn("workload_units", prompt)
+            self.assertIn("external_dependencies", prompt)
+        self.assertIn("Return only the requested Deployment Model", freeform)
+        self.assertIn("Use exactly this canonical structure", freeform)
+        self.assertNotIn("Return only the requested Deployment Model", structured)
+        self.assertNotIn("Return YAML", structured)
+        self.assertIn("Do not render YAML", structured)
+        self.assertIn("populate the supplied structured output object", structured)
+        self.assertIn("runtime will render", structured)
+
     def test_preflight_failure_blocks_the_scored_matrix(self):
         report = runner.summarize(
             [],
