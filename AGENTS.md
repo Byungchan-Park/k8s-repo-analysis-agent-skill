@@ -1,5 +1,12 @@
 # Repository Instructions
 
+## Review and planning records
+
+Store design reviews, ticket backlogs, specifications, and implementation plans
+under `docs/superpowers/`. Keep review-only material under
+`docs/superpowers/reviews/`; promote approved implementation work into the
+existing `specs/` and `plans/` directories.
+
 ## Live ablation and evaluation runs
 
 Before creating, changing, or executing a live repeated ablation/evaluation
