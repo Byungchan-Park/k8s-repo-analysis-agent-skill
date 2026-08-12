@@ -1,0 +1,67 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.002089,
+    "error": {
+      "data": {
+        "message": "Model did not produce structured output",
+        "retries": 0
+      },
+      "name": "StructuredOutputError"
+    },
+    "finish": "length",
+    "id": "msg_ff82c37ac001f51TzRn67x4mfd",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff82c283e001iYsmKeselWdzJY",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007d3d813ffetGXfzuWNKiXZ0k",
+    "time": {
+      "completed": 1786575131191,
+      "created": 1786575075244
+    },
+    "tokens": {
+      "cache": {
+        "read": 6048,
+        "write": 0
+      },
+      "input": 164,
+      "output": 8192,
+      "reasoning": 0,
+      "total": 14404
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff82c3c15001PPHCPtOmjiz6xN",
+      "messageID": "msg_ff82c37ac001f51TzRn67x4mfd",
+      "sessionID": "ses_007d3d813ffetGXfzuWNKiXZ0k",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "type": "step-start"
+    },
+    {
+      "cost": 0.002089,
+      "id": "prt_ff82d121a0010FNiTMqwR0N0NU",
+      "messageID": "msg_ff82c37ac001f51TzRn67x4mfd",
+      "reason": "length",
+      "sessionID": "ses_007d3d813ffetGXfzuWNKiXZ0k",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "tokens": {
+        "cache": {
+          "read": 6048,
+          "write": 0
+        },
+        "input": 164,
+        "output": 8192,
+        "reasoning": 0,
+        "total": 14404
+      },
+      "type": "step-finish"
+    }
+  ]
+}

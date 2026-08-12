@@ -1,0 +1,100 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.00024575,
+    "finish": "tool-calls",
+    "id": "msg_ff84210b5001UfXHtFOFor4ZiJ",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff8420de3001Tv1xwMGd3WAbIb",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T231503Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007bdf272ffeCQKtVTVDxXgK9k",
+    "structured": {
+      "deployment_model": {
+        "application": {},
+        "external_dependencies": [],
+        "model_status": "pending",
+        "process_candidates": [],
+        "relationships": [],
+        "workload_units": []
+      }
+    },
+    "time": {
+      "completed": 1786576509614,
+      "created": 1786576507061
+    },
+    "tokens": {
+      "cache": {
+        "read": 4928,
+        "write": 0
+      },
+      "input": 929,
+      "output": 54,
+      "reasoning": 0,
+      "total": 5911
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff84219050012oYeMn87dKR5h0",
+      "messageID": "msg_ff84210b5001UfXHtFOFor4ZiJ",
+      "sessionID": "ses_007bdf272ffeCQKtVTVDxXgK9k",
+      "snapshot": "d1fec32e7d19d5cd9d2849a74a3f3d2855e66acd",
+      "type": "step-start"
+    },
+    {
+      "callID": "dk96hgb4tv",
+      "id": "prt_ff8421954001X6wrFlV8rLmLMH",
+      "messageID": "msg_ff84210b5001UfXHtFOFor4ZiJ",
+      "sessionID": "ses_007bdf272ffeCQKtVTVDxXgK9k",
+      "state": {
+        "input": {
+          "deployment_model": {
+            "application": {},
+            "external_dependencies": [],
+            "model_status": "pending",
+            "process_candidates": [],
+            "relationships": [],
+            "workload_units": []
+          }
+        },
+        "metadata": {
+          "valid": true
+        },
+        "output": "Structured output captured successfully.",
+        "status": "completed",
+        "time": {
+          "end": 1786576509522,
+          "start": 1786576509518
+        },
+        "title": "Structured Output"
+      },
+      "tool": "StructuredOutput",
+      "type": "tool"
+    },
+    {
+      "cost": 0.00024575,
+      "id": "prt_ff8421a82001fSoZXKt80mSOTg",
+      "messageID": "msg_ff84210b5001UfXHtFOFor4ZiJ",
+      "reason": "tool-calls",
+      "sessionID": "ses_007bdf272ffeCQKtVTVDxXgK9k",
+      "snapshot": "d1fec32e7d19d5cd9d2849a74a3f3d2855e66acd",
+      "tokens": {
+        "cache": {
+          "read": 4928,
+          "write": 0
+        },
+        "input": 929,
+        "output": 54,
+        "reasoning": 0,
+        "total": 5911
+      },
+      "type": "step-finish"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+deployment_model:
+  application:
+    name: "k8s-repo-analysis-agent-skill-work"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Directly observed from docker-compose.yml service command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Directly observed from docker-compose.yml service command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "Image-only third-party infrastructure (redis:7)"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: "External dependency, not an application workload unit"
+  workload_units:
+    - id: "api"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Distinct Compose service with unique long-running command"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless long-running process with no special requirements"
+        evidence: ["app/api.py", "docker-compose.yml"]
+      pod:
+        containers:
+          - name: "api"
+            build: "."
+            runtime: "python -m app.api"
+            start: "python -m app.api"
+            ports: ["8000"]
+            config: ["REDIS_URL"]
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+    - id: "worker"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Distinct Compose service with unique long-running command"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless long-running process with no special requirements"
+        evidence: ["app/worker.py", "docker-compose.yml"]
+      pod:
+        containers:
+          - name: "worker"
+            build: "."
+            runtime: "python -m app.worker"
+            start: "python -m app.worker"
+            ports: []
+            config: ["REDIS_URL"]
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+  relationships:
+    - source: "api"
+      target: "redis"
+    - source: "worker"
+      target: "redis"
+  external_dependencies:
+    - id: "redis"
+  model_status: "complete_with_unknowns"

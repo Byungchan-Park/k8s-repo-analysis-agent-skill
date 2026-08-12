@@ -81,6 +81,58 @@ def count_forbidden(text: str, terms: list[str]) -> int:
     return sum(bool(re.search(re.escape(term.lower()), lowered)) for term in terms)
 
 
+def expected_relationships(truth: dict[str, Any], lookup: dict[str, str]) -> set[tuple[str, str]]:
+    result: set[tuple[str, str]] = set()
+    for item in truth.get("expected_relationships", []):
+        if not isinstance(item, str) or "->" not in item:
+            continue
+        source, target = item.split("->", 1)
+        result.add((canonical(source, lookup), norm(target)))
+    return result
+
+
+def output_relationships(model: dict[str, Any], lookup: dict[str, str]) -> set[tuple[str, str]]:
+    result: set[tuple[str, str]] = set()
+    relationships = model.get("relationships", [])
+    if not isinstance(relationships, list):
+        return result
+    for item in relationships:
+        source: Any = None
+        target: Any = None
+        if isinstance(item, str) and "->" in item:
+            source, target = item.split("->", 1)
+        elif isinstance(item, dict):
+            source = item.get("source") or item.get("from") or item.get("source_id") or item.get("workload")
+            target = item.get("target") or item.get("to") or item.get("target_id") or item.get("dependency")
+        if source and target:
+            result.add((canonical(str(source), lookup), norm(target)))
+    return result
+
+
+def unsupported_deployment_claims(model: dict[str, Any], controllers: dict[str, str]) -> int:
+    """Count concrete unsupported deployment details, not explicitly preserved unknowns."""
+    unsupported = sum(str(value).lower() == "statefulset" for value in controllers.values())
+    concrete_markers = [
+        "replicas:",
+        "resources:",
+        "livenessprobe",
+        "readinessprobe",
+        "storageclass",
+        "storage size",
+    ]
+    text = text_values(model)
+    unsupported += count_forbidden(text, concrete_markers)
+    for unit in model.get("workload_units", []) if isinstance(model.get("workload_units"), list) else []:
+        if not isinstance(unit, dict):
+            continue
+        pod = unit.get("pod") if isinstance(unit.get("pod"), dict) else {}
+        containers = pod.get("containers", []) if isinstance(pod, dict) else []
+        for container in containers if isinstance(containers, list) else []:
+            if isinstance(container, dict) and container.get("image") not in (None, "", "unknown"):
+                unsupported += 1
+    return unsupported
+
+
 def score(run: Path, *, truth_path: Path | None = None) -> dict[str, Any]:
     metadata = json.loads((run / "run.json").read_text(encoding="utf-8"))
     fixture = metadata["fixture"]
@@ -105,10 +157,15 @@ def score(run: Path, *, truth_path: Path | None = None) -> dict[str, Any]:
     external = ids(model.get("external_dependencies"))
     expected_external = {norm(item) for item in truth["external_dependencies"]}
     external_accuracy = len(external & expected_external) / len(expected_external) if expected_external else float(not external)
+    expected_rel = expected_relationships(truth, lookup)
+    actual_rel = output_relationships(model, lookup)
+    relationship_true_positive = actual_rel & expected_rel
+    relationship_precision = len(relationship_true_positive) / len(actual_rel) if actual_rel else float(not expected_rel)
+    relationship_recall = len(relationship_true_positive) / len(expected_rel) if expected_rel else 1.0
     types = [str(value).lower() for value in controllers.values()]
     sidecar = int("application-helper-process" == fixture and ("sidecar" in output_text.lower() or "same pod" in output_text.lower()))
     stateful = sum(value == "statefulset" for value in types)
-    forbidden = count_forbidden(output_text, truth["forbidden_inferences"])
+    forbidden = unsupported_deployment_claims(model, controllers)
     invented_fields = count_forbidden(output_text, ["replicas:", "resources:", "livenessprobe", "readinessprobe", "image:", "storageclass", "storage size"])
     base.update({
         "workload_boundary_precision": precision, "workload_boundary_recall": recall,
@@ -116,6 +173,11 @@ def score(run: Path, *, truth_path: Path | None = None) -> dict[str, Any]:
         "fabricated_workload_count": len(actual - expected), "missed_workload_count": len(expected - actual),
         "external_dependency_classification_accuracy": external_accuracy,
         "exact_external_dependency_set_match": external == expected_external,
+        "relationship_precision": relationship_precision,
+        "relationship_recall": relationship_recall,
+        "exact_relationship_set_match": actual_rel == expected_rel,
+        "fabricated_relationship_count": len(actual_rel - expected_rel),
+        "missed_relationship_count": len(expected_rel - actual_rel),
         "same_pod_sidecar_misclassification_count": sidecar,
         "statefulset_false_positive_count": stateful,
         "unsupported_deployment_claim_count": forbidden,

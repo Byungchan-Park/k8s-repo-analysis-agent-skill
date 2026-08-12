@@ -1,0 +1,358 @@
+{
+  "schema_version": "kubernetes_deployment_handoff/v0.1",
+  "repository": {
+    "id": "api-worker"
+  },
+  "workloads": [
+    {
+      "id": "api",
+      "identity": {
+        "layer": "derived",
+        "value": {
+          "compose_service": "api"
+        },
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "python -m app.api",
+          "evidence": [
+            {
+              "kind": "compose_service_descriptor",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "args": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent"
+        },
+        "working_directory": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine the runtime working directory"
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "observed",
+          "value": ".",
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "dockerfile": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine the Dockerfile"
+        },
+        "ownership": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "repository_local_build_context",
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "image": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "provide the production image reference"
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "mode": "long_running",
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "medium",
+        "rationale": "API process has its own Compose service command.",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "network": {
+        "inbound": [
+          {
+            "layer": "observed",
+            "status": "observed",
+            "value": {
+              "service": "api",
+              "host_port": "8000",
+              "container_port": "8000",
+              "protocol": "tcp"
+            },
+            "evidence": [
+              {
+                "kind": "compose_network_binding",
+                "sources": [
+                  "docker-compose.yml"
+                ]
+              }
+            ]
+          }
+        ],
+        "service_decision": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service"
+        }
+      },
+      "configuration": {
+        "environment": [],
+        "config_candidates": [],
+        "secret_candidates": []
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine which observed paths must survive pod replacement"
+        }
+      },
+      "health": {
+        "evidence": [],
+        "readiness_candidates": [],
+        "liveness_candidates": [],
+        "status": "unknown"
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    },
+    {
+      "id": "worker",
+      "identity": {
+        "layer": "derived",
+        "value": {
+          "compose_service": "worker"
+        },
+        "evidence": [
+          {
+            "kind": "compose_build_provenance",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "runtime": {
+        "command": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "python -m app.worker",
+          "evidence": [
+            {
+              "kind": "compose_service_descriptor",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "args": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine command arguments when the runtime definition is shell-form or absent"
+        },
+        "working_directory": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine the runtime working directory"
+        },
+        "build_context": {
+          "layer": "observed",
+          "status": "observed",
+          "value": ".",
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "dockerfile": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine the Dockerfile"
+        },
+        "ownership": {
+          "layer": "observed",
+          "status": "observed",
+          "value": "repository_local_build_context",
+          "evidence": [
+            {
+              "kind": "compose_build_provenance",
+              "sources": [
+                "docker-compose.yml"
+              ]
+            }
+          ]
+        },
+        "image": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "provide the production image reference"
+        }
+      },
+      "lifecycle": {
+        "layer": "derived",
+        "mode": "long_running",
+        "evidence": [
+          {
+            "kind": "scheduled_or_finite_execution_signal",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "controller": {
+        "layer": "derived",
+        "recommendation": "Deployment",
+        "confidence": "medium",
+        "rationale": "Worker process has its own Compose service command.",
+        "evidence": [
+          {
+            "kind": "analysis_decision_support",
+            "sources": [
+              "docker-compose.yml"
+            ]
+          }
+        ]
+      },
+      "network": {
+        "inbound": [],
+        "service_decision": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine whether consumers require a Kubernetes Service"
+        }
+      },
+      "configuration": {
+        "environment": [],
+        "config_candidates": [],
+        "secret_candidates": []
+      },
+      "state": {
+        "observed": [],
+        "persistent_storage": {
+          "layer": "unresolved",
+          "status": "unknown",
+          "evidence": [],
+          "engineer_input_required": "determine which observed paths must survive pod replacement"
+        }
+      },
+      "health": {
+        "evidence": [],
+        "readiness_candidates": [],
+        "liveness_candidates": [],
+        "status": "unknown"
+      },
+      "unresolved": [
+        "replica count",
+        "CPU and memory requests/limits",
+        "production image reference",
+        "health probe support and endpoint"
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "id": "redis",
+      "layer": "derived",
+      "classification": "external_dependency",
+      "rationale": "Compose declares an image without a repository-local build context.",
+      "image": "redis:7",
+      "state_observations": [],
+      "evidence": [
+        {
+          "kind": "compose_build_provenance",
+          "sources": [
+            "docker-compose.yml"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "layer": "observed",
+      "source": "worker",
+      "target": {
+        "id": "redis",
+        "kind": "external_dependency"
+      },
+      "relationship_type": "startup_order",
+      "protocol": "unknown",
+      "endpoint_source": "compose depends_on",
+      "evidence": [
+        {
+          "kind": "compose_dependency",
+          "sources": [
+            "docker-compose.yml"
+          ]
+        }
+      ]
+    }
+  ],
+  "engineer_input_required": [
+    "replica count",
+    "CPU and memory requests/limits",
+    "production hostname or ingress policy",
+    "production secret values"
+  ]
+}

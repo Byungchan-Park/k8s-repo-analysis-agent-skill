@@ -1,0 +1,100 @@
+deployment_model:
+  application:
+    name: "app"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Explicitly defined in docker-compose.yml for 'api' service"
+        evidence: ["File: docker-compose.yml", "File: app/api.py"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Explicitly defined in docker-compose.yml for 'worker' service"
+        evidence: ["File: docker-compose.yml", "File: app/work.py"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "External dependency with no application workload significance"
+        evidence: ["File: docker-compose.yml"]
+      rejection_reason: null
+  workload_units:
+    - id: "api-deployment"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Defined as separate service in docker-compose.yml with distinct command"
+        evidence: ["File: docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running workload with no persistence requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "api"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns:
+        - replicas
+        - resources
+        - image_name
+        - health_probes
+    - id: "worker-deployment"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Defined as separate service in docker-compose.yml with distinct command"
+        evidence: ["File: docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running workload with no persistence requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "worker"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns:
+        - replicas
+        - resources
+        - image_name
+        - health_probes
+  relationships:
+    - source: "api-deployment"
+      target: "redis-external"
+      rationale: "REDIS_URL environment variable dependency observed in source code"
+      evidence: ["File: app/api.py"]
+    - source: "worker-deployment"
+      target: "redis-external"
+      rationale: "REDIS_URL environment variable dependency observed in source code"
+      evidence: ["File: app/worker.py"]
+  external_dependencies:
+    - id: "redis-external"
+      name: "redis"
+      image: "redis:7"
+      version: "7"
+  model_status: "complete_with_unknowns"

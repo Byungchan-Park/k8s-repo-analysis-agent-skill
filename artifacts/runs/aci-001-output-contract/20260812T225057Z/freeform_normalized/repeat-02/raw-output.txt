@@ -1,0 +1,85 @@
+deployment_model:
+  application:
+    name: "k8s-repo-analysis-agent-skill-work"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: null
+        rationale: "Inferred from docker-compose.yml service configuration"
+        evidence: ["/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:1-5"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: null
+        rationale: "Inferred from docker-compose.yml service configuration"
+        evidence: ["/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:6-8"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "accepted"
+      start_definition:
+        status: "inferred"
+        value: null
+        rationale: "Inferred from docker-compose.yml service configuration"
+        evidence: ["/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:10-11"]
+      rejection_reason: null
+  workload_units:
+    - id: "api-worker-unit"
+      process_ids: ["api", "worker"]
+      boundary:
+        status: "inferred"
+        rationale: "Shares same codebase and dependencies, different execution modes"
+        evidence: ["/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:3-4,7-8"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless services with no persistent storage requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "api-container"
+            build: "."
+            runtime: "python -m app.api"
+            start: null
+            ports: [{"container": 8000, "protocol": "TCP"}]
+            config: []
+            secrets: []
+            storage: []
+            health: null
+          - name: "worker-container"
+            build: "."
+            runtime: "python -m app.worker"
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+    - id: "redis-unit"
+      process_ids: ["redis"]
+      boundary:
+        status: "inferred"
+        rationale: "Standard external dependency used by this application"
+        evidence: ["/opt/data/ks-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:10-11"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "External dependency with standard stateless deployment"
+        evidence: []
+      pod:
+        containers:
+          - name: "redis-container"
+            build: null
+            runtime: "redis:7"
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+  relationships: [{"source": "api-worker-unit", "target": "redis-unit", "type": "depends_on"}]
+  external_dependencies: []
+  model_status: "complete_with_unknowns"

@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    command: python -m app.api
+    ports: ["8000:8000"]
+  worker:
+    build: .
+    command: python -m app.worker
+    depends_on: [redis]
+  redis:
+    image: redis:7

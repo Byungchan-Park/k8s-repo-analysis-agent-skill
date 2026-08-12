@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 7.775e-05,
+    "finish": "stop",
+    "id": "msg_ff82e1e000016L2VI6Vi9LzOxx",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff82e1097001JMUr5gbuAmxI8f",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007d1efcaffeJ91yF73vzNfa1U",
+    "time": {
+      "completed": 1786575201179,
+      "created": 1786575199744
+    },
+    "tokens": {
+      "cache": {
+        "read": 5728,
+        "write": 0
+      },
+      "input": 184,
+      "output": 127,
+      "reasoning": 0,
+      "total": 6039
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff82e2016001GXS3OWciOeTJzm",
+      "messageID": "msg_ff82e1e000016L2VI6Vi9LzOxx",
+      "sessionID": "ses_007d1efcaffeJ91yF73vzNfa1U",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff82e201a001ijCrlIbWGOz07F",
+      "messageID": "msg_ff82e1e000016L2VI6Vi9LzOxx",
+      "sessionID": "ses_007d1efcaffeJ91yF73vzNfa1U",
+      "text": "deployment_model:\n  application:\n    name: \"k8s-repo-analysis-agent-skill-work\"\n  process_candidates:\n    - id: \"pc-001\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"not_applicable\"\n        value: null\n        rationale: \"No Kubernetes deployment artifacts or containerization evidence found in the repository\"\n        evidence: []\n      rejection_reason: \"No containerized components or Kubernetes workload definitions observed\"\n  workload_units: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"insufficient_evidence\"",
+      "time": {
+        "end": 1786575201083,
+        "start": 1786575200283
+      },
+      "type": "text"
+    },
+    {
+      "cost": 7.775e-05,
+      "id": "prt_ff82e236e001kUl3SCV1uNjX98",
+      "messageID": "msg_ff82e1e000016L2VI6Vi9LzOxx",
+      "reason": "stop",
+      "sessionID": "ses_007d1efcaffeJ91yF73vzNfa1U",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "tokens": {
+        "cache": {
+          "read": 5728,
+          "write": 0
+        },
+        "input": 184,
+        "output": 127,
+        "reasoning": 0,
+        "total": 6039
+      },
+      "type": "step-finish"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "deployment_model": {
+    "application": {
+      "name": "k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture"
+    },
+    "external_dependencies": [
+      {
+        "id": "redis",
+        "name": "redis",
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:10-11"
+          ],
+          "rationale": "image-only third-party infrastructure",
+          "status": "observed",
+          "value": "unknown"
+        }
+      }
+    ],
+    "model_status": "complete_with_unknowns",
+    "process_candidates": [
+      {
+        "disposition": "accepted",
+        "id": "api",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/api.py:2",
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:2-5"
+          ],
+          "rationale": "long-running HTTP API",
+          "status": "observed",
+          "value": "python -m app.api"
+        }
+      },
+      {
+        "disposition": "accepted",
+        "id": "worker",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/worker.py:2",
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-9"
+          ],
+          "rationale": "long-running queue worker",
+          "status": "observed",
+          "value": "python -m app.worker"
+        }
+      }
+    ],
+    "relationships": [],
+    "workload_units": [
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:2-5"
+          ],
+          "rationale": "separate Compose service and distinct long-running command",
+          "status": "inferred"
+        },
+        "exposure": [],
+        "id": "api",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "api",
+              "ports": [
+                {
+                  "evidence": [
+                    "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:4"
+                  ],
+                  "name": "http",
+                  "port": 8000,
+                  "rationale": "exposed in Compose",
+                  "status": "observed",
+                  "targetPort": 8000
+                }
+              ],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "api"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "healthProbe"
+        ],
+        "workload_type": {
+          "evidence": [],
+          "rationale": "long-running process with no stateful characteristics",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      },
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-9"
+          ],
+          "rationale": "separate Compose service and distinct long-running command",
+          "status": "inferred"
+        },
+        "exposure": [],
+        "id": "worker",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "worker",
+              "ports": [],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "worker"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "healthProbe"
+        ],
+        "workload_type": {
+          "evidence": [],
+          "rationale": "long-running process with no stateful characteristics",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      }
+    ]
+  }
+}

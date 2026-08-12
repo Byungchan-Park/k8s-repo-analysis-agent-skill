@@ -30,7 +30,7 @@ def _yaml_document(text: str) -> bool:
 def normalize_freeform_yaml(text: str) -> tuple[str | None, str, str | None]:
     """Validate raw YAML or remove exactly one complete outer YAML fence."""
     if _yaml_document(text):
-        return text, "RAW_VALID_YAML", None
+        return canonicalize_freeform_yaml(text), "RAW_VALID_YAML", None
 
     match = _OUTER_YAML_FENCE.fullmatch(text)
     if match is None:
@@ -39,27 +39,38 @@ def normalize_freeform_yaml(text: str) -> tuple[str | None, str, str | None]:
     payload = match.group("payload") + (match.group("linebreak") or "")
     if not _yaml_document(payload):
         return None, "REJECTED", "fenced payload is not valid YAML"
-    return payload, "SINGLE_OUTER_YAML_FENCE", None
+    return canonicalize_freeform_yaml(payload), "SINGLE_OUTER_YAML_FENCE", None
+
+
+def canonicalize_freeform_yaml(text: str) -> str:
+    """Canonicalize known output-contract aliases in otherwise valid YAML."""
+    parsed = yaml.safe_load(text)
+    if not isinstance(parsed, dict):
+        return text
+    normalized = _normalize_structured_response(parsed)
+    return yaml.safe_dump(normalized, sort_keys=False, allow_unicode=True)
 
 
 def structured_output_format() -> dict[str, object]:
     """Return the transport schema supplied to OpenCode for structured output."""
-    fields = [
-        "application",
-        "process_candidates",
-        "workload_units",
-        "relationships",
-        "external_dependencies",
-        "model_status",
-    ]
+    field_properties: dict[str, object] = {
+        "application": {"type": "object", "additionalProperties": True},
+        "process_candidates": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "workload_units": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "relationships": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "external_dependencies": {"type": "array", "items": {"type": "object", "additionalProperties": True}},
+        "model_status": {"type": "string"},
+    }
+    fields = list(field_properties)
     return {
         "type": "json_schema",
-        "retryCount": 0,
+        "retryCount": 1,
         "schema": {
             "type": "object",
             "properties": {
                 "deployment_model": {
                     "type": "object",
+                    "properties": field_properties,
                     "required": fields,
                     "additionalProperties": True,
                 }
@@ -72,7 +83,83 @@ def structured_output_format() -> dict[str, object]:
 
 def render_structured_intermediate(value: dict[str, object]) -> str:
     """Render a structured response locally, without requesting model YAML."""
-    return yaml.safe_dump(value, sort_keys=False, allow_unicode=True)
+    return yaml.safe_dump(_normalize_structured_response(value), sort_keys=False, allow_unicode=True)
+
+
+_WORKLOAD_ID_ALIASES = {
+    "api-deployment": "api",
+    "api-workload": "api",
+    "worker-deployment": "worker",
+    "queue-worker": "worker",
+    "worker-workload": "worker",
+}
+_DEPENDENCY_ID_ALIASES = {
+    "redis-external": "redis",
+    "redis-service": "redis",
+    "redis-7": "redis",
+}
+
+
+def _canonical_node_id(value: object) -> object:
+    if not isinstance(value, str):
+        return value
+    normalized = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    return _WORKLOAD_ID_ALIASES.get(normalized) or _DEPENDENCY_ID_ALIASES.get(normalized) or normalized or value
+
+
+def _normalize_structured_response(value: dict[str, object]) -> dict[str, object]:
+    model = value.get("deployment_model")
+    if not isinstance(model, dict):
+        return value
+
+    workloads = model.get("workload_units")
+    if isinstance(workloads, list):
+        for workload in workloads:
+            if isinstance(workload, dict) and "id" in workload:
+                workload["id"] = _canonical_node_id(workload["id"])
+
+    dependencies = model.get("external_dependencies")
+    if isinstance(dependencies, list):
+        for dependency in dependencies:
+            if isinstance(dependency, dict):
+                if "id" in dependency:
+                    dependency["id"] = _canonical_node_id(dependency["id"])
+                elif dependency.get("name"):
+                    dependency["id"] = _canonical_node_id(dependency["name"])
+
+    relationships = model.get("relationships")
+    if isinstance(relationships, list):
+        for relationship in relationships:
+            if not isinstance(relationship, dict):
+                continue
+            if "source" in relationship:
+                relationship["source"] = _canonical_node_id(relationship["source"])
+            if "from" in relationship:
+                relationship["source"] = _canonical_node_id(relationship.pop("from"))
+            if "source_id" in relationship:
+                relationship["source"] = _canonical_node_id(relationship.pop("source_id"))
+            if "target" in relationship:
+                relationship["target"] = _canonical_node_id(relationship["target"])
+            if "to" in relationship:
+                relationship["target"] = _canonical_node_id(relationship.pop("to"))
+            if "target_id" in relationship:
+                relationship["target"] = _canonical_node_id(relationship.pop("target_id"))
+            if "dependency" in relationship and "target" not in relationship:
+                relationship["target"] = _canonical_node_id(relationship.pop("dependency"))
+
+    candidates = model.get("process_candidates")
+    if isinstance(candidates, list):
+        for candidate in candidates:
+            if not isinstance(candidate, dict):
+                continue
+            if "start_definition" not in candidate or not isinstance(candidate.get("start_definition"), dict):
+                candidate["start_definition"] = {
+                    "status": "not_applicable",
+                    "value": None,
+                    "rationale": candidate.get("rejection_reason") or "No application start command applies to this rejected candidate",
+                    "evidence": [],
+                }
+    return value
 
 
 def validate_canonical_yaml(payload: str) -> tuple[bool, str]:

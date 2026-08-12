@@ -1,0 +1,23 @@
+{
+  "classification": "STATIC_PRECHECK_ONLY",
+  "reason": "opencode binary is unavailable in this runtime, so live Solar Pro 2 scored trials were not started.",
+  "conditions": [
+    {
+      "condition": "automatic_evidence_bundle",
+      "precheck": "PASS",
+      "evidence": "ACI-002 handoff example generated from api-worker fixture"
+    },
+    {
+      "condition": "read_only_evidence_tool",
+      "precheck": "NOT_RUN",
+      "evidence": "MCP/tool implementation intentionally out of ACI-004 scope"
+    },
+    {
+      "condition": "filesystem_baseline",
+      "precheck": "NOT_RUN",
+      "evidence": "requires opencode live run"
+    }
+  ],
+  "decision": "Prefer automatic evidence bundle until live read-only evidence tool trials show equal-or-better outcomes.",
+  "safety": "No model-performance denominator was recorded because no scored live trials were run."
+}

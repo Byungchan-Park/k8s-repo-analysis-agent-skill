@@ -1,0 +1,12 @@
+{
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "parts": [
+    {
+      "text": "Analyze this repository for Kubernetes deployment, identify independently deployable workload units, and produce a Deployment Model. Return only the requested Deployment Model without commentary. Use exactly this canonical structure:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "type": "text"
+    }
+  ]
+}

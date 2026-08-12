@@ -44,6 +44,35 @@ def _facts_in_context(facts: list[dict[str, Any]], context: str | None) -> list[
     return [fact for fact in facts if any(_source_in_context(source, context) for source in fact.get("sources", []))]
 
 
+def _python_target_source(target: str) -> str | None:
+    """Convert a mechanically observed Python module/script target to a source path."""
+    module = target.split(":", 1)[0]
+    if not module or any(part in {"", ".."} for part in module.split(".")):
+        return None
+    return module.replace(".", "/") + ".py"
+
+
+def _service_owned_sources(kind: dict[str, list[dict[str, Any]]], service: str | None) -> set[str]:
+    """Return source files explicitly tied to one Compose service command."""
+    if not isinstance(service, str):
+        return set()
+    owned: set[str] = set()
+    service_commands = [fact for fact in kind["compose_service_descriptor"] if _value(fact).get("service") == service]
+    command_texts = {str(_value(fact).get("command") or _value(fact).get("entrypoint")) for fact in service_commands if _value(fact).get("command") or _value(fact).get("entrypoint")}
+    for fact in kind["executable_target"]:
+        value = _value(fact)
+        if value.get("origin") != "compose_command" or value.get("command") not in command_texts:
+            continue
+        source = _python_target_source(str(value.get("target", "")))
+        if source:
+            owned.add(source)
+    return owned
+
+
+def _facts_in_sources(facts: list[dict[str, Any]], sources: set[str]) -> list[dict[str, Any]]:
+    return [fact for fact in facts if any(source in sources for source in fact.get("sources", []))]
+
+
 def _observed(value: Any, facts: list[dict[str, Any]]) -> dict[str, Any]:
     return {"layer": "observed", "status": "observed", "value": value, "evidence": _evidence(facts)}
 
@@ -124,16 +153,35 @@ def build_handoff(repository: str, facts: list[dict[str, Any]], workload_decisio
         service = identity.get("compose_service")
         context, dockerfile, build_facts = _service_context(kind, service) if isinstance(service, str) else (None, None, [])
         scoped = _facts_in_context(facts, context or identity.get("source_prefix"))
+        owned_sources = _service_owned_sources(kind, service)
+        owned_scoped = _facts_in_sources(scoped, owned_sources)
+        service_commands = [fact for fact in kind["compose_service_descriptor"] if _value(fact).get("service") == service and (_value(fact).get("command") or _value(fact).get("entrypoint"))]
         commands = [fact for fact in kind["dockerfile_runtime_command"] if dockerfile and _value(fact).get("dockerfile") == dockerfile]
+        if not commands and service_commands:
+            commands = service_commands
         if not commands:
-            commands = [fact for fact in scoped if fact.get("kind") == "python_launch_guard" and _value(fact).get("launch")]
-        command_field = _observed(_value(commands[0]).get("command") or _value(commands[0]).get("launch"), commands) if commands else _unknown("determine the production container command")
+            commands = [fact for fact in owned_scoped if fact.get("kind") == "python_launch_guard" and _value(fact).get("launch")]
+        command_field = _observed(_value(commands[0]).get("command") or _value(commands[0]).get("entrypoint") or _value(commands[0]).get("launch"), commands) if commands else _unknown("determine the production container command")
+        ownership_field = {
+            "layer": "observed",
+            "status": "observed",
+            "value": "repository_local_build_context",
+            "evidence": _evidence(build_facts),
+        } if context else _unknown("determine whether the service is repository-owned or external")
+        if not context and build_facts and any(fact.get("kind") == "repository_service_ownership" and _value(fact).get("service") == service for fact in facts):
+            ownership_field = {
+                "layer": "unresolved",
+                "status": "ambiguous",
+                "reason": "The service is marked repository-owned but has no repository-local build context.",
+                "evidence": _evidence(build_facts + [fact for fact in facts if fact.get("kind") == "repository_service_ownership" and _value(fact).get("service") == service]),
+            }
         runtime = {
             "command": command_field,
             "args": _unknown("determine command arguments when the runtime definition is shell-form or absent"),
             "working_directory": _unknown("determine the runtime working directory"),
             "build_context": _observed(context, build_facts) if context else _unknown("determine the build context"),
             "dockerfile": _observed(dockerfile, build_facts) if dockerfile else _unknown("determine the Dockerfile"),
+            "ownership": ownership_field,
         }
         controller = dict(decision.get("controller") or {})
         controller_sources = [str(source) for source in controller.get("evidence_sources", [])]
@@ -147,10 +195,10 @@ def build_handoff(repository: str, facts: list[dict[str, Any]], workload_decisio
         inbound = [fact for fact in kind["compose_network_binding"] if _value(fact).get("service") == service]
         inbound += [fact for fact in kind["dockerfile_exposed_port"] if dockerfile and _value(fact).get("dockerfile") == dockerfile]
         config = [fact for fact in kind["compose_environment"] if _value(fact).get("service") == service]
-        config += [fact for fact in scoped if fact.get("kind") in {"dockerfile_environment", "environment_read"}]
+        config += [fact for fact in owned_scoped if fact.get("kind") in {"dockerfile_environment", "environment_read"}]
         state = [fact for fact in kind["compose_volume_mount"] if _value(fact).get("service") == service]
-        state += [fact for fact in scoped if fact.get("kind") == "filesystem_write"]
-        health = [fact for fact in scoped if fact.get("kind") in {"dockerfile_healthcheck", "health_route"}]
+        state += [fact for fact in owned_scoped if fact.get("kind") == "filesystem_write"]
+        health = [fact for fact in owned_scoped if fact.get("kind") in {"dockerfile_healthcheck", "health_route"}]
         image_facts = [fact for fact in kind["compose_build_provenance"] if _value(fact).get("service") == service and _value(fact).get("image_reference")]
         unresolved = ["replica count", "CPU and memory requests/limits", "production image reference", "health probe support and endpoint"]
         workloads.append({
@@ -180,7 +228,8 @@ def build_handoff(repository: str, facts: list[dict[str, Any]], workload_decisio
             relationships.append({"layer": "observed", "source": source, "target": {"id": target_workload or target_service, "kind": "workload" if target_workload else "external_dependency" if target_service in external_ids else "unknown"}, "relationship_type": value.get("relationship_type", "unknown"), "protocol": "unknown", "endpoint_source": "compose depends_on", "evidence": _evidence([fact])})
     for workload_id, service in service_by_workload.items():
         context, _, _ = _service_context(kind, service)
-        for fact in _facts_in_context(kind["endpoint_reference"], context):
+        endpoint_scope = _facts_in_sources(kind["endpoint_reference"], _service_owned_sources(kind, service)) or _facts_in_context(kind["endpoint_reference"], context)
+        for fact in endpoint_scope:
             value = _value(fact)
             try:
                 target = urlsplit(value["endpoint"]).hostname

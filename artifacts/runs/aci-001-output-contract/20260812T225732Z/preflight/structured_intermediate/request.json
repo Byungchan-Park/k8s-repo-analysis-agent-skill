@@ -1,0 +1,74 @@
+{
+  "format": {
+    "retryCount": 1,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment_model": {
+          "additionalProperties": true,
+          "properties": {
+            "application": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "external_dependencies": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "model_status": {
+              "type": "string"
+            },
+            "process_candidates": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "relationships": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "workload_units": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "application",
+            "process_candidates",
+            "workload_units",
+            "relationships",
+            "external_dependencies",
+            "model_status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deployment_model"
+      ],
+      "type": "object"
+    },
+    "type": "json_schema"
+  },
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "parts": [
+    {
+      "text": "This is a harness preflight, not an evaluation. Do not inspect the repository or use tools. Return only one JSON object with a deployment_model object containing exactly these fields: application, process_candidates, workload_units, relationships, external_dependencies, and model_status. Use this transport-only shape with empty placeholder values: {\"deployment_model\":{\"application\":{},\"process_candidates\":[],\"workload_units\":[],\"relationships\":[],\"external_dependencies\":[],\"model_status\":{}}}. Do not analyze or validate any deployment semantics.",
+      "type": "text"
+    }
+  ]
+}

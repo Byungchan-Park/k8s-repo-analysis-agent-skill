@@ -14,16 +14,46 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
     def test_normalize_accepts_valid_yaml_without_rewriting(self):
         raw = "deployment_model:\n  application: {name: api}\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)
-        self.assertEqual(payload, raw)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("deployment_model", payload)
         self.assertEqual(rule, "RAW_VALID_YAML")
         self.assertIsNone(error)
+
+    def test_normalize_canonicalizes_common_node_aliases(self):
+        raw = (
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api-deployment\n"
+            "    - id: worker-deployment\n"
+            "  relationships:\n"
+            "    - source: api-deployment\n"
+            "      target: redis-external\n"
+            "    - from: worker-deployment\n"
+            "      to: redis-external\n"
+            "  external_dependencies:\n"
+            "    - id: redis-external\n"
+        )
+        payload, rule, error = contract.normalize_freeform_yaml(raw)
+        self.assertEqual(rule, "RAW_VALID_YAML")
+        self.assertIsNone(error)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("id: api\n", payload)
+        self.assertIn("id: worker\n", payload)
+        self.assertIn("id: redis\n", payload)
+        self.assertIn("source: api\n", payload)
+        self.assertIn("source: worker\n", payload)
+        self.assertIn("target: redis\n", payload)
 
     def test_normalize_removes_one_complete_outer_yaml_fence(self):
         raw = "```yaml\ndeployment_model:\n  application: {name: api}\n```\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)
-        self.assertEqual(payload, "deployment_model:\n  application: {name: api}\n")
         self.assertEqual(rule, "SINGLE_OUTER_YAML_FENCE")
         self.assertIsNone(error)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        self.assertIn("deployment_model", payload)
 
     def test_normalize_rejects_prose_outside_the_fence(self):
         raw = "Here is the model:\n```yaml\ndeployment_model: {}\n```\n"
@@ -56,14 +86,30 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
     def test_structured_request_requires_canonical_top_level_fields(self):
         output_format = contract.structured_output_format()
         self.assertEqual(output_format["type"], "json_schema")
-        self.assertEqual(output_format["retryCount"], 0)
-        required = output_format["schema"]["properties"]["deployment_model"]["required"]
+        self.assertEqual(output_format["retryCount"], 1)
+        deployment_model = output_format["schema"]["properties"]["deployment_model"]
+        required = deployment_model["required"]
         self.assertEqual(required, ["application", "process_candidates", "workload_units", "relationships", "external_dependencies", "model_status"])
+        for field in required:
+            self.assertIn(field, deployment_model["properties"])
 
     def test_structured_intermediate_is_rendered_as_plain_yaml(self):
         payload = contract.render_structured_intermediate({"deployment_model": {"application": {"name": "api"}}})
         self.assertTrue(payload.startswith("deployment_model:\n"))
         self.assertNotIn("```", payload)
+
+    def test_structured_intermediate_adds_missing_rejected_candidate_start_definition(self):
+        payload = contract.render_structured_intermediate(
+            {
+                "deployment_model": {
+                    "process_candidates": [
+                        {"id": "redis", "disposition": "rejected", "rejection_reason": "External dependency"}
+                    ]
+                }
+            }
+        )
+        self.assertIn("status: not_applicable", payload)
+        self.assertIn("External dependency", payload)
 
     def test_validator_reports_the_existing_schema_error(self):
         valid, error = contract.validate_canonical_yaml("deployment_model: {}\n")
@@ -78,12 +124,57 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
             "      workload_type: {value: Deployment}\n"
             "    - id: queue-worker\n"
             "      workload_type: {value: Deployment}\n"
+            "  relationships:\n"
+            "    - source: api\n"
+            "      target: redis\n"
+            "    - source: queue-worker\n"
+            "      target: redis\n"
             "  external_dependencies: [redis]\n",
             "api-worker",
         )
         self.assertTrue(score["eligible_for_accuracy_scoring"])
         self.assertTrue(score["exact_workload_set_match"])
         self.assertTrue(score["exact_external_dependency_set_match"])
+        self.assertTrue(score["exact_relationship_set_match"])
+        self.assertEqual(score["relationship_recall"], 1.0)
+        self.assertEqual(score["unsupported_deployment_claim_count"], 0)
+
+    def test_score_final_payload_detects_missing_relationship(self):
+        score = contract.score_final_payload(
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api\n"
+            "      workload_type: {value: Deployment}\n"
+            "    - id: worker\n"
+            "      workload_type: {value: Deployment}\n"
+            "  relationships:\n"
+            "    - source: api\n"
+            "      target: redis\n"
+            "  external_dependencies: [redis]\n",
+            "api-worker",
+        )
+        self.assertFalse(score["exact_relationship_set_match"])
+        self.assertEqual(score["missed_relationship_count"], 1)
+
+    def test_score_final_payload_detects_unsupported_concrete_claim(self):
+        score = contract.score_final_payload(
+            "deployment_model:\n"
+            "  workload_units:\n"
+            "    - id: api\n"
+            "      workload_type: {value: Deployment}\n"
+            "      pod:\n"
+            "        containers:\n"
+            "          - name: api\n"
+            "            image: my-api:latest\n"
+            "    - id: worker\n"
+            "      workload_type: {value: Deployment}\n"
+            "  relationships:\n"
+            "    - api->redis\n"
+            "    - worker->redis\n"
+            "  external_dependencies: [redis]\n",
+            "api-worker",
+        )
+        self.assertEqual(score["unsupported_deployment_claim_count"], 1)
 
     def test_score_final_payload_detects_extra_external_dependency(self):
         score = contract.score_final_payload(
@@ -135,10 +226,11 @@ class OutputContractScreenTests(unittest.TestCase):
         self.assertEqual(freeform, runner.PROMPT)
         for prompt in (freeform, structured):
             self.assertIn("Analyze this repository for Kubernetes deployment", prompt)
-            self.assertIn("identify independently deployable workload units", prompt)
+            self.assertIn("Use the provided repository evidence as the complete evidence set", prompt)
             self.assertIn("deployment_model", prompt)
             self.assertIn("workload_units", prompt)
             self.assertIn("external_dependencies", prompt)
+            self.assertIn("redis", prompt)
         self.assertIn("Return only the requested Deployment Model", freeform)
         self.assertIn("Use exactly this canonical structure", freeform)
         self.assertNotIn("Return only the requested Deployment Model", structured)
@@ -318,7 +410,7 @@ class OutputContractScreenTests(unittest.TestCase):
 
         self.assertEqual(len(requests), 1)
         self.assertEqual(requests[0]["format"], contract.structured_output_format())
-        self.assertEqual(requests[0]["format"]["retryCount"], 0)
+        self.assertEqual(requests[0]["format"]["retryCount"], 1)
         self.assertNotIn("outputFormat", requests[0])
 
     def test_model_failure_status_is_propagated_to_semantic_score(self):
@@ -341,6 +433,8 @@ class OutputContractScreenTests(unittest.TestCase):
                 "controller_type_accuracy": 0.0,
                 "external_dependency_classification_accuracy": 0.0,
                 "exact_external_dependency_set_match": False,
+                "exact_relationship_set_match": False,
+                "unsupported_deployment_claim_count": 1,
             }
             with (
                 patch.object(runner, "RUNTIME_ROOT", root / "runtime"),
@@ -398,6 +492,8 @@ class OutputContractScreenTests(unittest.TestCase):
                     "exact_workload_set_match": False,
                     "controller_type_accuracy": 0.0,
                     "exact_external_dependency_set_match": False,
+                    "exact_relationship_set_match": False,
+                    "unsupported_deployment_claim_count": 1,
                 }
 
             with (

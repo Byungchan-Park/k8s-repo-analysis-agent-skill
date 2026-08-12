@@ -1,0 +1,94 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture
+  external_dependencies:
+  - id: redis
+    name: redis
+    workload_type:
+      status: observed
+      value: unknown
+      rationale: Image-only third-party infrastructure
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:10-11
+  model_status: complete_with_unknowns
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.api
+      rationale: Service command in docker-compose
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:3-5
+    rejection_reason: null
+  - id: worker
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.worker
+      rationale: Service command in docker-compose
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-8
+  relationships: []
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: observed
+      rationale: Separate Compose service with distinct long-running command
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:1-5
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Long-running process with no state requirements
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/api.py:1-2
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports:
+        - name: http
+          port: 8000
+          target: 8000
+          status: observed
+          rationale: Compose port mapping
+          evidence:
+          - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:4
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - health
+  - id: worker
+    process_ids:
+    - worker
+    boundary:
+      status: observed
+      rationale: Separate Compose service with distinct long-running command
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/docker-compose.yml:6-8
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Long-running process with no state requirements
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225732Z/frozen-input/fixture/app/worker.py:1-2
+    pod:
+      containers:
+      - name: worker
+        build: null
+        runtime: null
+        start: null
+        ports: []
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - health

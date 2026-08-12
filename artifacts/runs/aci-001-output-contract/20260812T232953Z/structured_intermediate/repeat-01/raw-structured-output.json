@@ -1,0 +1,188 @@
+{
+  "deployment_model": {
+    "application": {
+      "name": "k8s-repo-analysis-agent-skill-work"
+    },
+    "external_dependencies": [
+      {
+        "build": null,
+        "config": [],
+        "health": null,
+        "id": "redis",
+        "name": "redis:7",
+        "ports": [],
+        "secrets": [],
+        "storage": [],
+        "type": "image",
+        "unknowns": [
+          "type",
+          "name",
+          "ports",
+          "config",
+          "secrets",
+          "storage",
+          "health"
+        ]
+      }
+    ],
+    "model_status": "complete_with_unknowns",
+    "process_candidates": [
+      {
+        "disposition": "accepted",
+        "id": "api",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+          ],
+          "rationale": "Service 'api' has command 'python -m app.api' in docker-compose.yml",
+          "status": "observed",
+          "value": "python -m app.api"
+        }
+      },
+      {
+        "disposition": "accepted",
+        "id": "worker",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+          ],
+          "rationale": "Service 'worker' has command 'python -m app.worker' in docker-compose.yml",
+          "status": "observed",
+          "value": "python -m app.worker"
+        }
+      },
+      {
+        "disposition": "rejected",
+        "id": "redis",
+        "rejection_reason": "Third-party image, not an application workload",
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+          ],
+          "rationale": "Service 'redis' is a third-party image (redis:7) and is not an application workload",
+          "status": "not_applicable",
+          "value": null
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "evidence": [
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/app/api.py"
+        ],
+        "rationale": "Service 'api' uses environment variable REDIS_URL (defaulting to 'redis') in app/api.py",
+        "source": "api",
+        "target": "redis",
+        "type": "depends_on"
+      },
+      {
+        "evidence": [
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/app/worker.py"
+        ],
+        "rationale": "Service 'worker' uses environment variable REDIS_URL (defaulting to 'redis') in app/worker.py",
+        "source": "worker",
+        "target": "redis",
+        "type": "depends_on"
+      }
+    ],
+    "workload_units": [
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+          ],
+          "rationale": "Service 'api' is a separate Compose service with distinct command and port",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "api",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "api",
+              "ports": [
+                {
+                  "evidence": [
+                    "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+                  ],
+                  "name": "http",
+                  "port": 8000,
+                  "rationale": "Service 'api' maps port 8000 in docker-compose.yml",
+                  "status": "observed",
+                  "target_port": 8000
+                }
+              ],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "api"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "liveness",
+          "readiness"
+        ],
+        "workload_type": {
+          "evidence": [],
+          "rationale": "Service 'api' is a long-running HTTP API with no persistent state requirements",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      },
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml"
+          ],
+          "rationale": "Service 'worker' is a separate Compose service with distinct command and depends_on",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "worker",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "worker",
+              "ports": [],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "worker"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image",
+          "liveness",
+          "readiness"
+        ],
+        "workload_type": {
+          "evidence": [],
+          "rationale": "Service 'worker' is a long-running queue worker with no persistent state requirements",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      }
+    ]
+  }
+}

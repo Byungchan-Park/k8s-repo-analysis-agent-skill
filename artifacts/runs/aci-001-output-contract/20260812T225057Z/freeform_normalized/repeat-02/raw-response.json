@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.00140075,
+    "finish": "stop",
+    "id": "msg_ff82e656a001XC0I15LkfqflkX",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff82e2e6e001Atg7m2afSg7G4T",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007d1d1f3ffebHukF70L7ESLYQ",
+    "time": {
+      "completed": 1786575225462,
+      "created": 1786575218026
+    },
+    "tokens": {
+      "cache": {
+        "read": 2048,
+        "write": 0
+      },
+      "input": 4739,
+      "output": 864,
+      "reasoning": 0,
+      "total": 7651
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff82e6ce0001H2ssGtt9WfB3dv",
+      "messageID": "msg_ff82e656a001XC0I15LkfqflkX",
+      "sessionID": "ses_007d1d1f3ffebHukF70L7ESLYQ",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff82e6ce30018cD3ZYG09fLXF1",
+      "messageID": "msg_ff82e656a001XC0I15LkfqflkX",
+      "sessionID": "ses_007d1d1f3ffebHukF70L7ESLYQ",
+      "text": "deployment_model:\n  application:\n    name: \"k8s-repo-analysis-agent-skill-work\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"inferred\"\n        value: null\n        rationale: \"Inferred from docker-compose.yml service configuration\"\n        evidence: [\"/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:1-5\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"inferred\"\n        value: null\n        rationale: \"Inferred from docker-compose.yml service configuration\"\n        evidence: [\"/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:6-8\"]\n      rejection_reason: null\n    - id: \"redis\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"inferred\"\n        value: null\n        rationale: \"Inferred from docker-compose.yml service configuration\"\n        evidence: [\"/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:10-11\"]\n      rejection_reason: null\n  workload_units:\n    - id: \"api-worker-unit\"\n      process_ids: [\"api\", \"worker\"]\n      boundary:\n        status: \"inferred\"\n        rationale: \"Shares same codebase and dependencies, different execution modes\"\n        evidence: [\"/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:3-4,7-8\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Stateless services with no persistent storage requirements\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"api-container\"\n            build: \".\"\n            runtime: \"python -m app.api\"\n            start: null\n            ports: [{\"container\": 8000, \"protocol\": \"TCP\"}]\n            config: []\n            secrets: []\n            storage: []\n            health: null\n          - name: \"worker-container\"\n            build: \".\"\n            runtime: \"python -m app.worker\"\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n    - id: \"redis-unit\"\n      process_ids: [\"redis\"]\n      boundary:\n        status: \"inferred\"\n        rationale: \"Standard external dependency used by this application\"\n        evidence: [\"/opt/data/ks-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T225057Z/frozen-input/fixture/docker-compose.yml:10-11\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"External dependency with standard stateless deployment\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"redis-container\"\n            build: null\n            runtime: \"redis:7\"\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n  relationships: [{\"source\": \"api-worker-unit\", \"target\": \"redis-unit\", \"type\": \"depends_on\"}]\n  external_dependencies: []\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786575225390,
+        "start": 1786575219939
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.00140075,
+      "id": "prt_ff82e8252001T6WJhNg0OFifeE",
+      "messageID": "msg_ff82e656a001XC0I15LkfqflkX",
+      "reason": "stop",
+      "sessionID": "ses_007d1d1f3ffebHukF70L7ESLYQ",
+      "snapshot": "98fd6323f619dc7369b9e8dc01f52e2414cf0f79",
+      "tokens": {
+        "cache": {
+          "read": 2048,
+          "write": 0
+        },
+        "input": 4739,
+        "output": 864,
+        "reasoning": 0,
+        "total": 7651
+      },
+      "type": "step-finish"
+    }
+  ]
+}

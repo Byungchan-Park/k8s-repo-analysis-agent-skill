@@ -1,0 +1,16 @@
+deployment_model:
+  application:
+    name: "k8s-repo-analysis-agent-skill-work"
+  process_candidates:
+    - id: "pc-001"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "No Kubernetes deployment artifacts or containerization evidence found in the repository"
+        evidence: []
+      rejection_reason: "No containerized components or Kubernetes workload definitions observed"
+  workload_units: []
+  relationships: []
+  external_dependencies: []
+  model_status: "insufficient_evidence"

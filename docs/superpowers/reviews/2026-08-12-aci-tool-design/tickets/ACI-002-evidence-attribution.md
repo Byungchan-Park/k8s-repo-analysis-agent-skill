@@ -1,7 +1,7 @@
 # ACI-002 — Preserve workload-scoped and ownership-safe evidence
 
 **Priority:** P1  
-**State:** Proposed  
+**State:** Implemented  
 **Type:** Vertical slice  
 **Dependencies:** None
 

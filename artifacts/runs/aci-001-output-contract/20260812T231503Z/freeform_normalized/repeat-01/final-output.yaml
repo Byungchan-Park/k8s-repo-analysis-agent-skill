@@ -1,0 +1,89 @@
+deployment_model:
+  application:
+    name: "app"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Explicitly defined in docker-compose.yml for 'api' service"
+        evidence: ["File: docker-compose.yml", "File: app/api.py"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Explicitly defined in docker-compose.yml for 'worker' service"
+        evidence: ["File: docker-compose.yml", "File: app/work.py"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "Image-only third-party infrastructure, not an application workload"
+        evidence: ["File: docker-compose.yml"]
+      rejection_reason: "Third-party infrastructure"
+  workload_units:
+    - id: "api"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Has its own Compose service and long-running command"
+        evidence: ["File: docker-compose.yml", "File: app/api.py"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless, long-running service with no special requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "api"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+    - id: "worker"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Has its own Compose service and long-running command"
+        evidence: ["File: docker-compose.yml", "File: app/worker.py"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless, long-running service with no special requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "worker"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health_probes"]
+  relationships:
+    - from: "api"
+      to: "redis"
+      type: "depends_on"
+    - from: "worker"
+      to: "redis"
+      type: "depends_on"
+  external_dependencies:
+    - id: "redis"
+      name: "redis:7"
+      type: "image"
+  model_status: "complete_with_unknowns"

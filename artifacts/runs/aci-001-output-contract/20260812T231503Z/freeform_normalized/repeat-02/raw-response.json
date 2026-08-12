@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.000175,
+    "finish": "stop",
+    "id": "msg_ff842ff60001VHvQgpXD3LcJnE",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff842fd2100148Pb8772BuiMkB",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T231503Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007bd0321ffeLCbD9rwUmHYljc",
+    "time": {
+      "completed": 1786576574358,
+      "created": 1786576568160
+    },
+    "tokens": {
+      "cache": {
+        "read": 6048,
+        "write": 0
+      },
+      "input": 6,
+      "output": 694,
+      "reasoning": 0,
+      "total": 6748
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff8430580001Lw8E4CGzpIPoyC",
+      "messageID": "msg_ff842ff60001VHvQgpXD3LcJnE",
+      "sessionID": "ses_007bd0321ffeLCbD9rwUmHYljc",
+      "snapshot": "d1fec32e7d19d5cd9d2849a74a3f3d2855e66acd",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff8430583001CzmBl1Ybw9vplG",
+      "messageID": "msg_ff842ff60001VHvQgpXD3LcJnE",
+      "sessionID": "ses_007bd0321ffeLCbD9rwUmHYljc",
+      "text": "deployment_model:\n  application:\n    name: \"app\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.api\"\n        rationale: \"Explicitly defined in docker-compose.yml for 'api' service\"\n        evidence: [\"File: docker-compose.yml\", \"File: app/api.py\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.worker\"\n        rationale: \"Explicitly defined in docker-compose.yml for 'worker' service\"\n        evidence: [\"File: docker-compose.yml\", \"File: app/work.py\"]\n      rejection_reason: null\n    - id: \"redis\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"not_applicable\"\n        value: null\n        rationale: \"External dependency with no application workload significance\"\n        evidence: [\"File: docker-compose.yml\"]\n      rejection_reason: null\n  workload_units:\n    - id: \"api-deployment\"\n      process_ids: [\"api\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Defined as separate service in docker-compose.yml with distinct command\"\n        evidence: [\"File: docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running workload with no persistence requirements\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"api\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns:\n        - replicas\n        - resources\n        - image_name\n        - health_probes\n    - id: \"worker-deployment\"\n      process_ids: [\"worker\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Defined as separate service in docker-compose.yml with distinct command\"\n        evidence: [\"File: docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running workload with no persistence requirements\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"worker\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns:\n        - replicas\n        - resources\n        - image_name\n        - health_probes\n  relationships:\n    - source: \"api-deployment\"\n      target: \"redis-external\"\n      rationale: \"REDIS_URL environment variable dependency observed in source code\"\n      evidence: [\"File: app/api.py\"]\n    - source: \"worker-deployment\"\n      target: \"redis-external\"\n      rationale: \"REDIS_URL environment variable dependency observed in source code\"\n      evidence: [\"File: app/worker.py\"]\n  external_dependencies:\n    - id: \"redis-external\"\n      name: \"redis\"\n      image: \"redis:7\"\n      version: \"7\"\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786576574287,
+        "start": 1786576569731
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.000175,
+      "id": "prt_ff8431770001hHSkvQBUypvxJq",
+      "messageID": "msg_ff842ff60001VHvQgpXD3LcJnE",
+      "reason": "stop",
+      "sessionID": "ses_007bd0321ffeLCbD9rwUmHYljc",
+      "snapshot": "d1fec32e7d19d5cd9d2849a74a3f3d2855e66acd",
+      "tokens": {
+        "cache": {
+          "read": 6048,
+          "write": 0
+        },
+        "input": 6,
+        "output": 694,
+        "reasoning": 0,
+        "total": 6748
+      },
+      "type": "step-finish"
+    }
+  ]
+}

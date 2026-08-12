@@ -1,0 +1,140 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work
+  external_dependencies:
+  - id: redis
+    type: image
+    name: redis:7
+    build: null
+    ports: []
+    config: []
+    secrets: []
+    storage: []
+    health: null
+    unknowns:
+    - type
+    - name
+    - ports
+    - config
+    - secrets
+    - storage
+    - health
+  model_status: complete_with_unknowns
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.api
+      rationale: Service 'api' has command 'python -m app.api' in docker-compose.yml
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: null
+  - id: worker
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.worker
+      rationale: Service 'worker' has command 'python -m app.worker' in docker-compose.yml
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: null
+  - id: redis
+    disposition: rejected
+    start_definition:
+      status: not_applicable
+      value: null
+      rationale: Service 'redis' is a third-party image (redis:7) and is not an application
+        workload
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    rejection_reason: Third-party image, not an application workload
+  relationships:
+  - source: api
+    target: redis
+    type: depends_on
+    rationale: Service 'api' uses environment variable REDIS_URL (defaulting to 'redis')
+      in app/api.py
+    evidence:
+    - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/app/api.py
+  - source: worker
+    target: redis
+    type: depends_on
+    rationale: Service 'worker' uses environment variable REDIS_URL (defaulting to
+      'redis') in app/worker.py
+    evidence:
+    - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/app/worker.py
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: observed
+      rationale: Service 'api' is a separate Compose service with distinct command
+        and port
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Service 'api' is a long-running HTTP API with no persistent state
+        requirements
+      evidence: []
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports:
+        - name: http
+          port: 8000
+          target_port: 8000
+          status: observed
+          rationale: Service 'api' maps port 8000 in docker-compose.yml
+          evidence:
+          - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - liveness
+    - readiness
+  - id: worker
+    process_ids:
+    - worker
+    boundary:
+      status: observed
+      rationale: Service 'worker' is a separate Compose service with distinct command
+        and depends_on
+      evidence:
+      - /opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T232953Z/frozen-input/fixture/docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Service 'worker' is a long-running queue worker with no persistent
+        state requirements
+      evidence: []
+    pod:
+      containers:
+      - name: worker
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image
+    - liveness
+    - readiness
