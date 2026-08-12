@@ -1,0 +1,20 @@
+```yaml
+workloads:
+  - id: app
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies:
+  - id: db
+```
+
+### Explanation:
+- **app** service meets the criteria for a `Deployment` because:
+  - It has a production executable process (`uvicorn` ASGI app)
+  - No finite/scheduled execution signals
+  - Repository owns the implementation (Dockerfile, `app.main:app`, poetry build)
+- **db** service is an external dependency because:
+  - Uses third-party image (`postgres:11.5-alpine`)
+  - No repository-owned implementation or build/runtime definition
+- No other components meet workload criteria (e.g., `CMD`/`docker-compose.yml` signals don't create new workloads)

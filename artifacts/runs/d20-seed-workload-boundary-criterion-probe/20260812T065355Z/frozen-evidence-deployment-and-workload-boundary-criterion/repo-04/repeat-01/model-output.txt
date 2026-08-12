@@ -1,0 +1,21 @@
+```yaml
+workloads:
+  - id: fastapi
+    controller: Deployment
+  - id: worker
+    controller: Deployment
+  - id: flower
+    controller: Deployment
+non_workloads: []
+external_dependencies:
+  - redis
+```
+
+### Explanation:
+1. **fastapi** (source: `docker-compose.yml` with local build context, `Dockerfile`, and `main.py` with uvicorn launch guard) - Classified as a repository-owned application workload with a `Deployment` controller. It has a local build definition, no finite/scheduled execution needs, and no stateful requirements.
+
+2. **worker** (source: `docker-compose.yml` with local build context, `celery_app/Dockerfile` with Celery worker command) - Classified as a repository-owned application workload with a `Deployment` controller. It has a local build definition, no finite/scheduled execution needs, and no stateful requirements.
+
+3. **flower** (source: `docker-compose.yml` with third-party image) - Classified as an `external_dependency` because it uses a third-party image (`mher/flower:0.9.7`) with no repository-owned implementation or build/runtime definition.
+
+4. **redis** (source: `docker-compose.yml` with third-party image) - Classified as an `external_dependency` because it uses a third-party image (`redis:6.0`) with no repository-owned implementation or build/runtime definition.

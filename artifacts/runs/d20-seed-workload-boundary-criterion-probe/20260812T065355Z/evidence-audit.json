@@ -1,0 +1,40 @@
+{
+  "condition_checks": {
+    "deployment_criterion_identical": true,
+    "evidence_byte_identical": true,
+    "ground_truth_sha256_matches_d19": true,
+    "seed_only_in_B": true
+  },
+  "frozen_evidence_sha256": "310abeb3df4691c15eac8f84b3e6044cd227707db6197a42c17f319d0f733594",
+  "ground_truth_sha256": "e019c5d940d4f0784c5bc1006fce4cd00889bf86eaa3f61c2ad2a6a24a4b48ad",
+  "repository_checks": {
+    "repo-01": {
+      "evidence_readable": true,
+      "evidence_source_paths_present": true,
+      "no_workload_or_controller_conclusions": true,
+      "snapshot_leakage_absent": true,
+      "snapshot_matches_d19": true
+    },
+    "repo-02": {
+      "evidence_readable": true,
+      "evidence_source_paths_present": true,
+      "no_workload_or_controller_conclusions": true,
+      "snapshot_leakage_absent": true,
+      "snapshot_matches_d19": true
+    },
+    "repo-03": {
+      "evidence_readable": true,
+      "evidence_source_paths_present": true,
+      "no_workload_or_controller_conclusions": true,
+      "snapshot_leakage_absent": true,
+      "snapshot_matches_d19": true
+    },
+    "repo-04": {
+      "evidence_readable": true,
+      "evidence_source_paths_present": true,
+      "no_workload_or_controller_conclusions": true,
+      "snapshot_leakage_absent": true,
+      "snapshot_matches_d19": true
+    }
+  }
+}

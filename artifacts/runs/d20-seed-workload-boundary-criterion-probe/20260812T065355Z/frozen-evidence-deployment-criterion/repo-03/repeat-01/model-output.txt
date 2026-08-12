@@ -1,0 +1,11 @@
+workloads:
+  - id: recommender
+    controller: Deployment
+  - id: fraud_detection
+    controller: Deployment
+  - id: chatbot
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies: []

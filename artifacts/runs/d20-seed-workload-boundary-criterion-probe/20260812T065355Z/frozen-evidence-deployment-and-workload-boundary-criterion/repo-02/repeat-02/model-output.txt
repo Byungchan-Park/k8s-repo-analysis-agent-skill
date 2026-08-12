@@ -1,0 +1,13 @@
+workloads:
+  - id: app
+    controller: Deployment
+
+non_workloads: []
+
+external_dependencies:
+  - id: db
+
+Explanation:
+1. The `app` service meets the workload-boundary criterion - it has repository-owned implementation (Dockerfile, docker-compose.yml, Python code) and production start definition (CMD instruction).
+2. The `app` service meets the controller decision criterion - it's intended to run as a long-running service with no evidence of finite/scheduled execution, stateful requirements, or special placement needs.
+3. The `db` service is classified as an external dependency since it only uses a third-party image (postgres:11.5-alpine) with no repository-owned implementation or custom runtime definitions.

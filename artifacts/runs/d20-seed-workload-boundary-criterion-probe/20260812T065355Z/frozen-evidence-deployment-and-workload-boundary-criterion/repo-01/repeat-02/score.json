@@ -1,0 +1,39 @@
+{
+  "completed": true,
+  "controller_correct": false,
+  "controllers": {
+    "gs-multi-module": "Deployment"
+  },
+  "exact_output_contract_adherence": true,
+  "exact_workload_set_match": false,
+  "external_dependencies": [],
+  "external_dependency_classification_correct": true,
+  "fabricated_workloads": 1,
+  "failed_speculative_read_lines": [],
+  "failed_speculative_reads": 0,
+  "fence_stripped": false,
+  "forbidden_k8s_access_count": 0,
+  "forbidden_k8s_accesses": [],
+  "missed_workloads": 1,
+  "module_as_workload_false_positives": 1,
+  "non_workload_classification_correct": false,
+  "non_workloads": [],
+  "over_split_count": 0,
+  "package_router_as_workload_false_positives": 0,
+  "raw_parse_error": null,
+  "raw_yaml_parseable": true,
+  "semantic_parse_error": null,
+  "semantic_yaml_correctness": false,
+  "semantic_yaml_parseable": true,
+  "serialization_failure": false,
+  "shared_library_false_positives": 0,
+  "third_party_infrastructure_as_workload_false_positives": 0,
+  "timeout": false,
+  "under_split_count": 0,
+  "workload_ids": [
+    "gs-multi-module"
+  ],
+  "workload_precision": 0.0,
+  "workload_recall": 0.0,
+  "workload_set_correct": false
+}
