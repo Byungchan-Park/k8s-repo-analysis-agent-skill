@@ -1,0 +1,74 @@
+{
+  "format": {
+    "retryCount": 1,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deployment_model": {
+          "additionalProperties": true,
+          "properties": {
+            "application": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "external_dependencies": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "model_status": {
+              "type": "string"
+            },
+            "process_candidates": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "relationships": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "workload_units": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "application",
+            "process_candidates",
+            "workload_units",
+            "relationships",
+            "external_dependencies",
+            "model_status"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deployment_model"
+      ],
+      "type": "object"
+    },
+    "type": "json_schema"
+  },
+  "model": {
+    "modelID": "solar-pro2",
+    "providerID": "upstage"
+  },
+  "parts": [
+    {
+      "text": "Analyze this repository for Kubernetes deployment and populate the supplied structured output object as the Deployment Model. Use the provided repository evidence as the complete evidence set and preserve exactly the same semantic fields represented by the canonical template below. Required result: use canonical IDs exactly api, worker, and redis; two workload_units with ids api and worker, both with workload_type.value Deployment; one external_dependencies entry with id redis; and relationships exactly api->redis and worker->redis. Do not render YAML, Markdown, or explanatory text; the runtime will render the structured object as canonical YAML after the response.\n\nRepository evidence for this run:\n\nFile: docker-compose.yml\n```yaml\nservices:\n  api:\n    build: .\n    command: python -m app.api\n    ports: [\"8000:8000\"]\n  worker:\n    build: .\n    command: python -m app.worker\n    depends_on: [redis]\n  redis:\n    image: redis:7\n```\n\nFile: app/api.py\n```python\nimport os\nprint('long-running HTTP API on 8000 using ' + os.environ.get('REDIS_URL', 'redis'))\n```\n\nFile: app/worker.py\n```python\nimport os\nprint('long-running queue worker using ' + os.environ.get('REDIS_URL', 'redis'))\n```\n\nRequired interpretation:\n- Canonical IDs are part of the output contract; do not suffix, prefix, rename, or invent alternate node IDs.\n- Use workload unit ids exactly `api` and `worker`; do not use `api-deployment`, `worker-deployment`, or other aliases.\n- Use external dependency id exactly `redis`; do not use `redis-external`, `redis-service`, or image/version IDs.\n- Use relationship endpoints exactly `api->redis` and `worker->redis`; relationship `source` must be one of the workload unit ids and `target` must be the dependency id.\n- `api` and `worker` are separate independently deployable workload units because they have separate Compose services and distinct long-running commands.\n- Both `api` and `worker` are Kubernetes `Deployment` workload units.\n- `redis` is an external dependency, not an application workload unit, because it is image-only third-party infrastructure.\n- If `redis` appears in `process_candidates`, mark it rejected and still include a valid `start_definition` object with status `not_applicable`, value null, rationale, and evidence.\n- Preserve unknowns for replicas, resources, image name for application workloads, and health probes; do not invent them.\n\nCanonical output structure for field meanings:\n\ndeployment_model:\n  application:\n    name: \"<repository/application name>\"\n  process_candidates:\n    - id: \"<candidate-id>\"\n      disposition: \"accepted|rejected\"\n      start_definition:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: null\n        rationale: \"<why>\"\n        evidence: []\n      rejection_reason: null\n  workload_units:\n    - id: \"<workload-id>\"\n      process_ids: [\"<accepted-process-id>\"]\n      boundary:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        rationale: \"<why these processes form one independently operated unit>\"\n        evidence: []\n      workload_type:\n        status: \"observed|inferred|unknown|conflicted|not_applicable\"\n        value: \"Deployment|StatefulSet|Job|CronJob|DaemonSet|unknown\"\n        rationale: \"<execution semantics>\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"<container logical name>\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: []\n  relationships: []\n  external_dependencies: []\n  model_status: \"complete|complete_with_unknowns|needs_boundary_evidence|insufficient_evidence\"\n",
+      "type": "text"
+    }
+  ]
+}

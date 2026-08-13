@@ -1,0 +1,49 @@
+{
+  "condition": "structured_intermediate",
+  "finalization": {
+    "final_payload_available": true,
+    "normalization_error": null,
+    "normalization_rule": "STRUCTURED_JSON_TO_YAML"
+  },
+  "fixture": "api-worker",
+  "fixture_hash_after": {
+    "frozen_fixture_sha256": {
+      "app/api.py": "4f0d727c0f4998aa5cec04e3b146383aabcdef16f6d2153b4c38b1fe12871855",
+      "app/worker.py": "7b6d3a8f67bfaa87908849900fe792f299b3ec211c0a517e3b61910f129cd83e",
+      "docker-compose.yml": "422eae629b8a783561a0db1cb6637416626e16f38f04ee2b35c1d6f582987615"
+    },
+    "frozen_truth_sha256": {
+      "api-worker.json": "04a48faeadf94371451436e9a69c5d3a3fbc2834d172859c28330a1146ed6a65"
+    },
+    "source_fixture_sha256": {
+      "app/api.py": "4f0d727c0f4998aa5cec04e3b146383aabcdef16f6d2153b4c38b1fe12871855",
+      "app/worker.py": "7b6d3a8f67bfaa87908849900fe792f299b3ec211c0a517e3b61910f129cd83e",
+      "docker-compose.yml": "422eae629b8a783561a0db1cb6637416626e16f38f04ee2b35c1d6f582987615"
+    },
+    "source_truth_sha256": {
+      "api-worker.json": "04a48faeadf94371451436e9a69c5d3a3fbc2834d172859c28330a1146ed6a65"
+    }
+  },
+  "fixture_hash_before": {
+    "frozen_fixture_sha256": {
+      "app/api.py": "4f0d727c0f4998aa5cec04e3b146383aabcdef16f6d2153b4c38b1fe12871855",
+      "app/worker.py": "7b6d3a8f67bfaa87908849900fe792f299b3ec211c0a517e3b61910f129cd83e",
+      "docker-compose.yml": "422eae629b8a783561a0db1cb6637416626e16f38f04ee2b35c1d6f582987615"
+    },
+    "frozen_truth_sha256": {
+      "api-worker.json": "04a48faeadf94371451436e9a69c5d3a3fbc2834d172859c28330a1146ed6a65"
+    },
+    "source_fixture_sha256": {
+      "app/api.py": "4f0d727c0f4998aa5cec04e3b146383aabcdef16f6d2153b4c38b1fe12871855",
+      "app/worker.py": "7b6d3a8f67bfaa87908849900fe792f299b3ec211c0a517e3b61910f129cd83e",
+      "docker-compose.yml": "422eae629b8a783561a0db1cb6637416626e16f38f04ee2b35c1d6f582987615"
+    },
+    "source_truth_sha256": {
+      "api-worker.json": "04a48faeadf94371451436e9a69c5d3a3fbc2834d172859c28330a1146ed6a65"
+    }
+  },
+  "prompt_requests": 1,
+  "reason": "canonical payload validation failed",
+  "repeat": 2,
+  "status": "MODEL_FAILURE"
+}

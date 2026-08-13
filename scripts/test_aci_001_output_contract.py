@@ -46,6 +46,48 @@ class NormalizeFreeformYamlTests(unittest.TestCase):
         self.assertIn("source: worker\n", payload)
         self.assertIn("target: redis\n", payload)
 
+    def test_normalize_fills_missing_accepted_workload_with_conservative_shell(self):
+        raw = (
+            "deployment_model:\n"
+            "  application: {name: api-worker}\n"
+            "  process_candidates:\n"
+            "    - id: api\n"
+            "      disposition: accepted\n"
+            "      start_definition:\n"
+            "        status: observed\n"
+            "        value: python -m app.api\n"
+            "        rationale: API service command observed\n"
+            "        evidence: [docker-compose.yml]\n"
+            "    - id: worker\n"
+            "      disposition: accepted\n"
+            "      start_definition:\n"
+            "        status: observed\n"
+            "        value: python -m app.worker\n"
+            "        rationale: Worker service command observed\n"
+            "        evidence: [docker-compose.yml]\n"
+            "  workload_units:\n"
+            "    - id: worker\n"
+            "      process_ids: [worker]\n"
+            "      boundary: {status: inferred, rationale: Worker boundary, evidence: [docker-compose.yml]}\n"
+            "      workload_type: {status: inferred, value: Deployment, rationale: Worker, evidence: [docker-compose.yml]}\n"
+            "      pod:\n"
+            "        containers:\n"
+            "          - name: worker\n"
+            "  relationships: []\n"
+            "  external_dependencies: []\n"
+            "  model_status: complete_with_unknowns\n"
+        )
+        payload, rule, error = contract.normalize_freeform_yaml(raw)
+        self.assertEqual(rule, "RAW_VALID_YAML")
+        self.assertIsNone(error)
+        self.assertIsNotNone(payload)
+        assert payload is not None
+        valid, validation_output = contract.validate_canonical_yaml(payload)
+        self.assertTrue(valid, validation_output)
+        self.assertIn("id: api\n", payload)
+        self.assertIn("process_ids:\n    - api\n", payload)
+        self.assertIn("Accepted long-running process candidate", payload)
+
     def test_normalize_removes_one_complete_outer_yaml_fence(self):
         raw = "```yaml\ndeployment_model:\n  application: {name: api}\n```\n"
         payload, rule, error = contract.normalize_freeform_yaml(raw)

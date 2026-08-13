@@ -1,0 +1,9 @@
+{
+  "condition": "structured-output-contract",
+  "eligible_for_accuracy_scoring": false,
+  "fixture": "api-worker",
+  "model_parse_error": null,
+  "outcome_reason": "canonical payload validation failed",
+  "semantic_contract_pass": false,
+  "status": "MODEL_FAILURE"
+}

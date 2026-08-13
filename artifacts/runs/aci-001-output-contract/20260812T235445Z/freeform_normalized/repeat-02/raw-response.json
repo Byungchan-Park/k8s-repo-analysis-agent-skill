@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.000148,
+    "finish": "stop",
+    "id": "msg_ff8680e2200137ajiA34zgU1E3",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff8680ba9001xNmlVlUomJSRid",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T235445Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_00797f4a0ffeNSpZdzDsMlPYyp",
+    "time": {
+      "completed": 1786579002732,
+      "created": 1786578996770
+    },
+    "tokens": {
+      "cache": {
+        "read": 6144,
+        "write": 0
+      },
+      "input": 8,
+      "output": 584,
+      "reasoning": 0,
+      "total": 6736
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff868159e001PTUfjqAv5WGS3A",
+      "messageID": "msg_ff8680e2200137ajiA34zgU1E3",
+      "sessionID": "ses_00797f4a0ffeNSpZdzDsMlPYyp",
+      "snapshot": "cd68cc3831a0f943b74d9e49a9bb062c5ccc9aa2",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff86815a50011CpymIfDtAtvG8",
+      "messageID": "msg_ff8680e2200137ajiA34zgU1E3",
+      "sessionID": "ses_00797f4a0ffeNSpZdzDsMlPYyp",
+      "text": "deployment_model:\n  application:\n    name: \"app\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.api\"\n        rationale: \"Command specified in docker-compose.yml for 'api' service\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.worker\"\n        rationale: \"Command specified in docker-compose.yml for 'worker' service\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"redis\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"not_applicable\"\n        value: null\n        rationale: \"Third-party infrastructure service, not an application workload unit\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: \"Third-party infrastructure service\"\n  workload_units:\n    - id: \"api\"\n      process_ids: [\"api\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct long-running command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running service with no special persistence/pod management needs\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"api\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health\"]\n    - id: \"worker\"\n      process_ids: [\"worker\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct long-running command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running service with no special persistence/pod management needs\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"worker\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health\"]\n  relationships:\n    - source: \"api\"\n      target: \"redis\"\n    - source: \"worker\"\n      target: \"redis\"\n  external_dependencies:\n    - id: \"redis\"\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786579002665,
+        "start": 1786578998693
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.000148,
+      "id": "prt_ff868254c001qmh4gUK9BW4O1G",
+      "messageID": "msg_ff8680e2200137ajiA34zgU1E3",
+      "reason": "stop",
+      "sessionID": "ses_00797f4a0ffeNSpZdzDsMlPYyp",
+      "snapshot": "cd68cc3831a0f943b74d9e49a9bb062c5ccc9aa2",
+      "tokens": {
+        "cache": {
+          "read": 6144,
+          "write": 0
+        },
+        "input": 8,
+        "output": 584,
+        "reasoning": 0,
+        "total": 6736
+      },
+      "type": "step-finish"
+    }
+  ]
+}

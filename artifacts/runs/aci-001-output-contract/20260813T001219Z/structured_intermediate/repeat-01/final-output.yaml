@@ -1,0 +1,123 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work
+  external_dependencies:
+  - id: redis
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: null
+      rationale: Redis is third-party infrastructure referenced via environment variable
+        REDIS_URL
+      evidence:
+      - docker-compose.yml
+      - app/api.py
+      - app/worker.py
+    rejection_reason: null
+  model_status: complete_with_unknowns
+  process_candidates:
+  - disposition: accepted
+    id: api
+    start_definition:
+      evidence:
+      - docker-compose.yml
+      - app/api.py
+      rationale: Compose service with long-running command 'python -m app.api' and
+        port 8000
+      status: observed
+      value: python -m app.api
+    rejection_reason: null
+  - disposition: accepted
+    id: worker
+    start_definition:
+      evidence:
+      - docker-compose.yml
+      - app/worker.py
+      rationale: Compose service with long-running command 'python -m app.worker'
+      status: observed
+      value: python -m app.worker
+    rejection_reason: null
+  - disposition: rejected
+    id: redis
+    start_definition:
+      evidence:
+      - docker-compose.yml
+      rationale: Redis is third-party infrastructure image-only dependency
+      status: not_applicable
+      value: null
+    rejection_reason: Redis is external dependency not application workload
+  relationships:
+  - source: api
+    target: redis
+    rationale: api service uses Redis via REDIS_URL
+    evidence:
+    - app/api.py
+  - source: worker
+    target: redis
+    rationale: worker service uses Redis via REDIS_URL
+    evidence:
+    - app/worker.py
+  workload_units:
+  - boundary:
+      evidence:
+      - docker-compose.yml
+      rationale: api is a separate Compose service with independent command and port
+      status: observed
+    id: api
+    process_ids:
+    - api
+    workload_type:
+      evidence:
+      - docker-compose.yml
+      rationale: Long-running HTTP API service maps to Kubernetes Deployment
+      status: inferred
+      value: Deployment
+    pod:
+      containers:
+      - build: null
+        config: []
+        health: null
+        name: api
+        ports: []
+        runtime: null
+        secrets: []
+        start: null
+        storage: []
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image name
+    - health probes
+  - boundary:
+      evidence:
+      - docker-compose.yml
+      rationale: worker is a separate Compose service with independent command and
+        queue processing
+      status: observed
+    id: worker
+    process_ids:
+    - worker
+    workload_type:
+      evidence:
+      - docker-compose.yml
+      rationale: Long-running queue worker maps to Kubernetes Deployment
+      status: inferred
+      value: Deployment
+    pod:
+      containers:
+      - build: null
+        config: []
+        health: null
+        name: worker
+        ports: []
+        runtime: null
+        secrets: []
+        start: null
+        storage: []
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image name
+    - health probes

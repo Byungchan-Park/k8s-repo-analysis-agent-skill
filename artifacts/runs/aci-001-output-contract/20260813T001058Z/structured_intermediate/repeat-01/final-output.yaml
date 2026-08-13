@@ -1,0 +1,118 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work
+  external_dependencies:
+  - id: redis
+    disposition: accepted
+    discovery_risk:
+      status: observed
+      rationale: redis identified as external dependency via docker-compose.yml depends_on
+        reference
+      evidence:
+      - docker-compose.yml
+    relationships:
+    - source: api
+      target: redis
+    - source: worker
+      target: redis
+  model_status: complete_with_unknowns
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.api
+      rationale: command observed in docker-compose.yml
+      evidence:
+      - docker-compose.yml
+    rejection_reason: null
+  - id: worker
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.worker
+      rationale: command observed in docker-compose.yml
+      evidence:
+      - docker-compose.yml
+    rejection_reason: null
+  - id: redis
+    disposition: rejected
+    start_definition:
+      status: not_applicable
+      value: null
+      rationale: third-party image not part of application logic
+      evidence:
+      - docker-compose.yml
+    rejection_reason: External dependency not part of application workloads
+  relationships:
+  - source: api
+    target: redis
+  - source: worker
+    target: redis
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: inferred
+      rationale: separate Compose service with distinct long-running command
+      evidence:
+      - docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: long-running stateless service
+      evidence:
+      - docker-compose.yml
+      - app/api.py
+    pod:
+      containers:
+      - name: api
+        build: null
+        runtime: null
+        start: null
+        ports:
+        - container_port: 8000
+          protocol: TCP
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image name
+    - health probes
+  - id: worker
+    process_ids:
+    - worker
+    boundary:
+      status: inferred
+      rationale: separate Compose service with distinct long-running command
+      evidence:
+      - docker-compose.yml
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: long-running stateless service
+      evidence:
+      - docker-compose.yml
+      - app/worker.py
+    pod:
+      containers:
+      - name: worker
+        build: null
+        runtime: null
+        start: null
+        ports: []
+        config: []
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - image name
+    - health probes

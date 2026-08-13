@@ -1,0 +1,91 @@
+deployment_model:
+  application:
+    name: "app"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Compose service 'api' has this start command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Compose service 'worker' has this start command"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "Third-party image service, not an application workload"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: "Third-party image service, not an application workload"
+  workload_units:
+    - id: "api"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Compose service 'api' is a separate long-running process with its own ports"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless long-running service with no persistence requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "api"
+            build: null
+            runtime: null
+            start: null
+            ports: [8000]
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health"]
+    - id: "worker"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Compose service 'worker' is a separate long-running process with dependencies"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Stateless long-running background processor with no persistence requirements"
+        evidence: []
+      pod:
+        containers:
+          - name: "worker"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health"]
+  relationships:
+    - source: "api"
+      target: "redis"
+      rationale: "API connects to Redis via REDIS_URL environment variable"
+      evidence: ["app/api.py"]
+    - source: "worker"
+      target: "redis"
+      rationale: "Worker connects to Redis via REDIS_URL environment variable"
+      evidence: ["app/worker.py"]
+  external_dependencies:
+    - id: "redis"
+      rationale: "Third-party Redis service referenced by Docker Compose image name"
+      evidence: ["docker-compose.yml"]
+  model_status: "complete_with_unknowns"

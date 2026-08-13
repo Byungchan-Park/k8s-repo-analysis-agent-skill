@@ -1,0 +1,170 @@
+{
+  "deployment_model": {
+    "application": {
+      "name": "k8s-repo-analysis-agent-skill-work"
+    },
+    "external_dependencies": [
+      {
+        "evidence": [
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L7-L9"
+        ],
+        "id": "redis",
+        "name": "redis",
+        "type": "image",
+        "version": "7"
+      }
+    ],
+    "model_status": "complete_with_unknowns",
+    "process_candidates": [
+      {
+        "disposition": "accepted",
+        "id": "api",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L2-L5",
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/app/api.py#L1-L2"
+          ],
+          "rationale": "Compose service with long-running command 'python -m app.api' and print statement",
+          "status": "observed",
+          "value": "python -m app.api"
+        }
+      },
+      {
+        "disposition": "accepted",
+        "id": "worker",
+        "rejection_reason": null,
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L6-L8",
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/app/worker.py#L1-L2"
+          ],
+          "rationale": "Compose service with long-running command 'python -m app.worker' and print statement",
+          "status": "observed",
+          "value": "python -m app.worker"
+        }
+      },
+      {
+        "disposition": "rejected",
+        "id": "redis",
+        "rejection_reason": "Third-party image-only infrastructure",
+        "start_definition": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L7-L9"
+          ],
+          "rationale": "Not an application workload unit",
+          "status": "not_applicable",
+          "value": null
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "evidence": [
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/app/api.py#L1-L2",
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L4"
+        ],
+        "rationale": "Compose 'depends_on' and environment reference 'REDIS_URL' in app/api.py",
+        "source": "api",
+        "target": "redis"
+      },
+      {
+        "evidence": [
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/app/worker.py#L1-L2",
+          "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L8"
+        ],
+        "rationale": "Compose 'depends_on' and environment reference 'REDIS_URL' in app/worker.py",
+        "source": "worker",
+        "target": "redis"
+      }
+    ],
+    "workload_units": [
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L2-L5"
+          ],
+          "rationale": "Single Compose service with independent long-running process",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "api",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "api",
+              "ports": [],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "api"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image name",
+          "health probes"
+        ],
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L3"
+          ],
+          "rationale": "Long-running HTTP API service",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      },
+      {
+        "boundary": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L6-L8"
+          ],
+          "rationale": "Single Compose service with independent long-running process",
+          "status": "observed"
+        },
+        "exposure": [],
+        "id": "worker",
+        "pod": {
+          "containers": [
+            {
+              "build": null,
+              "config": [],
+              "health": null,
+              "name": "worker",
+              "ports": [],
+              "runtime": null,
+              "secrets": [],
+              "start": null,
+              "storage": []
+            }
+          ]
+        },
+        "process_ids": [
+          "worker"
+        ],
+        "unknowns": [
+          "replicas",
+          "resources",
+          "image name",
+          "health probes"
+        ],
+        "workload_type": {
+          "evidence": [
+            "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture/docker-compose.yml#L7"
+          ],
+          "rationale": "Long-running queue worker service",
+          "status": "inferred",
+          "value": "Deployment"
+        }
+      }
+    ]
+  }
+}

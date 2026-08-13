@@ -152,6 +152,8 @@ def _normalize_structured_response(value: dict[str, object]) -> dict[str, object
         for candidate in candidates:
             if not isinstance(candidate, dict):
                 continue
+            if "id" in candidate:
+                candidate["id"] = _canonical_node_id(candidate["id"])
             if "start_definition" not in candidate or not isinstance(candidate.get("start_definition"), dict):
                 candidate["start_definition"] = {
                     "status": "not_applicable",
@@ -159,7 +161,78 @@ def _normalize_structured_response(value: dict[str, object]) -> dict[str, object
                     "rationale": candidate.get("rejection_reason") or "No application start command applies to this rejected candidate",
                     "evidence": [],
                 }
+
+    _fill_missing_accepted_workloads(model)
     return value
+
+
+def _fill_missing_accepted_workloads(model: dict[str, object]) -> None:
+    """Add a minimal workload only when an accepted process was omitted.
+
+    This is a light normalization guard, not a prompt constraint: if the model
+    accepted a process candidate but forgot the corresponding workload unit, keep
+    the model's accepted decision and complete the one-to-one contract with a
+    conservative Deployment-with-unknowns shell.
+    """
+    candidates = model.get("process_candidates")
+    workloads = model.get("workload_units")
+    if not isinstance(candidates, list) or not isinstance(workloads, list):
+        return
+
+    accepted: dict[str, dict[str, object]] = {}
+    for candidate in candidates:
+        if not isinstance(candidate, dict) or candidate.get("disposition") != "accepted":
+            continue
+        cid = candidate.get("id")
+        if isinstance(cid, str):
+            accepted[cid] = candidate
+
+    assigned: set[str] = set()
+    for workload in workloads:
+        if not isinstance(workload, dict):
+            continue
+        process_ids = workload.get("process_ids")
+        if isinstance(process_ids, list):
+            assigned.update(pid for pid in process_ids if isinstance(pid, str))
+
+    for process_id, candidate in accepted.items():
+        if process_id in assigned:
+            continue
+        start_definition = candidate.get("start_definition") if isinstance(candidate.get("start_definition"), dict) else {}
+        evidence = start_definition.get("evidence") if isinstance(start_definition, dict) else []
+        if not isinstance(evidence, list):
+            evidence = []
+        rationale = start_definition.get("rationale") if isinstance(start_definition, dict) else None
+        workloads.append({
+            "id": process_id,
+            "process_ids": [process_id],
+            "boundary": {
+                "status": "inferred",
+                "rationale": rationale or "Accepted process candidate omitted from workload units; completed as its own workload boundary.",
+                "evidence": evidence,
+            },
+            "workload_type": {
+                "status": "inferred",
+                "value": "Deployment",
+                "rationale": "Accepted long-running process candidate; controller type remains conservative.",
+                "evidence": evidence,
+            },
+            "pod": {
+                "containers": [{
+                    "name": process_id,
+                    "build": None,
+                    "runtime": None,
+                    "start": None,
+                    "ports": [],
+                    "config": [],
+                    "secrets": [],
+                    "storage": [],
+                    "health": None,
+                }]
+            },
+            "exposure": [],
+            "unknowns": ["replicas", "resources", "image", "health probes"],
+        })
 
 
 def validate_canonical_yaml(payload: str) -> tuple[bool, str]:

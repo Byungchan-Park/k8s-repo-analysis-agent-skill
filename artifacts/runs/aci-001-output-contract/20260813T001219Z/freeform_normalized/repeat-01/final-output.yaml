@@ -1,0 +1,140 @@
+deployment_model:
+  application:
+    name: k8s-repo-analysis-agent-skill-work
+  process_candidates:
+  - id: api
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.api
+      rationale: Compose service 'api' has this command
+      evidence:
+      - docker-compose.yml:2-3
+    rejection_reason: null
+  - id: worker
+    disposition: accepted
+    start_definition:
+      status: observed
+      value: python -m app.worker
+      rationale: Compose service 'worker' has this command
+      evidence:
+      - docker-compose.yml:4-5
+    rejection_reason: null
+  - id: redis
+    disposition: rejected
+    start_definition:
+      status: not_applicable
+      value: null
+      rationale: Image-only third-party infrastructure, not an application workload
+      evidence:
+      - docker-compose.yml:6-7
+    rejection_reason: Third-party service with no customization or local build
+  workload_units:
+  - id: api
+    process_ids:
+    - api
+    boundary:
+      status: observed
+      rationale: Compose service 'api' is a separate unit with its own command and
+        port
+      evidence:
+      - docker-compose.yml:1-3
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Long-running process with no state requirements or special scheduling
+      evidence:
+      - app/api.py:1-2
+      - docker-compose.yml:1-3
+    pod:
+      containers:
+      - name: api
+        build: .
+        runtime: python:3.10
+        start: python -m app.api
+        ports:
+        - name: http
+          number: 8000
+          protocol: TCP
+        config:
+        - name: REDIS_URL
+          value: redis
+          type: env
+        secrets: []
+        storage: []
+        health: null
+    exposure:
+    - name: http
+      port: 8000
+      type: Service
+      status: inferred
+      rationale: Compose port mapping
+      evidence:
+      - docker-compose.yml:1-3
+    unknowns:
+    - replicas
+    - resources
+    - liveness/readiness probes
+  - id: worker
+    process_ids:
+    - worker
+    boundary:
+      status: observed
+      rationale: Compose service 'worker' is a separate unit with its own command
+        and dependencies
+      evidence:
+      - docker-compose.yml:4-5
+    workload_type:
+      status: inferred
+      value: Deployment
+      rationale: Long-running process with no state requirements or special scheduling
+      evidence:
+      - app/worker.py:1-2
+      - docker-compose.yml:4-5
+    pod:
+      containers:
+      - name: worker
+        build: .
+        runtime: python:3.10
+        start: python -m app.worker
+        ports: []
+        config:
+        - name: REDIS_URL
+          value: redis
+          type: env
+        secrets: []
+        storage: []
+        health: null
+    exposure: []
+    unknowns:
+    - replicas
+    - resources
+    - liveness/readiness probes
+  relationships:
+  - source: api
+    target: redis
+    type: depends_on
+    status: inferred
+    rationale: Service uses REDIS_URL env var for connectivity
+    evidence:
+    - app/api.py:1-2
+    - app/worker.py:1-2
+  - source: worker
+    target: redis
+    type: depends_on
+    status: inferred
+    rationale: Service uses REDIS_URL env var for connectivity and has Compose depends_on
+    evidence:
+    - app/worker.py:1-2
+    - docker-compose.yml:4-5
+  external_dependencies:
+  - id: redis
+    type: Service
+    version: '7'
+    image: redis:7
+    status: observed
+    rationale: Compose service with no local build that's a well-known third-party
+      system
+    evidence:
+    - docker-compose.yml:6-7
+  model_status: complete_with_unknowns

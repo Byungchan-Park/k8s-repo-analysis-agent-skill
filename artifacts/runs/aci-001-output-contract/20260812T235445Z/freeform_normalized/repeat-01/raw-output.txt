@@ -1,0 +1,88 @@
+deployment_model:
+  application:
+    name: "app"
+  process_candidates:
+    - id: "api"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.api"
+        rationale: "Command observed in docker-compose.yml for service 'api'"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "worker"
+      disposition: "accepted"
+      start_definition:
+        status: "observed"
+        value: "python -m app.worker"
+        rationale: "Command observed in docker-compose.yml for service 'worker'"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: null
+    - id: "redis"
+      disposition: "rejected"
+      start_definition:
+        status: "not_applicable"
+        value: null
+        rationale: "Third-party image-only infrastructure, not an application workload unit"
+        evidence: ["docker-compose.yml"]
+      rejection_reason: "External dependency"
+  workload_units:
+    - id: "api"
+      process_ids: ["api"]
+      boundary:
+        status: "observed"
+        rationale: "Separate Compose service with distinct long-running command"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running service with no special execution semantics"
+        evidence: []
+      pod:
+        containers:
+          - name: "api"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health"]
+    - id: "worker"
+      process_ids: ["worker"]
+      boundary:
+        status: "observed"
+        rationale: "Separate Compose service with distinct long-running command"
+        evidence: ["docker-compose.yml"]
+      workload_type:
+        status: "inferred"
+        value: "Deployment"
+        rationale: "Long-running service with no special execution semantics"
+        evidence: []
+      pod:
+        containers:
+          - name: "worker"
+            build: null
+            runtime: null
+            start: null
+            ports: []
+            config: []
+            secrets: []
+            storage: []
+            health: null
+      exposure: []
+      unknowns: ["replicas", "resources", "image", "health"]
+  relationships:
+    - source: "api"
+      target: "redis"
+    - source: "worker"
+      target: "redis"
+  external_dependencies:
+    - id: "redis"
+      address: "redis:7"
+      protocol: "redis"
+      unknowns: ["auth", "tls"]
+  model_status: "complete_with_unknowns"

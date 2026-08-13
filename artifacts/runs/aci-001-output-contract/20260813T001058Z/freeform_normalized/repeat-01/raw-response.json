@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.000528,
+    "finish": "stop",
+    "id": "msg_ff875e451001ScfuCHcR19krwf",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff875e229001KSiiNzl2Qqa6gs",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_0078a1e2effeNteuZBe8McUduy",
+    "time": {
+      "completed": 1786579909435,
+      "created": 1786579903569
+    },
+    "tokens": {
+      "cache": {
+        "read": 4608,
+        "write": 0
+      },
+      "input": 1544,
+      "output": 568,
+      "reasoning": 0,
+      "total": 6720
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff875ec67001VaeObRXn8ZGtbV",
+      "messageID": "msg_ff875e451001ScfuCHcR19krwf",
+      "sessionID": "ses_0078a1e2effeNteuZBe8McUduy",
+      "snapshot": "12d82c9fa7d089b12799698de2416a6a82d89ddf",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff875ec6d001CICxdIvJCNTL5Q",
+      "messageID": "msg_ff875e451001ScfuCHcR19krwf",
+      "sessionID": "ses_0078a1e2effeNteuZBe8McUduy",
+      "text": "deployment_model:\n  application:\n    name: \"app\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.api\"\n        rationale: \"Command specified in docker-compose.yml service 'api'\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.worker\"\n        rationale: \"Command specified in docker-compose.yml service 'worker'\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"redis\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"not_applicable\"\n        value: null\n        rationale: \"Third-party infrastructure service (image-only)\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n  workload_units:\n    - id: \"api\"\n      process_ids: [\"api\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running stateless service\"\n        evidence: [\"app/api.py\"]\n      pod:\n        containers:\n          - name: \"api\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health probes\"]\n    - id: \"worker\"\n      process_ids: [\"worker\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running stateless worker\"\n        evidence: [\"app/worker.py\"]\n      pod:\n        containers:\n          - name: \"worker\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health probes\"]\n  relationships:\n    - source: \"api\"\n      target: \"redis\"\n    - source: \"worker\"\n      target: \"redis\"\n  external_dependencies:\n    - id: \"redis\"\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786579909320,
+        "start": 1786579905645
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.000528,
+      "id": "prt_ff875faff001E8yG7eSpbVSmew",
+      "messageID": "msg_ff875e451001ScfuCHcR19krwf",
+      "reason": "stop",
+      "sessionID": "ses_0078a1e2effeNteuZBe8McUduy",
+      "snapshot": "12d82c9fa7d089b12799698de2416a6a82d89ddf",
+      "tokens": {
+        "cache": {
+          "read": 4608,
+          "write": 0
+        },
+        "input": 1544,
+        "output": 568,
+        "reasoning": 0,
+        "total": 6720
+      },
+      "type": "step-finish"
+    }
+  ]
+}

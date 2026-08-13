@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.000344,
+    "finish": "stop",
+    "id": "msg_ff867e907001lxw4VhhjI13t2H",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff867e654001ycNt4lmvViewN5",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260812T235445Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_007981a04ffel0TC2eHQVoCism",
+    "time": {
+      "completed": 1786578993416,
+      "created": 1786578987271
+    },
+    "tokens": {
+      "cache": {
+        "read": 5376,
+        "write": 0
+      },
+      "input": 776,
+      "output": 600,
+      "reasoning": 0,
+      "total": 6752
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff867f0f7001LiE66HFwAdf357",
+      "messageID": "msg_ff867e907001lxw4VhhjI13t2H",
+      "sessionID": "ses_007981a04ffel0TC2eHQVoCism",
+      "snapshot": "cd68cc3831a0f943b74d9e49a9bb062c5ccc9aa2",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff867f0fb001bd6RVC4cSCShzf",
+      "messageID": "msg_ff867e907001lxw4VhhjI13t2H",
+      "sessionID": "ses_007981a04ffel0TC2eHQVoCism",
+      "text": "deployment_model:\n  application:\n    name: \"app\"\n  process_candidates:\n    - id: \"api\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.api\"\n        rationale: \"Command observed in docker-compose.yml for service 'api'\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"worker\"\n      disposition: \"accepted\"\n      start_definition:\n        status: \"observed\"\n        value: \"python -m app.worker\"\n        rationale: \"Command observed in docker-compose.yml for service 'worker'\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: null\n    - id: \"redis\"\n      disposition: \"rejected\"\n      start_definition:\n        status: \"not_applicable\"\n        value: null\n        rationale: \"Third-party image-only infrastructure, not an application workload unit\"\n        evidence: [\"docker-compose.yml\"]\n      rejection_reason: \"External dependency\"\n  workload_units:\n    - id: \"api\"\n      process_ids: [\"api\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct long-running command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running service with no special execution semantics\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"api\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health\"]\n    - id: \"worker\"\n      process_ids: [\"worker\"]\n      boundary:\n        status: \"observed\"\n        rationale: \"Separate Compose service with distinct long-running command\"\n        evidence: [\"docker-compose.yml\"]\n      workload_type:\n        status: \"inferred\"\n        value: \"Deployment\"\n        rationale: \"Long-running service with no special execution semantics\"\n        evidence: []\n      pod:\n        containers:\n          - name: \"worker\"\n            build: null\n            runtime: null\n            start: null\n            ports: []\n            config: []\n            secrets: []\n            storage: []\n            health: null\n      exposure: []\n      unknowns: [\"replicas\", \"resources\", \"image\", \"health\"]\n  relationships:\n    - source: \"api\"\n      target: \"redis\"\n    - source: \"worker\"\n      target: \"redis\"\n  external_dependencies:\n    - id: \"redis\"\n      address: \"redis:7\"\n      protocol: \"redis\"\n      unknowns: [\"auth\", \"tls\"]\n  model_status: \"complete_with_unknowns\"",
+      "time": {
+        "end": 1786578993345,
+        "start": 1786578989307
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.000344,
+      "id": "prt_ff86800e8001kBbIDAkMr6O5Qx",
+      "messageID": "msg_ff867e907001lxw4VhhjI13t2H",
+      "reason": "stop",
+      "sessionID": "ses_007981a04ffel0TC2eHQVoCism",
+      "snapshot": "cd68cc3831a0f943b74d9e49a9bb062c5ccc9aa2",
+      "tokens": {
+        "cache": {
+          "read": 5376,
+          "write": 0
+        },
+        "input": 776,
+        "output": 600,
+        "reasoning": 0,
+        "total": 6752
+      },
+      "type": "step-finish"
+    }
+  ]
+}

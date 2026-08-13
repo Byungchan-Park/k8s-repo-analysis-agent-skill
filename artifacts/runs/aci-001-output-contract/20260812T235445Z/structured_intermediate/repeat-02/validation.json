@@ -1,0 +1,4 @@
+{
+  "output": "INVALID: accepted processes must be assigned exactly once; accepted=['api', 'worker'], assigned=['worker']\n",
+  "valid": false
+}

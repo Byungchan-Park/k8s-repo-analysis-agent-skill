@@ -1,0 +1,71 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0.000204,
+    "finish": "stop",
+    "id": "msg_ff875565e001sK412Fy5JNgRra",
+    "mode": "build",
+    "modelID": "solar-pro2",
+    "parentID": "msg_ff87553d4001o8c94IPHQqmPRy",
+    "path": {
+      "cwd": "/opt/data/k8s-repo-analysis-agent-skill-work/artifacts/runs/aci-001-output-contract/20260813T001058Z/frozen-input/fixture",
+      "root": "/opt/data/k8s-repo-analysis-agent-skill-work"
+    },
+    "providerID": "upstage",
+    "role": "assistant",
+    "sessionID": "ses_0078aac77ffe6a5KcyXelNX1m3",
+    "time": {
+      "completed": 1786579869481,
+      "created": 1786579867230
+    },
+    "tokens": {
+      "cache": {
+        "read": 4608,
+        "write": 0
+      },
+      "input": 806,
+      "output": 10,
+      "reasoning": 0,
+      "total": 5424
+    }
+  },
+  "parts": [
+    {
+      "id": "prt_ff8755dc20014TWEpfNk11j2tu",
+      "messageID": "msg_ff875565e001sK412Fy5JNgRra",
+      "sessionID": "ses_0078aac77ffe6a5KcyXelNX1m3",
+      "snapshot": "12d82c9fa7d089b12799698de2416a6a82d89ddf",
+      "type": "step-start"
+    },
+    {
+      "id": "prt_ff8755dc60010YFbbjjm6mvzjA",
+      "messageID": "msg_ff875565e001sK412Fy5JNgRra",
+      "sessionID": "ses_0078aac77ffe6a5KcyXelNX1m3",
+      "text": "Harness preflight acknowledged. Stopping.",
+      "time": {
+        "end": 1786579869410,
+        "start": 1786579869126
+      },
+      "type": "text"
+    },
+    {
+      "cost": 0.000204,
+      "id": "prt_ff8755f060018QCaCAf1wGBU4c",
+      "messageID": "msg_ff875565e001sK412Fy5JNgRra",
+      "reason": "stop",
+      "sessionID": "ses_0078aac77ffe6a5KcyXelNX1m3",
+      "snapshot": "12d82c9fa7d089b12799698de2416a6a82d89ddf",
+      "tokens": {
+        "cache": {
+          "read": 4608,
+          "write": 0
+        },
+        "input": 806,
+        "output": 10,
+        "reasoning": 0,
+        "total": 5424
+      },
+      "type": "step-finish"
+    }
+  ]
+}
